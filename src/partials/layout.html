@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-IN" class="{{page.htmlclass}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{page.title}}</title>
+  <meta name="description" content="{{page.description}}">
+  <meta name="robots" content="{{page.robots}}">
+  <link rel="canonical" href="{{page.canonical}}">
+  <meta name="theme-color" content="#0d0a08">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{site.name}}">
+  <meta property="og:title" content="{{page.title}}">
+  <meta property="og:description" content="{{page.description}}">
+  <meta property="og:url" content="{{page.canonical}}">
+  <meta property="og:image" content="{{site.url}}/{{page.og_image}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-tight-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>
+    (function (d) {
+      d.classList.add("js");
+      var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (/[?&]notes=1/.test(location.search)) d.classList.add("show-notes");
+      try {
+        if (rm || d.classList.contains("no-preloader") || sessionStorage.getItem("tvv_seen")) d.classList.add("no-preloader");
+        else d.classList.add("is-preloading");
+      } catch (e) { d.classList.add("no-preloader"); }
+    })(document.documentElement);
+  </script>
+  <script type="application/ld+json">{{> schema}}</script>
+  {{page.schema}}
+</head>
+<body data-page="{{page.nav}}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  {{> iris}}
+  {{> header}}
+
+  <main id="main" data-title="{{page.ttl}}">
+{{BODY}}
+  </main>
+
+  {{> footer}}
+  <a class="notes-badge" href="preview-pack.html">Preview notes on</a>
+  {{> lightbox}}
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/tools.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+</body>
+</html>

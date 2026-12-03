@@ -1,0 +1,184 @@
+{
+  "hero-1": {
+    "alt": "",
+    "w": 4,
+    "h": 5,
+    "tone": "#3a2a20",
+    "cat": "wedding"
+  },
+  "hero-2": {
+    "alt": "",
+    "w": 4,
+    "h": 5,
+    "tone": "#2f2219",
+    "cat": "wedding"
+  },
+  "hero-3": {
+    "alt": "",
+    "w": 4,
+    "h": 5,
+    "tone": "#41291c",
+    "cat": "wedding"
+  },
+  "s-1": {
+    "alt": "",
+    "w": 3,
+    "h": 2,
+    "tone": "#35261c",
+    "cat": "wedding"
+  },
+  "s-2": {
+    "alt": "",
+    "w": 3,
+    "h": 2,
+    "tone": "#2b1f17",
+    "cat": "wedding"
+  },
+  "s-3": {
+    "alt": "",
+    "w": 3,
+    "h": 2,
+    "tone": "#4a3022",
+    "cat": "wedding"
+  },
+  "bento-1": {
+    "alt": "",
+    "w": 4,
+    "h": 5,
+    "tone": "#3d2b20",
+    "cat": "wedding"
+  },
+  "bento-2": {
+    "alt": "",
+    "w": 3,
+    "h": 2,
+    "tone": "#2e2018",
+    "cat": "wedding"
+  },
+  "story-1": {
+    "alt": "",
+    "w": 4,
+    "h": 5,
+    "tone": "#3a2a20",
+    "cat": "wedding"
+  },
+  "story-2": {
+    "alt": "",
+    "w": 4,
+    "h": 5,
+    "tone": "#2f2219",
+    "cat": "wedding"
+  },
+  "story-3": {
+    "alt": "",
+    "w": 4,
+    "h": 5,
+    "tone": "#41291c",
+    "cat": "wedding"
+  },
+  "story-4": {
+    "alt": "",
+    "w": 4,
+    "h": 5,
+    "tone": "#35261c",
+    "cat": "wedding"
+  },
+  "story-5": {
+    "alt": "",
+    "w": 4,
+    "h": 5,
+    "tone": "#2b1f17",
+    "cat": "wedding"
+  },
+  "story-6": {
+    "alt": "",
+    "w": 4,
+    "h": 5,
+    "tone": "#4a3022",
+    "cat": "wedding"
+  },
+  "step-1": {
+    "alt": "",
+    "w": 3,
+    "h": 2,
+    "tone": "#3d2b20",
+    "cat": "wedding"
+  },
+  "step-2": {
+    "alt": "",
+    "w": 3,
+    "h": 2,
+    "tone": "#2e2018",
+    "cat": "wedding"
+  },
+  "step-3": {
+    "alt": "",
+    "w": 3,
+    "h": 2,
+    "tone": "#3a2a20",
+    "cat": "wedding"
+  },
+  "step-4": {
+    "alt": "",
+    "w": 3,
+    "h": 2,
+    "tone": "#2f2219",
+    "cat": "wedding"
+  },
+  "ig-1": {
+    "alt": "",
+    "w": 1,
+    "h": 1,
+    "tone": "#41291c",
+    "cat": "wedding"
+  },
+  "ig-2": {
+    "alt": "",
+    "w": 1,
+    "h": 1,
+    "tone": "#35261c",
+    "cat": "wedding"
+  },
+  "ig-3": {
+    "alt": "",
+    "w": 1,
+    "h": 1,
+    "tone": "#2b1f17",
+    "cat": "wedding"
+  },
+  "ig-4": {
+    "alt": "",
+    "w": 1,
+    "h": 1,
+    "tone": "#4a3022",
+    "cat": "wedding"
+  },
+  "ig-5": {
+    "alt": "",
+    "w": 1,
+    "h": 1,
+    "tone": "#3d2b20",
+    "cat": "wedding"
+  },
+  "ig-6": {
+    "alt": "",
+    "w": 1,
+    "h": 1,
+    "tone": "#2e2018",
+    "cat": "wedding"
+  },
+  "about-1": {
+    "alt": "",
+    "w": 4,
+    "h": 5,
+    "tone": "#3a2a20",
+    "cat": "wedding"
+  },
+  "planner-1": {
+    "alt": "",
+    "w": 4,
+    "h": 5,
+    "tone": "#2f2219",
+    "cat": "wedding"
+  }
+}
