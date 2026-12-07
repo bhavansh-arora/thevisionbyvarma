@@ -10,5 +10,6 @@
   "country": "IN",
   "whatsapp": "",
   "email": "",
-  "photographer": ""
+  "photographer": "",
+  "indexable": false
 }

@@ -107,7 +107,7 @@ for (const file of pages) {
   meta.file = file;
   meta.slug = file.replace(/\.html$/, "");
   meta.canonical = SITE_URL + "/" + (file === "index.html" ? "" : file);
-  meta.robots = meta.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large";
+  meta.robots = meta.noindex || site.indexable === false ? "noindex, nofollow" : "index, follow, max-image-preview:large";
   meta.og_image = meta.og_image || "assets/img/og.jpg";
   meta.htmlclass = meta.htmlclass ?? "";
   meta.ttl = meta.ttl || meta.title;
@@ -125,5 +125,7 @@ fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   sitemap.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><priority>${u.pri}</priority></url>`).join("\n") +
   `\n</urlset>\n`);
-fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /preview-pack.html\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+fs.writeFileSync(path.join(ROOT, "robots.txt"), site.indexable === false
+  ? `# Work in progress: not for search engines yet\nUser-agent: *\nDisallow: /\n`
+  : `User-agent: *\nAllow: /\nDisallow: /preview-pack.html\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 console.log(`sitemap: ${sitemap.length} urls`);
