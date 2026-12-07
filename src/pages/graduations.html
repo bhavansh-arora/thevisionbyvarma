@@ -1,0 +1,187 @@
+<!--meta {
+  "title": "Graduation Photographer London · BPP, UEL & more · Varma Photography UK",
+  "description": "Graduation photography in London by Varma Photography UK: the stage moment, campus portraits, family photos and London landmarks. BPP University, University of East London and more. Plan your shoot online.",
+  "nav": "graduations"
+} -->
+    <section class="phero" data-theme="dark">
+      <div class="phero__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
+      <div class="wrap phero__inner">
+        <span class="kicker" data-hero>Graduations · London</span>
+        <h1 class="d-mega" data-hero-split>Caps in <em>the air.</em></h1>
+        <p class="lead" data-hero>The walk across the stage, the gown, the family waiting outside. Years of work in one day, photographed so it stays.</p>
+        <div class="actions actions--c" data-hero>
+          <a class="btn btn--gold btn--lg" href="#plan" data-magnetic><span class="btn__label">Plan your shoot</span>{{icon:arrow}}</a>
+          <a class="btn btn--light btn--lg" href="#gallery"><span class="btn__label">See the gallery</span></a>
+        </div>
+      </div>
+      <div class="archrow">
+        <div class="archrow__a fill"><x-img name="g-hall" sizes="26vw"></x-img><span class="archrow__cap">The walk out</span></div>
+        <div class="archrow__a archrow__a--main fill vf"><x-img name="g-stage" sizes="(min-width:760px) 40vw, 50vw" eager></x-img><span class="archrow__cap">On stage, BPP University</span></div>
+        <div class="archrow__a fill"><x-img name="g-uel" sizes="26vw"></x-img><span class="archrow__cap">University of East London</span></div>
+      </div>
+    </section>
+
+    <section class="sec statement">
+      <div class="wrap">
+        <span class="kicker">The day</span>
+        <p class="statement__text" data-words>Some moments <em>never fade.</em> The handshake, <span class="statement__pic"><x-img name="g-sign" sizes="160px"></x-img></span> the sign, the hug <em>outside the hall.</em></p>
+        <div class="facts facts--3">
+          <div class="fact" data-reveal><b>BPP</b><span>University ceremony</span></div>
+          <div class="fact" data-reveal><b>UEL</b><span>East London</span></div>
+          <div class="fact" data-reveal><b>4<sup>/12</sup></b><span>Recent posts are graduations</span></div>
+        </div>
+        <p class="note"><b>A page that can be found:</b> students search "graduation photographer London" weeks before the ceremony. Today Varma's graduation work only shows up if you already follow the profile.</p>
+      </div>
+    </section>
+
+    <section class="sec" data-theme="cream">
+      <div class="wrap split">
+        <div class="split__media">
+          <div data-wipe><x-img name="g-stairs" sizes="(min-width:900px) 26vw, 52vw" link cat="graduation"></x-img></div>
+          <div data-wipe="right"><x-img name="g-chair" sizes="(min-width:900px) 20vw, 40vw" link cat="graduation"></x-img></div>
+        </div>
+        <div class="split__body">
+          <span class="kicker kicker--left">At the ceremony</span>
+          <h2 class="d2" data-split>The stage <em>moment.</em></h2>
+          <div class="prose" data-reveal>
+            <p>Name called, a handshake, a few seconds under the lights. Varma knows where to stand so the moment isn't lost behind a row of phones.</p>
+            <p>Then the quieter frames: the wait before it starts, the gown on the stairs, the chandeliers in the hall.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap split split--flip">
+        <div class="split__media">
+          <div data-wipe><x-img name="g-saree" sizes="(min-width:900px) 26vw, 52vw" link cat="graduation"></x-img></div>
+          <div data-wipe="right"><x-img name="g-toss" sizes="(min-width:900px) 20vw, 40vw" link cat="graduation"></x-img></div>
+        </div>
+        <div class="split__body">
+          <span class="kicker kicker--left">Portraits &amp; family</span>
+          <h2 class="d2" data-split>Your gown, <em>your city.</em></h2>
+          <div class="prose" data-reveal>
+            <p>A saree under the gown, a cap off against a red brick wall, the family who flew in for the day. Portraits around campus, or out at Big Ben and the river.</p>
+            <p>Many graduates in London are far from home. These are the photos that get sent back to everyone who couldn't be there.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" data-theme="dark" id="plan">
+      <div class="wrap">
+        <div class="sh sh--c">
+          <span class="kicker kicker--light">Graduation planner</span>
+          <h2 class="d2" data-split>Plan it in <em>a minute.</em></h2>
+          <p class="lead" data-reveal>Four quick taps. Your answers go straight into the enquiry, so Varma knows the plan before replying.</p>
+        </div>
+        <div class="gp" data-gradplan data-reveal>
+          <div>
+            <div class="gp__q">
+              <span class="label">1 · Your university</span>
+              <div class="gp__opts" data-gp="uni" data-single>
+                <button class="gp__opt" type="button" data-v="BPP University" aria-pressed="false">BPP University</button>
+                <button class="gp__opt" type="button" data-v="University of East London" aria-pressed="false">University of East London</button>
+                <button class="gp__opt" type="button" data-v="other" aria-pressed="false">Another university</button>
+              </div>
+              <input class="gp__other" type="text" placeholder="Which university?" aria-label="Which university?">
+            </div>
+            <div class="gp__q">
+              <span class="label">2 · Ceremony date</span>
+              <div class="dc">
+                <label class="dc__field">{{icon:calendar}}<span class="dc__ph" aria-hidden="true">Pick the date</span><input type="date" data-gp-date aria-label="Ceremony date"></label>
+              </div>
+            </div>
+            <div class="gp__q">
+              <span class="label">3 · What to capture <span style="opacity:.6">(pick any)</span></span>
+              <div class="gp__opts" data-gp="what">
+                <button class="gp__opt" type="button" data-v="The stage moment" aria-pressed="false">The stage moment</button>
+                <button class="gp__opt" type="button" data-v="Campus portraits" aria-pressed="false">Campus portraits</button>
+                <button class="gp__opt" type="button" data-v="London landmarks" aria-pressed="false">London landmarks</button>
+                <button class="gp__opt" type="button" data-v="Family &amp; friends" aria-pressed="false">Family &amp; friends</button>
+                <button class="gp__opt" type="button" data-v="A reel" aria-pressed="false">A reel</button>
+              </div>
+            </div>
+            <div class="gp__q">
+              <span class="label">4 · Who's in the photos</span>
+              <div class="gp__opts" data-gp="who" data-single>
+                <button class="gp__opt" type="button" data-v="Just me" aria-pressed="false">Just me</button>
+                <button class="gp__opt" type="button" data-v="Me &amp; family" aria-pressed="false">Me &amp; family</button>
+                <button class="gp__opt" type="button" data-v="A group of friends" aria-pressed="false">A group of friends</button>
+              </div>
+            </div>
+          </div>
+          <aside class="gp__card" aria-live="polite">
+            <span class="label">Your graduation shoot</span>
+            <h3>The <em>plan</em></h3>
+            <dl class="gp__sum">
+              <div><dt>University</dt><dd data-sum="uni" class="is-empty">Not picked yet</dd></div>
+              <div><dt>Date</dt><dd data-sum="date" class="is-empty">Not picked yet</dd></div>
+              <div><dt>Capture</dt><dd data-sum="what" class="is-empty">Not picked yet</dd></div>
+              <div><dt>With</dt><dd data-sum="who" class="is-empty">Not picked yet</dd></div>
+            </dl>
+            <a class="btn btn--gold btn--lg" href="enquire.html?events=graduation" data-gp-go data-magnetic><span class="btn__label">Send this plan</span>{{icon:arrow}}</a>
+          </aside>
+        </div>
+        <p class="note" style="margin-left:auto;margin-right:auto"><b>Built for Varma's busiest season:</b> ceremonies cluster on a few dates each term. The planner turns "hi, price?" DMs into a full brief: university, date and what to shoot.</p>
+      </div>
+    </section>
+
+    <section class="sec" data-theme="dark" style="padding-top:0">
+      <div class="wrap">
+        <div class="sh sh--c">
+          <span class="kicker kicker--light">In motion</span>
+          <h2 class="d2" data-split>From <em>the reels.</em></h2>
+        </div>
+        <div class="reels" style="--n:3">
+          <a class="reel" href="https://www.instagram.com/reel/DgFN5nbxGog/" target="_blank" rel="noopener" data-cursor="Watch" data-reveal>
+            <div class="reel__media vf"><x-img name="g-dome" sizes="(min-width:1000px) 28vw, 64vw"></x-img><video data-loop data-src="assets/video/graduation.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="reel__ig">{{icon:instagram}}</span></div>
+            <div class="reel__meta"><b>BPP University</b><span>Reel · Ceremony</span></div>
+          </a>
+          <a class="reel" href="https://www.instagram.com/reel/Dflq19-o_Kj/" target="_blank" rel="noopener" data-cursor="Watch" data-reveal>
+            <div class="reel__media"><x-img name="ig-8" sizes="(min-width:1000px) 28vw, 64vw"></x-img><span class="reel__ig">{{icon:instagram}}</span></div>
+            <div class="reel__meta"><b>East London</b><span>Reel · Celebration</span></div>
+          </a>
+          <a class="reel" href="https://www.instagram.com/reel/DflrQnkIxwX/" target="_blank" rel="noopener" data-cursor="Watch" data-reveal>
+            <div class="reel__media"><x-img name="ig-7" sizes="(min-width:1000px) 28vw, 64vw"></x-img><span class="reel__ig">{{icon:instagram}}</span></div>
+            <div class="reel__meta"><b>In a saree</b><span>Reel · Portraits</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="gallery">
+      <div class="wrap">
+        <div class="sh sh--c">
+          <span class="kicker">Gallery</span>
+          <h2 class="d2" data-split>Graduation <em>days.</em></h2>
+          <p class="lead" data-reveal>Tap any photo to see it full screen.</p>
+        </div>
+        <div class="gallery">
+          <figure class="gallery__item" data-reveal><x-img name="g-stage" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link cat="graduation"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="g-uel" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link cat="graduation"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="g-hall" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link cat="graduation"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="g-bigben" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link cat="graduation"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="g-saree" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link cat="graduation"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="g-rail" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link cat="graduation"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="g-sign" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link cat="graduation"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="g-toss" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link cat="graduation"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="g-dome" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link cat="graduation"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="g-stairs" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link cat="graduation"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="g-chair" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link cat="graduation"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="ig-2" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link cat="graduation"></x-img></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" data-theme="wine">
+      <div class="wrap band">
+        <div class="band__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
+        <span class="kicker kicker--light">Graduating this term?</span>
+        <h2 class="d1" data-split>Ceremony dates <em>go fast.</em></h2>
+        <p class="lead" data-reveal>Graduations happen on the same few days for everyone. Send your date early and it's yours.</p>
+        <div class="actions actions--c" data-reveal>
+          <a class="btn btn--gold btn--lg" href="#plan" data-magnetic><span class="btn__label">Plan your shoot</span>{{icon:arrow}}</a>
+        </div>
+      </div>
+    </section>

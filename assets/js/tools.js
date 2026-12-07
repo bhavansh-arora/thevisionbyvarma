@@ -186,8 +186,11 @@
     if (dateInput) { dateInput.min = iso(new Date()); if (pre.date) dateInput.value = pre.date; }
     pre.events.forEach(function (id) { var c = form.querySelector('input[name="events"][value="' + id + '"]'); if (c) c.checked = true; });
     if (pre.style) { var r = form.querySelector('input[name="style"][value="' + pre.style + '"]'); if (r) r.checked = true; }
+    var venueI = form.querySelector('[name="venue"]'), msgI = form.querySelector('[name="message"]');
+    if (venueI && !venueI.value && plan.venue) venueI.value = plan.venue;
+    if (msgI && !msgI.value && plan.note) msgI.value = plan.note;
     var preNote = $("[data-eq-prefilled]", form);
-    if (preNote && (pre.date || pre.events.length)) preNote.hidden = false;
+    if (preNote && (pre.date || pre.events.length || plan.venue || plan.note)) preNote.hidden = false;
 
     /* Live date status inside the form */
     var dStat = $(".eq__datestatus", form);
@@ -345,8 +348,106 @@
     });
   }
 
+  /* ==========================================================================
+     VIDEO LOOPS: video[data-loop] plays only while it is on screen.
+     The photo underneath is the poster, so with reduced motion, Save-Data or
+     no JavaScript the still simply stays.
+     ========================================================================== */
+  function initLoops(root) {
+    var vids = $$("video[data-loop]", root);
+    if (!vids.length || !("IntersectionObserver" in window)) return;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var save = navigator.connection && navigator.connection.saveData;
+    if (still || save) { $$("[data-cinema-toggle]", root).forEach(function (b) { b.hidden = true; }); return; }
+    function load(v) { if (!v.getAttribute("src")) v.setAttribute("src", v.getAttribute("data-src")); }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting && !v.hasAttribute("data-user-paused")) {
+          load(v);
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) v.pause();
+      });
+    }, { rootMargin: "80px 0px", threshold: 0.15 });
+    vids.forEach(function (v) {
+      v.muted = true; v.defaultMuted = true; v.playsInline = true;
+      v.addEventListener("playing", function () { v.classList.add("is-playing"); });
+      io.observe(v);
+    });
+    $$("[data-cinema-toggle]", root).forEach(function (btn) {
+      var v = btn.closest(".cinema").querySelector("video");
+      var lab = btn.querySelector("span");
+      if (!v) return;
+      v.addEventListener("play", function () { if (lab) lab.textContent = "Pause film"; btn.setAttribute("aria-pressed", "false"); });
+      v.addEventListener("pause", function () { if (lab) lab.textContent = "Play film"; btn.setAttribute("aria-pressed", "true"); });
+      btn.addEventListener("click", function () {
+        if (v.paused) { v.removeAttribute("data-user-paused"); load(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else { v.setAttribute("data-user-paused", ""); v.pause(); }
+      });
+    });
+    if (TVV.onCleanup) TVV.onCleanup(function () { io.disconnect(); vids.forEach(function (v) { try { v.pause(); } catch (e) { /* gone */ } }); });
+  }
+
+  /* Viewfinder corners close in around a photo as it arrives */
+  function initFrames(root) {
+    var els = $$(".vf", root);
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("is-framed"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-framed"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(function (el) { io.observe(el); });
+    if (TVV.onCleanup) TVV.onCleanup(function () { io.disconnect(); });
+  }
+
+  /* ==========================================================================
+     GRADUATION PLANNER: [data-gradplan]
+     University, ceremony date, what to capture and who is in it all go into
+     the enquiry, so Varma's first reply can talk about the actual day.
+     ========================================================================== */
+  function initGradPlan(root) {
+    $$("[data-gradplan]", root).forEach(function (gp) {
+      var other = $(".gp__other", gp), date = $("[data-gp-date]", gp), go = $("[data-gp-go]", gp);
+      var field = date ? date.closest(".dc") : null;
+      function picks(key) { return $$('[data-gp="' + key + '"] [aria-pressed="true"]', gp).map(function (b) { return b.getAttribute("data-v"); }); }
+      function uni() {
+        var u = picks("uni")[0] || "";
+        if (u === "other") return other && other.value.trim() ? other.value.trim() : "";
+        return u;
+      }
+      function set(key, val) { var dd = $('[data-sum="' + key + '"]', gp); if (!dd) return; dd.textContent = val || "Not picked yet"; dd.classList.toggle("is-empty", !val); }
+      function update() {
+        gp.classList.toggle("has-other", picks("uni")[0] === "other");
+        var st = date && date.value ? dateStatus(date.value) : null;
+        if (field) field.classList.toggle("has-value", !!(date && date.value));
+        set("uni", uni());
+        set("date", st && st.date ? pretty(st.date) : "");
+        set("what", picks("what").join(", "));
+        set("who", picks("who")[0] || "");
+        if (go) go.setAttribute("href", "enquire.html?events=graduation" + (date && date.value ? "&date=" + date.value : ""));
+      }
+      gp.addEventListener("click", function (e) {
+        var b = e.target.closest(".gp__opt"); if (!b) return;
+        var group = b.closest(".gp__opts");
+        var on = b.getAttribute("aria-pressed") !== "true";
+        if (group.hasAttribute("data-single")) $$(".gp__opt", group).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        if (b.getAttribute("data-v") === "other" && on && other) setTimeout(function () { other.focus(); }, 50);
+        update();
+      });
+      if (other) other.addEventListener("input", update);
+      if (date) { date.min = iso(new Date()); date.addEventListener("change", update); date.addEventListener("input", update); }
+      if (go) go.addEventListener("click", function () {
+        var what = picks("what"), who = picks("who")[0];
+        var note = "Graduation shoot" + (uni() ? " at " + uni() : "") + "." + (what.length ? " To capture: " + what.join(", ") + "." : "") + (who ? " In the photos: " + who + "." : "");
+        savePlan({ events: ["graduation"], date: date && date.value ? date.value : "", venue: uni(), note: note });
+      });
+      update();
+    });
+  }
+
   window.TVVTools = {
-    init: function (root) { initSlideshow(root); initDateCheck(root); initPlanner(root); initEnquiry(root); },
+    init: function (root) { initSlideshow(root); initDateCheck(root); initPlanner(root); initEnquiry(root); initLoops(root); initFrames(root); initGradPlan(root); },
     dateStatus: dateStatus
   };
 })();

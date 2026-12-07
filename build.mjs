@@ -130,6 +130,11 @@ function render(text, meta, depth = 0) {
   text = text.replace(/\{\{bg ([\w-]+)(?: (\d+))?\}\}/g, (_, n, w) => bgOf(n, w ? Number(w) : 1600));
   text = text.replace(/\{\{page\.([\w-]+)\}\}/g, (_, k) => String(meta[k] ?? ""));
   text = text.replace(/\{\{site\.([\w-]+)\}\}/g, (_, k) => String(site[k] ?? ""));
+  /* Landscape photos in a masonry gallery keep square corners: arches only suit portrait frames */
+  text = text.replace(/class="gallery__item"([^>]*>\s*<x-img\s+name=")([\w-]+)"/g, (m, rest, n) => {
+    const s = images[n];
+    return s && s.w > s.h ? `class="gallery__item gallery__item--wide"${rest}${n}"` : m;
+  });
   text = text.replace(/<x-img\s+([^>]*?)\s*><\/x-img>/g, (_, a) => ximg(attrs(a)));
   return text;
 }

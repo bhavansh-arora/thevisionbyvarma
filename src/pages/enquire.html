@@ -1,9 +1,9 @@
 <!--meta {
   "title": "Check your date · Varma Photography UK",
-  "description": "Check if your date is free and send your wedding, pre-wedding or model shoot enquiry to Varma Photography UK in three short steps.",
+  "description": "Check if your date is free and send your wedding, proposal, pre-wedding or graduation enquiry to Varma Photography UK in three short steps.",
   "nav": "enquire"
 } -->
-    <section class="phero phero--short">
+    <section class="phero phero--short" data-theme="dark">
       <div class="phero__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
       <div class="wrap phero__inner">
         <span class="kicker" data-hero>Your date · about a minute</span>
@@ -18,7 +18,7 @@
       </div>
     </section>
 
-    <section class="sec sec--flush-top" id="form">
+    <section class="sec" id="form">
       <div class="wrap eq-layout">
         <form class="eq" data-enquiry novalidate>
           <div class="eq__head"><span class="eq__count">Step 1 of 3</span><span class="label">The Vision by Varma</span></div>
@@ -41,9 +41,10 @@
               <span class="field__err">Pick at least one.</span>
             </div>
             <div class="field">
-              <span class="field__label">If it's a wedding, what kind?</span>
+              <span class="field__label">If it's a wedding, what kind? <span style="text-transform:none;letter-spacing:0">(optional)</span></span>
               <div class="ticks">
                 <label class="tick"><input type="radio" name="style" value="Tamil"><span>Tamil</span></label>
+                <label class="tick"><input type="radio" name="style" value="Punjabi"><span>Punjabi</span></label>
                 <label class="tick"><input type="radio" name="style" value="Other South Asian"><span>Other South Asian</span></label>
                 <label class="tick"><input type="radio" name="style" value="Church"><span>Church</span></label>
                 <label class="tick"><input type="radio" name="style" value="Civil"><span>Civil</span></label>
@@ -57,21 +58,21 @@
             <h2 class="eq__title">Where is it <em>happening?</em></h2>
             <div class="fields--2">
               <div class="field">
-                <label for="eq-venue">Venue or town</label>
-                <input id="eq-venue" type="text" name="venue" autocomplete="address-level2" placeholder="e.g. a London venue, or the town" required>
+                <label for="eq-venue">Venue, university or town</label>
+                <input id="eq-venue" type="text" name="venue" autocomplete="address-level2" placeholder="e.g. a temple in London, BPP University, Tower Bridge" required>
                 <span class="field__err">Add the town, even if the venue isn't fixed yet.</span>
               </div>
               <div class="field">
                 <label for="eq-guests">Roughly how many guests? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
                 <select id="eq-guests" name="guests">
                   <option value="">Choose one</option>
-                  <option>Just us (a shoot)</option><option>Under 100</option><option>100–300</option><option>300–600</option><option>600+</option>
+                  <option>Just us (a shoot)</option><option>A few family &amp; friends</option><option>Under 100</option><option>100–300</option><option>300–600</option><option>600+</option>
                 </select>
               </div>
             </div>
             <div class="field">
               <label for="eq-msg">Anything Varma should know? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
-              <textarea id="eq-msg" name="message" placeholder="Timings, the rituals that matter to your families, a location you love for the pre-wedding…"></textarea>
+              <textarea id="eq-msg" name="message" placeholder="Timings, the rituals that matter to your families, a London spot you love, your ceremony time…"></textarea>
             </div>
           </fieldset>
 
@@ -97,7 +98,7 @@
                 <label for="eq-heard">How did you find Varma?</label>
                 <select id="eq-heard" name="heard">
                   <option value="">Choose one</option>
-                  <option>Instagram</option><option>Google</option><option>A friend or family</option><option>A wedding we went to</option><option>Our venue</option><option>Other</option>
+                  <option>Instagram</option><option>Google</option><option>A friend or family</option><option>A wedding we went to</option><option>Our venue or university</option><option>Other</option>
                 </select>
               </div>
             </div>

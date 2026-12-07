@@ -27,12 +27,14 @@ window.SITE_CONFIG = {
   /* Dates with limited availability */
   limitedDates: ["2027-05-29", "2027-07-31", "2027-08-21"],
 
-  /* What couples can book (from the Instagram highlights) */
+  /* What people can book (from the Instagram bio, highlights and recent posts) */
   events: [
-    { id: "wedding", label: "Wedding day", note: "Tamil & UK weddings" },
-    { id: "prewedding", label: "Pre-wedding shoot", note: "London landmarks" },
+    { id: "wedding", label: "Wedding day", note: "Tamil weddings & more" },
+    { id: "prewedding", label: "Pre-wedding shoot", note: "London as your backdrop" },
+    { id: "proposal", label: "Proposal", note: "The question, caught on camera" },
     { id: "engagement", label: "Engagement", note: "The ring, the families" },
     { id: "bridetobe", label: "Bride to be", note: "Her moment before the day" },
-    { id: "model", label: "Model shoot", note: "Portfolio & fashion" }
+    { id: "graduation", label: "Graduation", note: "Ceremony & portraits" },
+    { id: "model", label: "Model / portrait shoot", note: "Portfolio & fashion" }
   ]
 };

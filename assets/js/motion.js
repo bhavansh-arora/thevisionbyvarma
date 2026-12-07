@@ -148,6 +148,28 @@
         if (reveal) tl.fromTo(reveal, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.35 }, 0.75).to({}, { duration: 0.25 });
       });
 
+      /* Home hero: three frames rise into place, then the wall drifts as you scroll */
+      $$("[data-fhero]", root).forEach(function (hero) {
+        var media = $$("[data-hero-frame] .frame__media", hero);
+        var caps = $$("[data-hero-frame] figcaption", hero);
+        var wall = hero.querySelector(".fhero__wall");
+        var orn = hero.querySelector(".fhero__orn");
+        var foot = hero.querySelector(".fhero__foot");
+        if (media.length) gsap.set(media, { yPercent: 18, autoAlpha: 0, scale: 0.94 });
+        if (caps.length) gsap.set(caps, { autoAlpha: 0 });
+        if (foot) gsap.set(foot, { autoAlpha: 0, y: 16 });
+        introBits.push(function (tl) {
+          if (media.length) tl.to(media, { yPercent: 0, autoAlpha: 1, scale: 1, duration: 1.9, stagger: { each: 0.14, from: "center" }, ease: "expo.out" }, 0.05);
+          if (caps.length) tl.to(caps, { autoAlpha: 1, duration: 1, stagger: 0.1 }, 0.9);
+          if (orn) tl.from(orn, { autoAlpha: 0, scale: 0.85, duration: 2.4, ease: "expo.out" }, 0);
+          if (foot) tl.to(foot, { autoAlpha: 1, y: 0, duration: 1.2 }, 0.8);
+        });
+        if (wall) mm.add("(min-width: 760px)", function () {
+          gsap.to(wall, { yPercent: -9, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
+        });
+        if (orn) gsap.to(orn, { rotate: 40, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
+      });
+
       /* Inner page arches drift at different speeds */
       $$(".archrow", root).forEach(function (row) {
         $$(".archrow__a", row).forEach(function (el, i) {

@@ -92,7 +92,11 @@
       if (!body.classList.contains("menu-open")) header.classList.toggle("is-hidden", y > lastY + 2 && y > 480);
       if (y < lastY - 2) header.classList.remove("is-hidden");
     }
-    if (mbar) mbar.classList.toggle("is-on", y > window.innerHeight * 0.55 && !doc.classList.contains("pt-busy"));
+    if (mbar) {
+      /* The quick-enquiry bar steps aside on the enquiry page and while a booking tool is on screen */
+      var vh = window.innerHeight, toolInView = $$("[data-gradplan], [data-planner], [data-datecheck]").some(function (el) { var r = el.getBoundingClientRect(); return r.top < vh && r.bottom > 0; });
+      mbar.classList.toggle("is-on", y > vh * 0.55 && !doc.classList.contains("pt-busy") && body.getAttribute("data-page") !== "enquire" && !toolInView);
+    }
     lastY = y; ticking = false;
   }
   window.addEventListener("scroll", function () { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
@@ -137,7 +141,7 @@
     veil.classList.remove("is-closed");
     doc.classList.remove("is-preloading");
     setTimeout(function () {
-      veil.classList.remove("is-opening", "is-first");
+      veil.classList.remove("is-opening", "is-first", "is-wide");
       doc.classList.remove("pt-busy");
       onScroll();
       if (cb) cb();
@@ -164,10 +168,13 @@
       var e = 1 - Math.pow(1 - p, 3);
       if (veilNum) veilNum.textContent = String(Math.round(e * target));
       if (p < 1) requestAnimationFrame(tick);
-      else setTimeout(function () {
-        openVeil();
-        document.dispatchEvent(new CustomEvent("site:loaded"));
-      }, 260);
+      else {
+        veil.classList.add("is-wide");
+        setTimeout(function () {
+          openVeil();
+          document.dispatchEvent(new CustomEvent("site:loaded"));
+        }, 620);
+      }
     };
     requestAnimationFrame(tick);
   } else {
@@ -206,7 +213,7 @@
      IN-PLACE PAGE CHANGES
      ========================================================================== */
   var TITLES = {
-    "index": "Varma", "": "Varma", "weddings": "Weddings", "pre-weddings": "Pre-weddings",
+    "index": "Varma", "": "Varma", "weddings": "Weddings", "pre-weddings": "Pre-weddings", "graduations": "Graduations",
     "portfolio": "Portfolio", "about": "About", "enquire": "Your date",
     "preview-pack": "Preview", "404": "Lost"
   };
