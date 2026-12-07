@@ -1,146 +1,145 @@
 <!--meta {
-  "title": "Check your date · The Vision by Varma",
-  "description": "Check if your wedding date is free and send your enquiry to The Vision by Varma in three short steps. Your functions, date and venue travel with it.",
-  "nav": "enquire",
-  "ttl": "Check your <em>date</em>"
+  "title": "Check your date · Varma Photography UK",
+  "description": "Check if your date is free and send your wedding, pre-wedding or model shoot enquiry to Varma Photography UK in three short steps.",
+  "nav": "enquire"
 } -->
-    <section class="page-hero page-hero--enquire">
+    <section class="phero phero--short" data-theme="dark">
       <div class="wrap">
-        <div class="page-hero__top" data-hero><span class="crumbs"><a href="index.html">Home</a><span>/</span><span>Check your date</span></span><span class="label label--dot">Now booking</span></div>
-        <h1 class="h1" data-hero-split>Check your <em>date.</em></h1>
-        <div class="page-hero__foot">
-          <p class="lead" data-hero>Three short steps, about a minute. You'll see right away if your date is open, and your enquiry arrives with everything needed for a proper first reply.</p>
+        <div class="phero__labels" data-hero><span class="label label--dot">Your date</span><span class="label">About a minute</span></div>
+        <h1 class="d1 phero__title" data-hero-split>Check your <em>date.</em></h1>
+        <div class="phero__row">
+          <p class="lead" data-hero>See straight away if your date is open, then send your plans in three short steps. Varma replies personally.</p>
+          <div class="dc" data-datecheck data-hero style="min-width:min(100%,460px)">
+            <div class="dc__row">
+              <label class="dc__field">{{icon:calendar}}<span class="dc__ph" aria-hidden="true">Pick your date</span><input type="date" aria-label="Your date"></label>
+            </div>
+            <div class="dc__result" hidden aria-live="polite"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="sec sec--flush-top">
+    <section class="sec" id="form">
       <div class="wrap eq-layout">
         <form class="eq" data-enquiry novalidate>
-          <div class="eq__top">
-            <span class="eq__count label">Step 1 of 3</span>
-            <span class="eq__bar" aria-hidden="true"><i></i><i></i><i></i></span>
-          </div>
-          <p class="eq__prefilled" data-eq-prefilled hidden>{{icon:check}} We've filled in what you picked earlier. Change anything you like.</p>
+          <div class="eq__head"><span class="eq__count">Step 1 of 3</span><span class="label">Varma Photography</span></div>
+          <div class="eq__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="eq__prefilled" data-eq-prefilled hidden>We've filled in what you picked earlier. Change anything you like.</p>
 
-          <fieldset class="eq__step" data-step="date">
-            <legend class="sr-only">Your date</legend>
-            <h2 class="eq__q">When is the <em>big day?</em></h2>
-            <div class="fields fields--2">
-              <div class="field">
-                <label for="eq-date">Wedding date</label>
-                <input id="eq-date" type="date" name="date" required>
-                <span class="eq__datestatus" aria-live="polite"></span>
-                <span class="field__err">Pick your wedding date (or your best guess).</span>
-              </div>
-              <div class="field">
-                <label for="eq-venue">City or venue</label>
-                <input id="eq-venue" type="text" name="venue" autocomplete="address-level2" placeholder="Where is it happening?" required>
-                <span class="field__err">Tell us the city, even if the venue isn't fixed.</span>
-              </div>
-            </div>
-            <label class="tick" style="justify-self:start"><input type="checkbox" name="flexible" value="yes"><span>Our date is still flexible</span></label>
-          </fieldset>
-
-          <fieldset class="eq__step" data-step="plan">
-            <legend class="sr-only">Your functions</legend>
-            <h2 class="eq__q">Which <em>functions</em> should we cover?</h2>
+          <fieldset class="eq__step">
+            <legend class="sr-only">Your date and booking</legend>
+            <h2 class="eq__title">When, and <em>what for?</em></h2>
             <div class="field">
-              <span class="field__l">Functions (pick all that apply)</span>
+              <label for="eq-date">Your date</label>
+              <input id="eq-date" type="date" name="date" required>
+              <span class="eq__datestatus" aria-live="polite"></span>
+              <span class="field__err">Pick your date (or your best guess).</span>
+            </div>
+            <label class="check"><input type="checkbox" name="flexible" value="yes"> Our date is still flexible</label>
+            <div class="field">
+              <span class="field__label">What are you booking? (pick all that apply)</span>
               <div class="ticks eq__events" data-need-one></div>
-              <span class="field__err">Pick at least one function.</span>
+              <span class="field__err">Pick at least one.</span>
             </div>
             <div class="field">
-              <span class="field__l">Coverage</span>
+              <span class="field__label">If it's a wedding, what kind?</span>
               <div class="ticks">
-                <label class="tick"><input type="radio" name="coverage" value="photo"><span>Photography</span></label>
-                <label class="tick"><input type="radio" name="coverage" value="film"><span>Films</span></label>
-                <label class="tick"><input type="radio" name="coverage" value="both" checked><span>Photography + films</span></label>
-              </div>
-            </div>
-            <div class="field">
-              <span class="field__l">Roughly how many guests?</span>
-              <div class="ticks">
-                <label class="tick"><input type="radio" name="guests" value="Under 150"><span>Under 150</span></label>
-                <label class="tick"><input type="radio" name="guests" value="150–400"><span>150–400</span></label>
-                <label class="tick"><input type="radio" name="guests" value="400–800"><span>400–800</span></label>
-                <label class="tick"><input type="radio" name="guests" value="800+"><span>800+</span></label>
+                <label class="tick"><input type="radio" name="style" value="Tamil"><span>Tamil</span></label>
+                <label class="tick"><input type="radio" name="style" value="Other South Asian"><span>Other South Asian</span></label>
+                <label class="tick"><input type="radio" name="style" value="Church"><span>Church</span></label>
+                <label class="tick"><input type="radio" name="style" value="Civil"><span>Civil</span></label>
+                <label class="tick"><input type="radio" name="style" value="Other / mixed"><span>Other / mixed</span></label>
               </div>
             </div>
           </fieldset>
 
-          <fieldset class="eq__step" data-step="you">
-            <legend class="sr-only">About you</legend>
-            <h2 class="eq__q">And who are <em>we talking to?</em></h2>
-            <div class="fields fields--2">
+          <fieldset class="eq__step">
+            <legend class="sr-only">Where</legend>
+            <h2 class="eq__title">Where is it <em>happening?</em></h2>
+            <div class="fields--2">
               <div class="field">
-                <label for="eq-names">Your names</label>
-                <input id="eq-names" type="text" name="names" autocomplete="name" placeholder="e.g. Priya & Arjun" required>
-                <span class="field__err">Add your names so we know who we're talking to.</span>
+                <label for="eq-venue">Venue or town</label>
+                <input id="eq-venue" type="text" name="venue" autocomplete="address-level2" placeholder="e.g. a London venue, or the town" required>
+                <span class="field__err">Add the town, even if the venue isn't fixed yet.</span>
               </div>
               <div class="field">
-                <label for="eq-phone">WhatsApp number</label>
-                <input id="eq-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+91" required>
-                <span class="field__err">Add a number we can reply on.</span>
-              </div>
-              <div class="field">
-                <label for="eq-email">Email <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
-                <input id="eq-email" type="email" name="email" autocomplete="email">
-                <span class="field__err">That email doesn't look quite right.</span>
-              </div>
-              <div class="field">
-                <label for="eq-heard">How did you find us?</label>
-                <select id="eq-heard" name="heard">
+                <label for="eq-guests">Roughly how many guests? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+                <select id="eq-guests" name="guests">
                   <option value="">Choose one</option>
-                  <option>Instagram</option><option>Google</option><option>A friend or family</option><option>Our venue or planner</option><option>Another wedding we attended</option><option>Other</option>
+                  <option>Just us (a shoot)</option><option>Under 100</option><option>100–300</option><option>300–600</option><option>600+</option>
                 </select>
               </div>
             </div>
             <div class="field">
-              <label for="eq-msg">Anything we should know? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
-              <textarea id="eq-msg" name="message" placeholder="Rituals that matter to your families, the feel you love on our Instagram, timings…"></textarea>
+              <label for="eq-msg">Anything Varma should know? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+              <textarea id="eq-msg" name="message" placeholder="Timings, the rituals that matter to your families, a location you love for the pre-wedding…"></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset class="eq__step">
+            <legend class="sr-only">About you</legend>
+            <h2 class="eq__title">And who are <em>we talking to?</em></h2>
+            <div class="fields--2">
+              <div class="field">
+                <label for="eq-names">Your name(s)</label>
+                <input id="eq-names" type="text" name="names" autocomplete="name" placeholder="e.g. Priya &amp; Karthik" required>
+                <span class="field__err">Add your name so Varma knows who to reply to.</span>
+              </div>
+              <div class="field">
+                <label for="eq-email">Email</label>
+                <input id="eq-email" type="email" name="email" autocomplete="email" inputmode="email" required>
+                <span class="field__err">That email doesn't look quite right.</span>
+              </div>
+              <div class="field">
+                <label for="eq-phone">Phone / WhatsApp <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+                <input id="eq-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+44">
+              </div>
+              <div class="field">
+                <label for="eq-heard">How did you find Varma?</label>
+                <select id="eq-heard" name="heard">
+                  <option value="">Choose one</option>
+                  <option>Instagram</option><option>Google</option><option>A friend or family</option><option>A wedding we went to</option><option>Our venue</option><option>Other</option>
+                </select>
+              </div>
             </div>
             <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
           </fieldset>
 
           <div class="eq__nav">
-            <button type="button" class="btn btn--ghost" data-eq-back hidden>{{icon:arrow-left}}<span class="btn__label">Back</span></button>
-            <button type="submit" class="btn btn--accent btn--lg" data-eq-next data-magnetic><span class="btn__label">Continue</span>{{icon:arrow}}</button>
-            <p class="eq__note" data-reply-promise></p>
+            <button type="button" class="btn btn--line" data-eq-back hidden>{{icon:arrow-left}}<span class="btn__label">Back</span></button>
+            <button type="submit" class="btn btn--pink btn--lg" data-eq-next data-magnetic><span class="btn__label">Continue</span>{{icon:arrow}}</button>
           </div>
+          <p class="eq__promise" data-reply-promise style="margin-top:14px"></p>
 
           <div class="eq__done" aria-live="polite">
             <span class="label label--dot">Enquiry ready</span>
-            <h2 class="eq__q">Thank you, <em data-sent-name>you two</em>.</h2>
-            <p class="lead" data-done-mode></p>
+            <h2 class="eq__title">Thank you, <em data-sent-name>you</em>.</h2>
+            <p data-done-mode style="font-size:1.05rem"></p>
             <dl class="eq__recap"></dl>
             <div class="hero__actions">
-              <a class="btn btn--accent" href="#" data-done-wa target="_blank" rel="noopener" hidden>{{icon:whatsapp}}<span class="btn__label">Send on WhatsApp</span></a>
-              <a class="btn btn--ghost" href="weddings.html"><span class="btn__label">Keep browsing the weddings</span></a>
+              <a class="btn btn--pink" href="{{site.instagram}}" data-done-dm target="_blank" rel="noopener" hidden>{{icon:instagram}}<span class="btn__label">Open Instagram again</span></a>
+              <a class="btn btn--pink" href="#" data-done-wa target="_blank" rel="noopener" hidden>{{icon:whatsapp}}<span class="btn__label">Send on WhatsApp</span></a>
+              <a class="btn btn--line" href="portfolio.html"><span class="btn__label">Keep browsing</span></a>
             </div>
           </div>
-          <p class="note"><b>Smart enquiry:</b> answers from the date check and the coverage planner arrive pre-filled. Each enquiry is tagged Hot / Warm / Nurture (date open, within a year, number of functions, films) and records where the couple came from (Google, Instagram, a venue).</p>
+          <p class="note"><b>Smart enquiry:</b> answers from the date check and the booking builder arrive pre-filled. Each enquiry is tagged Hot / Warm / Nurture and records where the couple came from (Google, Instagram...). With no inbox connected yet, it writes the DM for them: copied, Instagram opens, they paste and send.</p>
         </form>
 
         <aside class="eq-side">
-          <div class="callout" data-reveal id="whatsapp">
-            <span class="label label--accent">{{icon:whatsapp}} Prefer WhatsApp?</span>
-            <p class="tile__h">Your enquiry can go <em>straight to WhatsApp</em>, already written.</p>
-            <p class="tile__text">Finish the steps and tap send: your date, functions and venue are in the message, so there's no back-and-forth to start.</p>
-            <a class="btn btn--ghost" href="enquire.html#whatsapp" data-wa>{{icon:whatsapp}}<span class="btn__label">Or just say hi</span></a>
+          <div class="callout callout--ink" data-reveal>
+            <span class="label label--dot" style="color:var(--pink-soft)">Prefer Instagram?</span>
+            <h3>DM {{site.handle}}</h3>
+            <p>Bookings by DM still work. The form just makes sure nothing gets missed: your date, your plans and how to reach you, in one message.</p>
+            <a class="btn btn--paper btn--block" href="{{site.instagram}}" data-dm target="_blank" rel="noopener">{{icon:instagram}}<span class="btn__label">Open Instagram</span></a>
           </div>
           <div class="callout" data-reveal>
             <span class="label">What happens next</span>
-            <ol class="eq-next">
-              <li><b>01</b><span>Your date is checked against the calendar.</span></li>
-              <li><b>02</b><span>You get a personal reply about your functions.</span></li>
-              <li><b>03</b><span>A call to plan the days and lock your date.</span></li>
+            <ol class="nextlist">
+              <li>Varma reads your enquiry and checks the date.</li>
+              <li>You get a personal reply about your date and plans.</li>
+              <li>If it feels right, you plan the shoot or the day together.</li>
             </ol>
           </div>
-          <a class="callout eq-ig" href="{{site.instagram}}" target="_blank" rel="noopener" data-reveal>
-            <span class="label">{{icon:instagram}} {{site.handle}}</span>
-            <span class="tile__text">{{site.weddings}}+ weddings since {{site.since}}. See the latest on Instagram.</span>
-          </a>
         </aside>
       </div>
     </section>

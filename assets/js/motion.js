@@ -101,6 +101,8 @@
       heroSplits.forEach(splitWords);
       var heroBits = $$("[data-hero]", root);
       var heroMedia = root.querySelector("[data-hero-media]");
+      var heroLetters = $$("[data-hero-letters] > span", root);
+      if (heroLetters.length) gsap.set(heroLetters, { yPercent: 105, autoAlpha: 0 });
       heroSplits.forEach(function (el) { gsap.set(wordsOf(el), WORD_FROM); });
       if (heroBits.length) gsap.set(heroBits, { autoAlpha: 0, y: 26 });
       if (heroMedia) gsap.set(heroMedia, { scale: 1.12, filter: "blur(14px)" });
@@ -112,7 +114,25 @@
           tl.to(wordsOf(el), { yPercent: 0, autoAlpha: 1, rotate: 0, duration: 1.4, stagger: 0.06 }, 0.15 + i * 0.12);
         });
         if (heroBits.length) tl.to(heroBits, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.08 }, 0.55);
+        if (heroLetters.length) tl.to(heroLetters, { yPercent: 0, autoAlpha: 1, duration: 1.5, stagger: 0.07, ease: "expo.out" }, 0.1);
       }
+
+      /* Hero: the photo pushes in and the wordmark drifts up as you scroll away */
+      $$(".hero", root).forEach(function (hero) {
+        var media = hero.querySelector(".hero__media"), word = hero.querySelector(".hero__word");
+        if (media) gsap.to(media, { yPercent: 12, scale: 1.08, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
+        if (word) gsap.to(word, { yPercent: -28, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
+      });
+
+      /* Photo inside the number: the picture drifts inside the digits */
+      $$(".clipnum__n", root).forEach(function (n) {
+        gsap.fromTo(n, { backgroundPosition: "50% 0%", scale: 0.86 }, { backgroundPosition: "50% 100%", scale: 1, ease: "none", scrollTrigger: { trigger: n, start: "top bottom", end: "bottom 30%", scrub: true } });
+      });
+
+      /* Inner hero photo: slow parallax */
+      $$(".phero__media > img, .phero__media > .ph", root).forEach(function (img) {
+        gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
+      });
       if (mode === "preloader") document.addEventListener("site:loaded", function () { setTimeout(playHero, 250); }, { once: true });
       else if (mode === "enter") gsap.delayedCall(0.45, playHero);
       else playHero();
@@ -209,8 +229,8 @@
       /* ---------- Pinned sideways rail (tablet landscape + desktop) ---------- */
       $$("[data-rail]", root).forEach(function (rail) {
         mm.add("(min-width: 900px)", function () {
-          var track = rail.querySelector(".rail__track");
-          var bar = rail.querySelector(".rail__progress i");
+          var track = rail.querySelector(".rail__track, .strip__track");
+          var bar = rail.querySelector(".rail__progress i, .strip__progress i");
           var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth + 40); };
           gsap.to(track, {
             x: function () { return -dist(); }, ease: "none",
@@ -238,7 +258,7 @@
       });
 
       /* ---------- Labels slide in ---------- */
-      $$(".sec-head .label", root).forEach(function (el) {
+      $$(".sh__bar .label", root).forEach(function (el) {
         gsap.fromTo(el, { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 95%", once: true } });
       });
 

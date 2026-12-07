@@ -15,6 +15,7 @@
     {{nav:key}}            aria-current="page" when the page's "nav" matches
     {{src slot 960}}       one image URL from a slot
     {{pos slot}}           a slot's crop point, for object-position
+    {{bg slot 1600}}       a CSS background for a slot (the photo, or its colour field)
     <x-img name="slot" sizes="100vw" [eager] [link] [cat="..."] [class="..."] [pos="50% 30%"]></x-img>
 
   Run:  node build.mjs     (writes the finished pages to the repo root)
@@ -46,6 +47,33 @@ function srcOf(name, want = 960) {
   const w = widths.find((x) => x >= want) || widths[widths.length - 1];
   return s.src[w];
 }
+/* Until the real photo is in, each slot shows a blurred field of wedding colours
+   (silk maroon, gold, marigold, jasmine, dusk...) picked from the slot name, so the
+   page reads like photos loading rather than empty boxes. */
+const TONES = {
+  wedding: ["#5c1630", "#a8792c", "#c9772a", "#2a0d16", "#e6c9a0", "#8e1d3f"],
+  prewedding: ["#2b3447", "#c08a5a", "#e9dcc6", "#1b2030", "#8a6a4a", "#5d6b84"],
+  engagement: ["#9e1a4b", "#e6b8a8", "#3b0f1c", "#d9a066", "#f1e4d6", "#6c2238"],
+  bridetobe: ["#b3134f", "#f0d3c4", "#4a1023", "#d98fa6", "#a8792c", "#f6e9e0"],
+  model: ["#1d1c1a", "#6d6a64", "#c9c2b6", "#3a2f2a", "#a39889", "#0f0f0e"],
+  about: ["#1d1c1a", "#a8792c", "#5c1630", "#e6dccb", "#2b3447", "#121110"]
+};
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function phField(name) {
+  const s = slot(name);
+  const pal = TONES[s.cat] || TONES.wedding;
+  let h = hash(name);
+  const pick = () => { const c = pal[h % pal.length]; h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0; return c; };
+  const at = () => { const v = 10 + (h % 80); h = Math.imul(h ^ (h >>> 11), 2246822519) >>> 0; return v; };
+  const base = pick(), a = pick(), b = pick(), c = pick();
+  return `radial-gradient(circle at ${at()}% ${at()}%, ${a} 0, transparent 46%), radial-gradient(circle at ${at()}% ${at()}%, ${b} 0, transparent 52%), radial-gradient(ellipse at ${at()}% ${at()}%, ${c} 0, transparent 60%), linear-gradient(${base}, ${base})`;
+}
+const CAT_LABEL = { wedding: "Tamil wedding", prewedding: "Pre-wedding", engagement: "Engagement", bridetobe: "Bride to be", model: "Model shoot", about: "Portrait" };
+function bgOf(name, want = 1600) {
+  const src = srcOf(name, want);
+  return src ? `url('${src}')` : phField(name);
+}
+
 function attrs(str) {
   const out = {};
   str.replace(/([\w-]+)(?:="([^"]*)")?/g, (_, k, v) => { out[k] = v === undefined ? true : v; return ""; });
@@ -59,7 +87,8 @@ function ximg(a) {
   let tag;
   if (!s.src) {
     /* Photo not supplied yet: a toned block of the same shape */
-    tag = `<span class="ph"${cls} role="img" aria-label="${esc(alt)}" style="--tone:${s.tone || "#2a211b"};aspect-ratio:${s.w || 4}/${s.h || 5}"><i>${esc(a.name)}</i></span>`;
+    const label = a.label || CAT_LABEL[s.cat] || "Photo";
+    tag = `<span class="ph${a.class ? " " + a.class : ""}" role="img" aria-label="${esc(alt || label)}" style="background:${phField(a.name)};aspect-ratio:${s.w || 4}/${s.h || 5}"><i>${esc(label)}<b>${esc(a.name)}</b></i></span>`;
   } else {
     const widths = Object.keys(s.src).map(Number).sort((x, y) => x - y);
     const srcset = widths.map((w) => `${s.src[w]} ${w}w`).join(", ");
@@ -69,7 +98,7 @@ function ximg(a) {
   }
   if (a.link) {
     const big = s.src ? srcOf(a.name, 2400) : "";
-    return `<a class="lb-link" href="${big || "#"}" data-lightbox="${a.cat || s.cat || "all"}" data-cursor="View" aria-label="Open photo: ${esc(alt)}">${tag}</a>`;
+    return `<a class="lb-link" href="${big || "#"}" data-lightbox="${a.cat || s.cat || "all"}" data-cursor="View" aria-label="Open photo: ${esc(alt || CAT_LABEL[s.cat] || "photo")}">${tag}</a>`;
   }
   return tag;
 }
@@ -81,6 +110,7 @@ function render(text, meta, depth = 0) {
   text = text.replace(/\{\{nav:([\w-]+)\}\}/g, (_, n) => (meta.nav === n ? 'aria-current="page"' : ""));
   text = text.replace(/\{\{src ([\w-]+)(?: (\d+))?\}\}/g, (_, n, w) => srcOf(n, w ? Number(w) : 960));
   text = text.replace(/\{\{pos ([\w-]+)\}\}/g, (_, n) => slot(n).pos || "50% 50%");
+  text = text.replace(/\{\{bg ([\w-]+)(?: (\d+))?\}\}/g, (_, n, w) => bgOf(n, w ? Number(w) : 1600));
   text = text.replace(/\{\{page\.([\w-]+)\}\}/g, (_, k) => String(meta[k] ?? ""));
   text = text.replace(/\{\{site\.([\w-]+)\}\}/g, (_, k) => String(site[k] ?? ""));
   text = text.replace(/<x-img\s+([^>]*?)\s*><\/x-img>/g, (_, a) => ximg(attrs(a)));
@@ -114,6 +144,8 @@ for (const file of pages) {
   meta.schema = meta.schema || "";
   let html = render(layout, meta).replace("{{BODY}}", () => render(body, meta));
   html = bust(html);
+  /* GitHub Pages serves 404.html at any depth: make its links resolve from the site root */
+  if (file === "404.html") html = html.replace("<head>", '<head>\n  <base href="/">');
   if (/\{\{[^}]+\}\}|<x-img/.test(html)) throw new Error(`Unrendered placeholder in ${file}: ${html.match(/\{\{[^}]+\}\}|<x-img[^>]*>/)[0]}`);
   fs.writeFileSync(path.join(ROOT, file), html);
   if (!meta.noindex && file !== "404.html") sitemap.push({ loc: meta.canonical, pri: file === "index.html" ? "1.0" : "0.8" });

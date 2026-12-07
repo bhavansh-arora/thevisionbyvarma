@@ -1,16 +1,16 @@
 <header class="site-header">
-    <a class="brand" href="index.html" aria-label="{{site.name}}, home">
+    <a class="brand" href="index.html" aria-label="Varma Photography, home">
       <span class="brand__mark">{{> mark}}</span>
-      <span class="brand__word">The <em>Vision</em><small>by Varma</small></span>
+      <span class="brand__word"><b>Varma</b><small>Photography · UK</small></span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="weddings.html" {{nav:weddings}}>Weddings</a>
-      <a href="stories.html" {{nav:stories}}>Stories</a>
-      <a href="experience.html" {{nav:experience}}>Experience</a>
+      <a href="pre-weddings.html" {{nav:prewedding}}>Pre-weddings</a>
+      <a href="portfolio.html" {{nav:portfolio}}>Portfolio</a>
       <a href="about.html" {{nav:about}}>About</a>
     </nav>
     <div class="header__actions">
-      <a class="btn btn--sm btn--accent header__cta" href="enquire.html" data-magnetic><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
+      <a class="btn btn--sm btn--pink header__cta" href="enquire.html" data-magnetic><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-toggle__lines" aria-hidden="true"><i></i><i></i></span><span class="menu-toggle__text">Menu</span></button>
     </div>
   </header>
@@ -18,12 +18,12 @@
   <div class="menu" id="menu" inert>
     <div class="menu__inner">
       <nav class="menu__list" aria-label="Menu">
-        <a href="index.html" {{nav:home}}><small>01</small>Home</a>
-        <a href="weddings.html" {{nav:weddings}}><small>02</small>Weddings</a>
-        <a href="stories.html" {{nav:stories}}><small>03</small>Stories</a>
-        <a href="experience.html" {{nav:experience}}><small>04</small>Experience</a>
-        <a href="about.html" {{nav:about}}><small>05</small>About</a>
-        <a href="enquire.html" {{nav:enquire}}><small>06</small>Check your date</a>
+        <a href="index.html" {{nav:home}}>Home<small>01</small></a>
+        <a href="weddings.html" {{nav:weddings}}>Weddings<small>02</small></a>
+        <a href="pre-weddings.html" {{nav:prewedding}}>Pre-weddings<small>03</small></a>
+        <a href="portfolio.html" {{nav:portfolio}}>Portfolio<small>04</small></a>
+        <a href="about.html" {{nav:about}}>About<small>05</small></a>
+        <a href="enquire.html" {{nav:enquire}}>Your date<small>06</small></a>
       </nav>
       <div class="menu__foot">
         <a class="menu__ig" href="{{site.instagram}}" target="_blank" rel="noopener">{{icon:instagram}}<span>{{site.handle}}</span></a>
@@ -34,5 +34,5 @@
 
   <div class="mbar" aria-label="Quick enquiry">
     <a class="mbar__main" href="enquire.html">{{icon:calendar}}<span>Check your date</span></a>
-    <a class="mbar__wa" href="enquire.html#whatsapp" data-wa aria-label="Message on WhatsApp">{{icon:whatsapp}}</a>
+    <a class="mbar__wa" href="enquire.html" data-dm aria-label="Message on Instagram">{{icon:instagram}}</a>
   </div>

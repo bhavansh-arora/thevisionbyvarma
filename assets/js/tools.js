@@ -1,10 +1,10 @@
 /* ==========================================================================
-   The Vision by Varma — booking tools
+   Varma Photography — booking tools
    · Date check: is our date free? (reads bookedDates / limitedDates)
-   · Coverage planner: pick your functions, see the plan, send it on
-   · Enquiry: 3 short steps. Answers from the date check and the planner
-     travel with it. Sends to formEndpoint, or hands a pre-filled message to
-     WhatsApp / email, so nothing waits in a DM inbox.
+   · Booking builder: pick what you're booking (wedding, pre-wedding...)
+   · Enquiry: 3 short steps. Answers from the date check and the builder
+     travel with it. Sends to formEndpoint, or hands a ready-written message
+     to WhatsApp, email or an Instagram DM, so nothing is lost.
    ========================================================================== */
 (function () {
   "use strict";
@@ -50,10 +50,10 @@
     return { key: "open", date: d, months: months };
   }
   var STATUS_TEXT = {
-    open: { tag: "Open", text: "Good news: this date is open. Dates go quickly in wedding season, so send your details to hold it." },
-    limited: { tag: "Limited", text: "One team is still free on this date. Send your details today and we'll confirm personally." },
-    booked: { tag: "Taken", text: "This date is already booked. Send it anyway: we'll tell you honestly what's possible, and other dates nearby are often free." },
-    past: { tag: "Past", text: "That date has passed. Pick your wedding date to check it." }
+    open: { tag: "Open", text: "Good news: this date is open right now. Popular dates go first, so send your details and ask Varma to hold it." },
+    limited: { tag: "Nearly full", text: "This date is nearly full. Send your details today and Varma will confirm personally." },
+    booked: { tag: "Taken", text: "This date is already booked. Send your details anyway for an honest answer. Nearby dates are often still free." },
+    past: { tag: "Past", text: "That date has passed. Pick your date to check it." }
   };
   function nearbyFree(d) {
     var out = [];
@@ -81,6 +81,7 @@
       if (plan.date && !input.value) input.value = plan.date;
       function show() {
         var st = dateStatus(input.value);
+        box.classList.toggle("has-value", !!input.value);
         box.setAttribute("data-status", st.key);
         if (st.key === "none") { out.hidden = true; return; }
         out.hidden = false;
@@ -102,7 +103,7 @@
   }
 
   /* ==========================================================================
-     COVERAGE PLANNER — [data-planner]
+     BOOKING BUILDER — [data-planner]
      ========================================================================== */
   function initPlanner(root) {
     $$("[data-planner]", root).forEach(function (pl) {
@@ -110,42 +111,35 @@
       var sum = $(".planner__summary", pl);
       if (!list) return;
       var plan = readPlan();
-      var chosen = plan.events || ["haldi", "wedding", "reception"];
+      var chosen = plan.events || ["wedding", "prewedding"];
       list.innerHTML = EVENTS.map(function (ev, i) {
         var on = chosen.indexOf(ev.id) > -1;
         return '<button type="button" class="pev' + (on ? " is-on" : "") + '" data-ev="' + ev.id + '" aria-pressed="' + on + '">' +
           '<span class="pev__n">' + String(i + 1).padStart(2, "0") + '</span><span class="pev__t">' + ev.label + '</span><span class="pev__s">' + (ev.note || "") + '</span><i class="pev__tick" aria-hidden="true"></i></button>';
       }).join("");
-      var cov = plan.coverage || "both";
-      $$("[data-cov]", pl).forEach(function (b) { var on = b.getAttribute("data-cov") === cov; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on); });
 
       function update() {
         var evs = $$(".pev.is-on", list).map(function (b) { return b.getAttribute("data-ev"); });
-        var c = ($(".is-active[data-cov]", pl) || {}).getAttribute ? $(".is-active[data-cov]", pl).getAttribute("data-cov") : "both";
         var labels = evs.map(function (id) { var e = EVENTS.filter(function (x) { return x.id === id; })[0]; return e ? e.label : id; });
-        var main = evs.filter(function (id) { return id !== "prewedding"; }).length;
-        var days = Math.max(1, Math.ceil(main / 2.5));
-        savePlan({ events: evs, coverage: c });
-        if (sum) {
-          $(".planner__count", sum).textContent = String(evs.length).padStart(2, "0");
-          $(".planner__days", sum).textContent = evs.length ? "About " + days + (days > 1 ? " days" : " day") + " of celebrations" + (evs.indexOf("prewedding") > -1 ? ", plus a pre-wedding shoot" : "") : "Pick the functions you're planning";
-          $(".planner__list", sum).innerHTML = labels.length ? labels.map(function (l) { return "<li>" + l + "</li>"; }).join("") : "<li class='is-empty'>Nothing picked yet</li>";
-          $(".planner__cov", sum).textContent = { photo: "Photography", film: "Films", both: "Photography + films" }[c];
-          var go = $("[data-plan-go]", sum);
-          if (go) go.setAttribute("href", "enquire.html?events=" + evs.join(",") + "&coverage=" + c);
-        }
+        savePlan({ events: evs });
+        if (!sum) return;
+        $(".planner__count", sum).textContent = String(evs.length).padStart(2, "0");
+        var hasW = evs.indexOf("wedding") > -1, hasP = evs.indexOf("prewedding") > -1;
+        var extra = evs.length - (hasW ? 1 : 0) - (hasP ? 1 : 0);
+        var line = !evs.length ? "Tap what you're planning" :
+          hasW && hasP ? "The full story: a pre-wedding shoot first, then the day itself" + (extra ? ", plus " + extra + " more" : "") :
+          hasW ? "Your wedding day, start to finish" + (extra ? ", plus " + extra + " more" : "") :
+          evs.length > 1 ? "A few shoots, one photographer" : labels[0] + ": just you and the camera";
+        $(".planner__days", sum).textContent = line;
+        $(".planner__list", sum).innerHTML = labels.length ? labels.map(function (l) { return "<li>" + l + "</li>"; }).join("") : "<li class='is-empty'>Nothing picked yet</li>";
+        var go = $("[data-plan-go]", sum);
+        if (go) go.setAttribute("href", "enquire.html?events=" + evs.join(","));
       }
       list.addEventListener("click", function (e) {
         var b = e.target.closest(".pev"); if (!b) return;
         var on = !b.classList.contains("is-on");
         b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on);
         update();
-      });
-      $$("[data-cov]", pl).forEach(function (b) {
-        b.addEventListener("click", function () {
-          $$("[data-cov]", pl).forEach(function (x) { x.classList.remove("is-active"); x.setAttribute("aria-pressed", "false"); });
-          b.classList.add("is-active"); b.setAttribute("aria-pressed", "true"); update();
-        });
       });
       update();
     });
@@ -154,6 +148,15 @@
   /* ==========================================================================
      ENQUIRY — [data-enquiry]
      ========================================================================== */
+  function copyText(t) {
+    try { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t); } catch (e) { /* fall through */ }
+    var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) { /* ignore */ } ta.remove();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]"); if (b) copyText(b.getAttribute("data-copy"));
+  });
+
   function initEnquiry(root) {
     var form = $("[data-enquiry]", root);
     if (!form) return;
@@ -176,13 +179,13 @@
     var pre = {
       date: params.get("date") || plan.date || "",
       events: (params.get("events") || "").split(",").filter(Boolean),
-      coverage: params.get("coverage") || plan.coverage || ""
+      style: params.get("style") || ""
     };
     if (!pre.events.length && plan.events) pre.events = plan.events;
     var dateInput = form.querySelector('input[name="date"]');
     if (dateInput) { dateInput.min = iso(new Date()); if (pre.date) dateInput.value = pre.date; }
     pre.events.forEach(function (id) { var c = form.querySelector('input[name="events"][value="' + id + '"]'); if (c) c.checked = true; });
-    if (pre.coverage) { var r = form.querySelector('input[name="coverage"][value="' + pre.coverage + '"]'); if (r) r.checked = true; }
+    if (pre.style) { var r = form.querySelector('input[name="style"][value="' + pre.style + '"]'); if (r) r.checked = true; }
     var preNote = $("[data-eq-prefilled]", form);
     if (preNote && (pre.date || pre.events.length)) preNote.hidden = false;
 
@@ -192,7 +195,7 @@
       if (!dStat || !dateInput) return;
       var st = dateStatus(dateInput.value);
       dStat.setAttribute("data-status", st.key);
-      dStat.textContent = st.key === "none" ? "" : STATUS_TEXT[st.key].tag + " · " + (st.key === "open" ? "this date is free right now" : st.key === "limited" ? "one team left on this date" : st.key === "booked" ? "already booked, but ask anyway" : "pick a future date");
+      dStat.textContent = st.key === "none" ? "" : STATUS_TEXT[st.key].tag + " · " + (st.key === "open" ? "this date is free right now" : st.key === "limited" ? "only a little room left on this date" : st.key === "booked" ? "already booked, but ask anyway" : "pick a future date");
     }
     if (dateInput) { dateInput.addEventListener("change", showDate); dateInput.addEventListener("input", showDate); showDate(); }
 
@@ -233,8 +236,8 @@
       var score = 0;
       if (st.key === "open" || st.key === "limited") score += 2;
       if (st.months !== undefined && st.months <= 12) score += 1;
-      if (d.events.length >= 3) score += 1;
-      if (d.coverage === "both") score += 1;
+      if (d.events.indexOf("wedding") > -1) score += 1;
+      if (d.events.length >= 2) score += 1;
       if (d.phone) score += 1;
       return score >= 5 ? "Hot" : score >= 3 ? "Warm" : "Nurture";
     }
@@ -242,12 +245,12 @@
       var evLabels = d.events.map(function (id) { var e = EVENTS.filter(function (x) { return x.id === id; })[0]; return e ? e.label : id; });
       var st = dateStatus(d.date);
       return {
-        "Couple": d.names || "",
-        "Wedding date": st.date ? pretty(st.date) + " (" + (STATUS_TEXT[st.key] ? STATUS_TEXT[st.key].tag : "") + ")" : (d.date || "Not fixed yet"),
+        "Name(s)": d.names || "",
+        "Date": st.date ? pretty(st.date) + " (" + (STATUS_TEXT[st.key] ? STATUS_TEXT[st.key].tag : "") + ")" : (d.date || "Not fixed yet"),
         "Date flexible": d.flexible ? "Yes" : "No",
-        "City / venue": d.venue || "",
-        "Functions": evLabels.join(", ") || "Not sure yet",
-        "Coverage": { photo: "Photography", film: "Films", both: "Photography + films" }[d.coverage] || "Not sure yet",
+        "Booking": evLabels.join(", ") || "Not sure yet",
+        "Wedding": d.style || "",
+        "Venue / town": d.venue || "",
         "Guests": d.guests || "",
         "WhatsApp / phone": d.phone || "",
         "Email": d.email || "",
@@ -258,19 +261,24 @@
       };
     }
     function asText(s) {
-      return "Hi! We'd love to check your availability for our wedding.\n\n" + Object.keys(s).filter(function (k) { return s[k] && k !== "Lead" && k !== "Source"; }).map(function (k) { return k + ": " + s[k]; }).join("\n");
+      return "Hi Varma! I found you through your website and would love to check your availability.\n\n" + Object.keys(s).filter(function (k) { return s[k] && k !== "Lead" && k !== "Source"; }).map(function (k) { return k + ": " + s[k]; }).join("\n");
     }
     function finish(s, mode) {
       form.classList.add("is-sent");
       var done = $(".eq__done", form);
       if (done) {
-        var nm = $("[data-sent-name]", done); if (nm) nm.textContent = (s.Couple || "").split(/[ &,]/)[0] || "you two";
+        var nm = $("[data-sent-name]", done); if (nm) nm.textContent = (s["Name(s)"] || "").split(/[ &,]/)[0] || "you";
         var dl = $(".eq__recap", done);
         if (dl) dl.innerHTML = Object.keys(s).filter(function (k) { return s[k] && k !== "Source"; }).map(function (k) { return "<div><dt>" + k + "</dt><dd>" + String(s[k]).replace(/</g, "&lt;") + "</dd></div>"; }).join("");
         var wa = $("[data-done-wa]", done), href = TVV.waHref ? TVV.waHref(asText(s)) : "";
         if (wa) { if (href) { wa.hidden = false; wa.setAttribute("href", href); } else wa.hidden = true; }
         var msg = $("[data-done-mode]", done);
-        if (msg) msg.textContent = mode === "sent" ? "Your enquiry is in. You'll get a personal reply about your date." : mode === "handoff" ? "We've opened your message, ready to send. Tap send so it reaches us." : "Preview mode: the form isn't connected yet, so nothing was sent. This is exactly what would arrive, already sorted.";
+        if (msg) msg.textContent = mode === "sent" ? "Your enquiry is in. You'll get a personal reply about your date." :
+          mode === "handoff" ? "Your message is open and ready. Tap send so it reaches Varma." :
+          mode === "dm" ? "Your enquiry is copied. Instagram has opened in a new tab: paste it into the chat with @thevisionby_varma and send." :
+          "Preview mode: the form isn't connected yet, so nothing was sent. This is exactly what would arrive, already sorted.";
+        var dm = $("[data-done-dm]", done);
+        if (dm) { dm.hidden = mode !== "dm"; if (CFG.instagramDM) dm.setAttribute("href", CFG.instagramDM); dm.setAttribute("data-copy", asText(s)); }
       }
       if (TVV.scrollToEl) TVV.scrollToEl(form, -110);
       store.set("tvv_plan", "");
@@ -283,7 +291,7 @@
       var s = summary(d);
       if (CFG.formEndpoint) {
         btnNext.setAttribute("aria-busy", "true");
-        fetch(CFG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.assign({ _subject: "Wedding enquiry: " + s.Couple + " (" + s.Lead + ")" }, s, { page: location.href })) })
+        fetch(CFG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.assign({ _subject: "Enquiry: " + s["Name(s)"] + " (" + s.Lead + ")" }, s, { page: location.href })) })
           .then(function (r) { if (!r.ok) throw new Error(); finish(s, "sent"); })
           .catch(function () { handoff(s); })
           .then(function () { btnNext.removeAttribute("aria-busy"); });
@@ -292,7 +300,13 @@
     function handoff(s) {
       var wa = TVV.waHref ? TVV.waHref(asText(s)) : "";
       if (wa) { window.open(wa, "_blank", "noopener"); finish(s, "handoff"); return; }
-      if (CFG.email) { location.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent("Wedding enquiry: " + s.Couple) + "&body=" + encodeURIComponent(asText(s)); finish(s, "handoff"); return; }
+      if (CFG.email) { location.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent("Enquiry: " + s["Name(s)"]) + "&body=" + encodeURIComponent(asText(s)); finish(s, "handoff"); return; }
+      if (CFG.instagramDM) {
+        /* Works today with no setup: the message is written for them, they paste it into the DM */
+        copyText(asText(s));
+        window.open(CFG.instagramDM, "_blank", "noopener");
+        finish(s, "dm"); return;
+      }
       finish(s, "preview");
     }
     if (btnNext) btnNext.addEventListener("click", function (e) {
@@ -311,6 +325,7 @@
   function initSlideshow(root) {
     $$("[data-slideshow]", root).forEach(function (hero) {
       var slides = $$(".hero__slide", hero), dots = $$(".hero__dots button", hero);
+      var cap = $(".hero__cap", hero), num = $(".hero__num", hero);
       if (slides.length < 2) return;
       var i = 0, DUR = 6000, timer = null;
       var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -318,6 +333,8 @@
         slides[i].classList.toggle("is-on", false); if (dots[i]) dots[i].classList.toggle("is-on", false);
         i = (n + slides.length) % slides.length;
         slides[i].classList.add("is-on");
+        if (cap) cap.textContent = slides[i].getAttribute("data-cap") || "";
+        if (num) num.textContent = String(i + 1).padStart(2, "0");
         if (dots[i]) { dots[i].style.setProperty("--dur", DUR + "ms"); void dots[i].offsetWidth; dots[i].classList.add("is-on"); }
         clearTimeout(timer); if (!still) timer = setTimeout(function () { show(i + 1); }, DUR);
       }
