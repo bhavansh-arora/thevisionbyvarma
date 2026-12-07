@@ -3,215 +3,177 @@
   "description": "UK based wedding, pre-wedding and model photographer since 2014, with more than 500 weddings captured. Tamil weddings, London pre-weddings, engagements. Check your date online.",
   "nav": "home"
 } -->
-    <section class="hero" data-theme="dark" data-slideshow>
-      <div class="hero__media" data-hero-media>
+    <section class="ahero" data-ahero data-slideshow>
+      <div class="ahero__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
+
+      <div class="wrap ahero__head">
+        <span class="kicker" data-hero>UK based · Since {{site.since}}</span>
+        <h1 class="ahero__title" data-hero-split>Every ritual, <em>every glance.</em></h1>
+      </div>
+
+      <div class="ahero__side ahero__side--l fill" aria-hidden="true"><x-img name="w-2" sizes="18vw" class="ph--quiet"></x-img></div>
+      <div class="ahero__side ahero__side--r fill" aria-hidden="true"><x-img name="p-2" sizes="18vw" class="ph--quiet"></x-img></div>
+      <div class="ahero__lines" aria-hidden="true"><i></i><i></i></div>
+
+      <div class="ahero__media" data-theme="dark">
         <div class="hero__slide is-on" data-cap="Tamil wedding"><x-img name="hero-1" sizes="100vw" eager></x-img></div>
         <div class="hero__slide" data-cap="Pre-wedding · St Paul's"><x-img name="hero-2" sizes="100vw"></x-img></div>
         <div class="hero__slide" data-cap="Bride to be"><x-img name="hero-3" sizes="100vw"></x-img></div>
         <div class="hero__slide" data-cap="Engagement"><x-img name="hero-4" sizes="100vw"></x-img></div>
       </div>
 
-      <div class="wrap hero__top">
-        <div style="display:grid;gap:10px" data-hero>
-          <span class="label label--dot">UK based · Since {{site.since}}</span>
-          <span class="label label--hide-sm">{{site.weddings}}+ weddings captured</span>
-        </div>
-        <div class="hero__count" data-hero>
+      <div class="ahero__reveal" aria-hidden="true">
+        <span class="kicker kicker--light">The Vision by Varma</span>
+        <p class="d2"><em>{{site.weddings}}+ weddings</em> captured since {{site.since}}.</p>
+      </div>
+
+      <div class="ahero__foot">
+        <div class="ahero__stat" data-hero><b>{{site.weddings}}<sup>+</sup></b><span class="label">Weddings captured</span></div>
+        <div class="ahero__count" data-hero>
           <b><span class="hero__num">01</span> / 04</b>
           <span class="hero__cap">Tamil wedding</span>
           <div class="hero__dots" aria-label="Photos"><button type="button" class="is-on" aria-label="Photo 1"><i></i></button><button type="button" aria-label="Photo 2"><i></i></button><button type="button" aria-label="Photo 3"><i></i></button><button type="button" aria-label="Photo 4"><i></i></button></div>
         </div>
       </div>
-
-      <div class="wrap hero__bottom">
-        <div class="hero__row">
-          <div>
-            <h1 class="hero__h1" data-hero-split>Wedding, pre-wedding &amp; model photographer. <em class="nobr">UK based.</em></h1>
-            <p class="note"><b>Why this hero:</b> today every booking starts with a DM. Now the first screen shows the work, says who Varma is in one line, and lets a couple check their date straight away.</p>
-          </div>
-          <div class="hero__actions" data-hero>
-            <a class="btn btn--pink btn--lg" href="enquire.html" data-magnetic><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
-            <a class="btn btn--line btn--lg" href="portfolio.html" data-magnetic><span class="btn__label">See the work</span></a>
-          </div>
-        </div>
-        <span class="hero__word fitword" data-fit data-hero-letters aria-hidden="true"><span>V</span><span>a</span><span>r</span><span>m</span><span>a</span></span>
-      </div>
     </section>
 
-    <section class="sec">
+    <section class="sec statement">
       <div class="wrap">
-        <div class="sh__bar" style="margin-bottom:clamp(28px,4vw,56px)"><span class="label">01 · The Vision by Varma</span><span class="label">{{site.since}} – today</span></div>
-        <p class="statement__text" data-words>Since {{site.since}}, more than {{site.weddings}} weddings <span class="statement__pic w-keep"><x-img name="w-2" sizes="160px"></x-img></span> across the UK. Tamil weddings, <em>London</em> pre-weddings <span class="statement__pic w-keep"><x-img name="p-2" sizes="160px"></x-img></span>, engagements, brides-to-be and model shoots. <em>One photographer</em>, one way of seeing.</p>
+        <span class="kicker">The Vision by Varma</span>
+        <p class="statement__text" data-words>Tamil weddings <span class="statement__pic w-keep"><x-img name="w-3" sizes="160px"></x-img></span>, London pre-weddings <span class="statement__pic w-keep"><x-img name="p-3" sizes="160px"></x-img></span>, engagements, brides-to-be and model shoots. One photographer, <em>one way of seeing.</em></p>
+        <p class="note"><b>Why this opening:</b> today every booking starts with a DM. Here the first screen shows the work in an arch that opens as you scroll, then the proof: 500+ weddings since 2014.</p>
         <div class="facts">
           <div class="fact" data-reveal><b><span data-count="{{site.weddings}}">{{site.weddings}}</span><sup>+</sup></b><span>Weddings captured</span></div>
           <div class="fact" data-reveal><b>{{site.since}}</b><span>Behind the camera since</span></div>
           <div class="fact" data-reveal><b>UK</b><span>Based</span></div>
-          <div class="fact" data-reveal><b>05</b><span>Kinds of shoot</span></div>
+          <div class="fact" data-reveal><b>5</b><span>Kinds of shoot</span></div>
         </div>
         <p class="note"><b>Real figures only:</b> 500+ weddings, since 2014, UK based and the five kinds of shoot all come straight from the Instagram bio and highlights.</p>
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track"><div class="marquee__group">
-        <span>Tamil weddings {{icon:spark}}</span><span><em>Pre-weddings</em> {{icon:spark}}</span><span>St Paul's {{icon:spark}}</span><span><em>Engagements</em> {{icon:spark}}</span><span>Bride to be {{icon:spark}}</span><span><em>Model shoots</em> {{icon:spark}}</span>
-      </div></div>
-    </div>
+    <section class="coll" data-theme="cream" data-rail>
+      <div class="wrap coll__head">
+        <span class="kicker kicker--left">The collections</span>
+        <h2 class="d2" data-split>Find your <em>kind of day.</em></h2>
+        <p class="lead" data-reveal>The best of the Instagram highlights, gathered into galleries and sorted the way couples search: by the day they're planning.</p>
+      </div>
+      <div class="coll__viewport">
+        <div class="coll__track">
+          <a class="ccard" href="weddings.html" data-cursor="Open">
+            <div class="ccard__pic"><x-img name="w-1" sizes="(min-width:900px) 26vw, 72vw"></x-img></div>
+            <div class="ccard__meta"><span class="ccard__n">I.</span><h3 class="ccard__t">Tamil <em>weddings</em></h3><span class="ccard__s">The rituals, the families, the light</span></div>
+          </a>
+          <a class="ccard ccard--oval" href="pre-weddings.html" data-cursor="Open">
+            <div class="ccard__pic"><x-img name="p-1" sizes="(min-width:900px) 26vw, 72vw"></x-img></div>
+            <div class="ccard__meta"><span class="ccard__n">II.</span><h3 class="ccard__t">Pre-<em>weddings</em></h3><span class="ccard__s">London, just the two of you</span></div>
+          </a>
+          <a class="ccard" href="pre-weddings.html#stpauls" data-cursor="Open">
+            <div class="ccard__pic"><x-img name="p-7" sizes="(min-width:900px) 26vw, 72vw"></x-img></div>
+            <div class="ccard__meta"><span class="ccard__n">III.</span><h3 class="ccard__t">St <em>Paul's</em></h3><span class="ccard__s">Steps, columns, a dome</span></div>
+          </a>
+          <a class="ccard ccard--soft" href="portfolio.html?cat=engagement" data-cursor="Open">
+            <div class="ccard__pic"><x-img name="e-1" sizes="(min-width:900px) 26vw, 72vw"></x-img></div>
+            <div class="ccard__meta"><span class="ccard__n">IV.</span><h3 class="ccard__t">Engage<em>ments</em></h3><span class="ccard__s">The ring and the families</span></div>
+          </a>
+          <a class="ccard" href="portfolio.html?cat=bridetobe" data-cursor="Open">
+            <div class="ccard__pic"><x-img name="b-1" sizes="(min-width:900px) 26vw, 72vw"></x-img></div>
+            <div class="ccard__meta"><span class="ccard__n">V.</span><h3 class="ccard__t">Bride <em>to be</em></h3><span class="ccard__s">Her moment before the day</span></div>
+          </a>
+          <a class="ccard ccard--oval" href="portfolio.html?cat=model" data-cursor="Open">
+            <div class="ccard__pic"><x-img name="m-1" sizes="(min-width:900px) 26vw, 72vw"></x-img></div>
+            <div class="ccard__meta"><span class="ccard__n">VI.</span><h3 class="ccard__t">Model <em>shoots</em></h3><span class="ccard__s">Portfolio &amp; fashion</span></div>
+          </a>
+        </div>
+      </div>
+      <div class="coll__progress" aria-hidden="true"><i></i></div>
+      <div class="wrap"><p class="note"><b>Galleries instead of highlights:</b> on Instagram the best work hides in story highlights that Google can't see. Here each one becomes a page that can rank, e.g. "Tamil wedding photographer UK".</p></div>
+    </section>
 
-    <section class="sec" id="work">
-      <div class="wrap">
-        <div class="sh">
-          <div class="sh__bar"><span class="label">02 · The work</span><span class="label">5 galleries</span></div>
-          <div class="sh__row">
-            <h2 class="d2" data-split>Pick a <em>gallery.</em></h2>
-            <p class="lead" data-reveal>The best of the Instagram highlights, sorted the way couples search: by the kind of day they're planning.</p>
+    <section class="sec">
+      <div class="wrap pw">
+        <div class="pw__media">
+          <div class="pw__main fill archframe" data-wipe><x-img name="p-4" sizes="(min-width:900px) 46vw, 88vw" link></x-img></div>
+          <div class="pw__small fill" data-speed="-1"><x-img name="p-5" sizes="(min-width:900px) 24vw, 44vw" link></x-img></div>
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200"><defs><path id="badge-home" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#badge-home" textLength="470" lengthAdjust="spacing">Pre-weddings · St Paul's · London ·</textPath></text></svg>
           </div>
         </div>
-        <nav class="gx" data-gx aria-label="Galleries">
-          <a class="gx__row" href="weddings.html" data-cursor="Open">
-            <span class="gx__n">01</span><span class="gx__t">Tamil <em>weddings</em></span>
-            <span class="gx__meta"><span class="gx__arrow">{{icon:arrow}}</span></span>
-            <span class="gx__thumbs"><x-img name="w-1" sizes="30vw"></x-img><x-img name="w-4" sizes="30vw"></x-img><x-img name="w-6" sizes="30vw"></x-img></span>
-          </a>
-          <a class="gx__row" href="pre-weddings.html" data-cursor="Open">
-            <span class="gx__n">02</span><span class="gx__t">Pre-<em>weddings</em></span>
-            <span class="gx__meta"><span class="gx__arrow">{{icon:arrow}}</span></span>
-            <span class="gx__thumbs"><x-img name="p-1" sizes="30vw"></x-img><x-img name="p-4" sizes="30vw"></x-img><x-img name="p-6" sizes="30vw"></x-img></span>
-          </a>
-          <a class="gx__row" href="portfolio.html?cat=engagement" data-cursor="Open">
-            <span class="gx__n">03</span><span class="gx__t">Engage<em>ments</em></span>
-            <span class="gx__meta"><span class="gx__arrow">{{icon:arrow}}</span></span>
-            <span class="gx__thumbs"><x-img name="e-1" sizes="30vw"></x-img><x-img name="e-3" sizes="30vw"></x-img><x-img name="e-4" sizes="30vw"></x-img></span>
-          </a>
-          <a class="gx__row" href="portfolio.html?cat=bridetobe" data-cursor="Open">
-            <span class="gx__n">04</span><span class="gx__t">Bride <em>to be</em></span>
-            <span class="gx__meta"><span class="gx__arrow">{{icon:arrow}}</span></span>
-            <span class="gx__thumbs"><x-img name="b-1" sizes="30vw"></x-img><x-img name="b-2" sizes="30vw"></x-img><x-img name="b-4" sizes="30vw"></x-img></span>
-          </a>
-          <a class="gx__row" href="portfolio.html?cat=model" data-cursor="Open">
-            <span class="gx__n">05</span><span class="gx__t">Model <em>shoots</em></span>
-            <span class="gx__meta"><span class="gx__arrow">{{icon:arrow}}</span></span>
-            <span class="gx__thumbs"><x-img name="m-1" sizes="30vw"></x-img><x-img name="m-2" sizes="30vw"></x-img><x-img name="m-3" sizes="30vw"></x-img></span>
-          </a>
-        </nav>
-        <p class="note"><b>Galleries instead of highlights:</b> on Instagram the best work hides in story highlights that Google can't see. Here each one becomes a page that can rank, e.g. "Tamil wedding photographer UK".</p>
-      </div>
-    </section>
-
-    <section class="sec sec--flush-top">
-      <div class="wrap clipnum">
-        <span class="clipnum__n" aria-hidden="true" style="background-image:{{bg w-3 1600}}">{{site.weddings}}<sup>+</sup></span>
-        <div class="clipnum__cap">
-          <p class="d3" data-split>Weddings captured since {{site.since}}. <em>Yours could be next.</em></p>
-          <a class="link" href="weddings.html">See the weddings {{icon:arrow}}</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" data-theme="paper2">
-      <div class="wrap feature">
-        <div class="feature__media" data-wipe><x-img name="p-1" sizes="(min-width:900px) 52vw, 100vw" link></x-img></div>
-        <div class="feature__body">
-          <span class="label label--dot">03 · Pre-weddings in London</span>
+        <div class="pw__body">
+          <span class="kicker kicker--left">Pre-weddings in London</span>
           <h2 class="d2" data-split>St Paul's, <em>as your backdrop.</em></h2>
           <div class="prose" data-reveal>
             <p>The pre-wedding shoot is where you two get used to the camera before the big day, and come away with photos for the invitations and the save-the-dates.</p>
             <p>London's landmarks do the rest. St Paul's has its own highlight on Instagram for a reason.</p>
           </div>
-          <div class="feature__small" data-speed="1"><x-img name="p-3" sizes="340px"></x-img></div>
           <div data-reveal><a class="btn btn--line" href="pre-weddings.html" data-magnetic><span class="btn__label">See pre-weddings</span>{{icon:arrow}}</a></div>
         </div>
       </div>
     </section>
 
-    <section class="strip" data-theme="dark" data-rail>
-      <div class="wrap strip__head">
-        <div style="display:grid;gap:20px"><span class="label label--dot">04 · Contact sheet</span><h2 class="d2" data-split>Frame <em>by frame.</em></h2></div>
-        <a class="link" href="portfolio.html">The full portfolio {{icon:arrow}}</a>
-      </div>
-      <div class="strip__viewport">
-        <div class="strip__track">
-          <figure class="frame"><div class="frame__pic"><x-img name="w-5" sizes="(min-width:900px) 27vw, 74vw" link></x-img></div><figcaption class="frame__edge"><b>01A</b><span>Tamil wedding</span></figcaption></figure>
-          <figure class="frame"><div class="frame__pic"><x-img name="p-5" sizes="(min-width:900px) 27vw, 74vw" link></x-img></div><figcaption class="frame__edge"><b>02A</b><span>Pre-wedding</span></figcaption></figure>
-          <figure class="frame"><div class="frame__pic"><x-img name="b-3" sizes="(min-width:900px) 27vw, 74vw" link></x-img></div><figcaption class="frame__edge"><b>03A</b><span>Bride to be</span></figcaption></figure>
-          <figure class="frame"><div class="frame__pic"><x-img name="w-7" sizes="(min-width:900px) 27vw, 74vw" link></x-img></div><figcaption class="frame__edge"><b>04A</b><span>Tamil wedding</span></figcaption></figure>
-          <figure class="frame"><div class="frame__pic"><x-img name="e-2" sizes="(min-width:900px) 27vw, 74vw" link></x-img></div><figcaption class="frame__edge"><b>05A</b><span>Engagement</span></figcaption></figure>
-          <figure class="frame"><div class="frame__pic"><x-img name="m-4" sizes="(min-width:900px) 27vw, 74vw" link></x-img></div><figcaption class="frame__edge"><b>06A</b><span>Model shoot</span></figcaption></figure>
-          <figure class="frame"><div class="frame__pic"><x-img name="p-7" sizes="(min-width:900px) 27vw, 74vw" link></x-img></div><figcaption class="frame__edge"><b>07A</b><span>St Paul's</span></figcaption></figure>
-          <figure class="frame"><div class="frame__pic"><x-img name="w-9" sizes="(min-width:900px) 27vw, 74vw" link></x-img></div><figcaption class="frame__edge"><b>08A</b><span>Tamil wedding</span></figcaption></figure>
+    <section class="sec book" data-theme="wine" id="date">
+      <div class="book__orn book__orn--a" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
+      <div class="book__orn book__orn--b" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
+      <div class="wrap book__grid">
+        <div class="book__intro">
+          <span class="kicker kicker--left kicker--light">Your date · no DM needed</span>
+          <h2 class="d1" data-split>Is your date <em>still open?</em></h2>
+          <p class="lead" data-reveal>Pick your date and see straight away whether it's free. Then tell Varma what you're planning, in a minute.</p>
+          <div class="dc" data-datecheck data-reveal>
+            <div class="dc__row">
+              <label class="dc__field">{{icon:calendar}}<span class="dc__ph" aria-hidden="true">Pick your date</span><input type="date" aria-label="Your date"></label>
+              <a class="btn btn--gold btn--lg" href="enquire.html" data-dc-go data-magnetic><span class="btn__label">Hold it</span>{{icon:arrow}}</a>
+            </div>
+            <div class="dc__result" hidden aria-live="polite"></div>
+          </div>
+          <p class="note"><b>Live date check:</b> reads Varma's booked dates from one settings file. The dates in this preview are examples, e.g. try 22 May 2027.</p>
+        </div>
+        <div class="planner" data-planner>
+          <span class="label" style="color:var(--gold-hi)">What are you booking?</span>
+          <div class="planner__events" data-reveal></div>
+          <aside class="planner__summary" data-reveal aria-live="polite">
+            <span class="label">Your booking</span>
+            <div style="display:flex;gap:14px;align-items:baseline"><span class="planner__count">02</span><span class="label">picked</span></div>
+            <p class="planner__days"></p>
+            <ul class="planner__list"></ul>
+            <a class="btn btn--dark btn--block" href="enquire.html" data-plan-go><span class="btn__label">Send this to Varma</span>{{icon:arrow}}</a>
+          </aside>
+          <p class="note"><b>Booking builder:</b> whatever is ticked here is carried into the enquiry form, so the first reply can already talk about their plans.</p>
         </div>
       </div>
-      <div class="strip__progress" aria-hidden="true"><i></i></div>
     </section>
 
-    <section class="sec book" data-theme="pink" id="date">
+    <section class="sec" data-theme="cream">
       <div class="wrap">
-        <div class="sh__bar" style="margin-bottom:clamp(28px,4vw,56px)"><span class="label" style="color:#fff">05 · Your date</span><span class="label">No DM needed</span></div>
-        <div class="book__grid">
-          <div style="display:grid;gap:clamp(24px,3vw,40px);align-content:start">
-            <h2 class="d1" data-split>Is your date <em>free?</em></h2>
-            <p class="lead" data-reveal style="color:#fff">Pick your date and see straight away whether it's open. Then tell Varma what you're planning, in a minute.</p>
-            <div class="dc" data-datecheck data-reveal>
-              <div class="dc__row">
-                <label class="dc__field">{{icon:calendar}}<span class="dc__ph" aria-hidden="true">Pick your date</span><input type="date" aria-label="Your date"></label>
-                <a class="btn btn--paper btn--lg" href="enquire.html" data-dc-go data-magnetic><span class="btn__label">Hold it</span>{{icon:arrow}}</a>
-              </div>
-              <div class="dc__result" hidden aria-live="polite"></div>
-            </div>
-            <p class="note"><b>Live date check:</b> reads Varma's booked dates from one settings file. The dates in this preview are examples, e.g. try 22 May 2027.</p>
-          </div>
-          <div class="planner" data-planner>
-            <div>
-              <span class="label" style="color:#fff">What are you booking?</span>
-              <div class="planner__events" style="margin-top:14px" data-reveal></div>
-            </div>
-            <aside class="planner__summary" data-reveal aria-live="polite">
-              <span class="label">Your booking</span>
-              <div style="display:flex;gap:16px;align-items:end"><span class="planner__count">02</span><span class="label" style="padding-bottom:8px">picked</span></div>
-              <p class="planner__days"></p>
-              <ul class="planner__list"></ul>
-              <a class="btn btn--pink btn--block" href="enquire.html" data-plan-go><span class="btn__label">Send this to Varma</span>{{icon:arrow}}</a>
-            </aside>
-            <p class="note"><b>Booking builder:</b> whatever is ticked here is carried into the enquiry form, so the first reply can already talk about their plans.</p>
-          </div>
+        <div class="sh sh--c">
+          <span class="kicker">How booking works</span>
+          <h2 class="d2" data-split>From hello <em>to your photos.</em></h2>
+          <p class="lead" data-reveal>All of it starts here on the site, not in a DM thread.</p>
+        </div>
+        <div class="steps">
+          <span class="steps__line" aria-hidden="true"></span>
+          <article class="step" data-reveal><span class="step__n">i</span><h3 class="step__t">Check your date</h3><p>See in seconds if your date is open, any time of day.</p></article>
+          <article class="step" data-reveal><span class="step__n">ii</span><h3 class="step__t">Send your plans</h3><p>Three short steps: your date, what you're booking, how to reach you.</p></article>
+          <article class="step" data-reveal><span class="step__n">iii</span><h3 class="step__t">Talk it through</h3><p>Varma replies personally, and you plan the shoot or the day together.</p></article>
+          <article class="step" data-reveal><span class="step__n">iv</span><h3 class="step__t">The day itself</h3><p>Then your photos, from the first look to the last dance.</p></article>
         </div>
       </div>
     </section>
 
     <section class="sec">
       <div class="wrap">
-        <div class="sh">
-          <div class="sh__bar"><span class="label">06 · How booking works</span><span class="label">4 steps</span></div>
-          <div class="sh__row">
-            <h2 class="d2" data-split>From hello to <em>your photos.</em></h2>
-            <p class="lead" data-reveal>All of it starts here on the site, not in a DM thread.</p>
-          </div>
-        </div>
-        <div class="steps">
-          <article class="step" data-reveal><span class="step__n">01</span><h3 class="step__t">Check your date</h3><p>See in seconds if your date is open, any time of day.</p></article>
-          <article class="step" data-reveal><span class="step__n">02</span><h3 class="step__t">Send your plans</h3><p>Three short steps: your date, what you're booking, how to reach you.</p></article>
-          <article class="step" data-reveal><span class="step__n">03</span><h3 class="step__t">Talk it through</h3><p>Varma replies personally, and you plan the shoot or the day together.</p></article>
-          <article class="step" data-reveal><span class="step__n">04</span><h3 class="step__t">The day itself</h3><p>Then your photos, from the first look to the last dance.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec sec--flush-top">
-      <div class="wrap">
-        <div class="sh">
-          <div class="sh__bar"><span class="label">07 · On Instagram</span><a class="label" href="{{site.instagram}}" target="_blank" rel="noopener">{{site.handle}} ↗</a></div>
-          <div class="sh__row">
-            <h2 class="d2" data-split>Fresh from <em>the feed.</em></h2>
-            <div data-reveal><a class="btn btn--line" href="{{site.instagram}}" target="_blank" rel="noopener" data-magnetic>{{icon:instagram}}<span class="btn__label">Follow on Instagram</span></a></div>
-          </div>
+        <div class="sh sh--c">
+          <span class="kicker">On Instagram</span>
+          <h2 class="d2" data-split>Fresh from <em>the feed.</em></h2>
+          <a class="link" href="{{site.instagram}}" target="_blank" rel="noopener" data-reveal>{{site.handle}} {{icon:arrow-ur}}</a>
         </div>
         <div class="hl" data-reveal>
-          <a href="weddings.html"><span class="hl__ring"><span><x-img name="w-8" sizes="120px"></x-img></span></span><b>Tamil wedding</b></a>
-          <a href="pre-weddings.html"><span class="hl__ring"><span><x-img name="p-8" sizes="120px"></x-img></span></span><b>St Paul's</b></a>
-          <a href="portfolio.html?cat=bridetobe"><span class="hl__ring"><span><x-img name="b-4" sizes="120px"></x-img></span></span><b>Bride to be</b></a>
-          <a href="pre-weddings.html"><span class="hl__ring"><span><x-img name="p-9" sizes="120px"></x-img></span></span><b>Pre-wedding</b></a>
-          <a href="portfolio.html?cat=engagement"><span class="hl__ring"><span><x-img name="e-4" sizes="120px"></x-img></span></span><b>Engagement</b></a>
-          <a href="about.html"><span class="hl__ring"><span><x-img name="portrait" sizes="120px"></x-img></span></span><b>Varma</b></a>
+          <a href="weddings.html"><span class="hl__ring"><span><x-img name="w-8" sizes="132px"></x-img></span></span><b>Tamil wedding</b></a>
+          <a href="pre-weddings.html#stpauls"><span class="hl__ring"><span><x-img name="p-8" sizes="132px"></x-img></span></span><b>St Paul's</b></a>
+          <a href="portfolio.html?cat=bridetobe"><span class="hl__ring"><span><x-img name="b-4" sizes="132px"></x-img></span></span><b>Bride to be</b></a>
+          <a href="pre-weddings.html"><span class="hl__ring"><span><x-img name="p-9" sizes="132px"></x-img></span></span><b>Pre-wedding</b></a>
+          <a href="portfolio.html?cat=engagement"><span class="hl__ring"><span><x-img name="e-4" sizes="132px"></x-img></span></span><b>Engagement</b></a>
+          <a href="about.html"><span class="hl__ring"><span><x-img name="portrait" sizes="132px"></x-img></span></span><b>Varma</b></a>
         </div>
         <div class="iggrid">
           <a href="{{site.instagram}}" target="_blank" rel="noopener" data-cursor="Open" aria-label="Instagram post"><x-img name="w-10" sizes="(min-width:900px) 16vw, 33vw"></x-img></a>

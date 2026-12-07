@@ -47,26 +47,43 @@ function srcOf(name, want = 960) {
   const w = widths.find((x) => x >= want) || widths[widths.length - 1];
   return s.src[w];
 }
-/* Until the real photo is in, each slot shows a blurred field of wedding colours
-   (silk maroon, gold, marigold, jasmine, dusk...) picked from the slot name, so the
-   page reads like photos loading rather than empty boxes. */
+/* Until the real photo is in, each slot shows a soft out-of-focus field in the
+   colours of the day (silk maroon, marigold, champagne, dusk, blush...) with a few
+   warm bokeh lights, picked from the slot name, so the page reads like photos
+   waiting to load rather than empty boxes. */
 const TONES = {
-  wedding: ["#5c1630", "#a8792c", "#c9772a", "#2a0d16", "#e6c9a0", "#8e1d3f"],
-  prewedding: ["#2b3447", "#c08a5a", "#e9dcc6", "#1b2030", "#8a6a4a", "#5d6b84"],
-  engagement: ["#9e1a4b", "#e6b8a8", "#3b0f1c", "#d9a066", "#f1e4d6", "#6c2238"],
-  bridetobe: ["#b3134f", "#f0d3c4", "#4a1023", "#d98fa6", "#a8792c", "#f6e9e0"],
-  model: ["#1d1c1a", "#6d6a64", "#c9c2b6", "#3a2f2a", "#a39889", "#0f0f0e"],
-  about: ["#1d1c1a", "#a8792c", "#5c1630", "#e6dccb", "#2b3447", "#121110"]
+  wedding: ["#6e1f2b", "#b5823f", "#e2bf8f", "#3a1a17", "#c46a3c", "#8f2f35"],
+  prewedding: ["#3a4254", "#c49e78", "#e8dccb", "#262a38", "#9a7a62", "#7a879e"],
+  engagement: ["#8a3a48", "#e6c0b2", "#4a1f28", "#d6a479", "#f1e0d2", "#a5596a"],
+  bridetobe: ["#a9506a", "#efd2c6", "#5a2333", "#dfa2b1", "#c49a5e", "#f6e6dc"],
+  model: ["#2e2724", "#8a7b70", "#d5cabd", "#4a3b33", "#b3a493", "#1c1715"],
+  about: ["#3b2a22", "#b08d57", "#6e1f2b", "#e9dcc6", "#5c4a3d", "#211813"]
 };
 function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function phField(name) {
   const s = slot(name);
   const pal = TONES[s.cat] || TONES.wedding;
   let h = hash(name);
-  const pick = () => { const c = pal[h % pal.length]; h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0; return c; };
-  const at = () => { const v = 10 + (h % 80); h = Math.imul(h ^ (h >>> 11), 2246822519) >>> 0; return v; };
+  const next = () => { h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0; return h; };
+  const pick = () => pal[next() % pal.length];
+  const at = (lo = 10, span = 80) => lo + (next() % span);
   const base = pick(), a = pick(), b = pick(), c = pick();
-  return `radial-gradient(circle at ${at()}% ${at()}%, ${a} 0, transparent 46%), radial-gradient(circle at ${at()}% ${at()}%, ${b} 0, transparent 52%), radial-gradient(ellipse at ${at()}% ${at()}%, ${c} 0, transparent 60%), linear-gradient(${base}, ${base})`;
+  /* bokeh: round lights (radius in % of width, corrected for the slot's shape) */
+  const ratio = (s.w || 4) / (s.h || 5);
+  const lights = [];
+  const n = 4 + (next() % 4);
+  for (let i = 0; i < n; i++) {
+    const rx = 2 + (next() % 60) / 10, ry = rx * ratio, al = (18 + (next() % 30)) / 100;
+    lights.push(`radial-gradient(ellipse ${rx}% ${ry.toFixed(2)}% at ${at(6, 88)}% ${at(6, 70)}%, rgba(255,236,204,${al}) 0, rgba(255,236,204,${(al * 0.7).toFixed(2)}) 62%, transparent 100%)`);
+  }
+  return [
+    ...lights,
+    `linear-gradient(${at(90, 90)}deg, rgba(255,222,176,.28), transparent 46%)`,
+    `radial-gradient(circle at ${at()}% ${at()}%, ${a} 0, transparent 48%)`,
+    `radial-gradient(circle at ${at()}% ${at()}%, ${b} 0, transparent 55%)`,
+    `radial-gradient(ellipse at ${at()}% ${at()}%, ${c} 0, transparent 62%)`,
+    `linear-gradient(${base}, ${base})`
+  ].join(", ");
 }
 const CAT_LABEL = { wedding: "Tamil wedding", prewedding: "Pre-wedding", engagement: "Engagement", bridetobe: "Bride to be", model: "Model shoot", about: "Portrait" };
 function bgOf(name, want = 1600) {
@@ -88,7 +105,7 @@ function ximg(a) {
   if (!s.src) {
     /* Photo not supplied yet: a toned block of the same shape */
     const label = a.label || CAT_LABEL[s.cat] || "Photo";
-    tag = `<span class="ph${a.class ? " " + a.class : ""}" role="img" aria-label="${esc(alt || label)}" style="background:${phField(a.name)};aspect-ratio:${s.w || 4}/${s.h || 5}"><i>${esc(label)}<b>${esc(a.name)}</b></i></span>`;
+    tag = `<span class="ph${a.class ? " " + a.class : ""}" role="img" aria-label="${esc(alt || label)}" style="background:${phField(a.name)};aspect-ratio:${s.w || 4}/${s.h || 5}"><i><b data-slot="${esc(a.name)}">Photo</b>${esc(label)}</i></span>`;
   } else {
     const widths = Object.keys(s.src).map(Number).sort((x, y) => x - y);
     const srcset = widths.map((w) => `${s.src[w]} ${w}w`).join(", ");

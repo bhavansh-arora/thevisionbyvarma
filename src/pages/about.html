@@ -3,43 +3,41 @@
   "description": "Meet Varma, the photographer behind The Vision by Varma: UK based, photographing weddings since 2014, with more than 500 weddings captured.",
   "nav": "about"
 } -->
-    <section class="phero phero--short" data-theme="dark">
-      <div class="wrap">
-        <div class="phero__labels" data-hero><span class="label label--dot">About</span><span class="label">UK based · Since {{site.since}}</span></div>
-        <h1 class="d-mega phero__title" data-hero-split>The vision <em>by Varma.</em></h1>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="wrap about-intro">
-        <div class="about-intro__pic" data-wipe><x-img name="portrait" sizes="(min-width:900px) 45vw, 100vw" label="Varma"></x-img></div>
-        <div style="display:grid;gap:28px">
-          <span class="label label--dot">Behind the camera</span>
-          <p class="statement__text" data-words style="font-size:clamp(1.6rem,3.2vw,3.2rem)">Since {{site.since}}, Varma has photographed more than <em>{{site.weddings}} weddings.</em> Tamil weddings, London pre-weddings, engagements, brides-to-be and model shoots, all with the same eye.</p>
-          <p class="note"><b>For Varma to confirm:</b> this page only uses what's on the Instagram profile. Your own story (how you started, what you love about weddings) goes here, and we'd write it with you.</p>
-          <div class="hero__actions" data-reveal>
-            <a class="btn btn--pink" href="enquire.html" data-magnetic><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
-            <a class="btn btn--line" href="{{site.instagram}}" target="_blank" rel="noopener" data-magnetic>{{icon:instagram}}<span class="btn__label">{{site.handle}}</span></a>
-          </div>
-        </div>
+    <section class="phero phero--short">
+      <div class="phero__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
+      <div class="wrap phero__inner">
+        <span class="kicker" data-hero>About · UK based since {{site.since}}</span>
+        <h1 class="d-mega" data-hero-split>The vision <em>by Varma.</em></h1>
       </div>
     </section>
 
     <section class="sec sec--flush-top">
+      <div class="wrap about-intro">
+        <div class="about-intro__pic fill archframe" data-wipe><x-img name="portrait" sizes="(min-width:900px) 40vw, 100vw" label="Varma"></x-img></div>
+        <div class="about-intro__body">
+          <span class="kicker kicker--left">Behind the camera</span>
+          <p class="statement__text" data-words>Since {{site.since}}, Varma has photographed more than <em>{{site.weddings}} weddings.</em> Tamil weddings, London pre-weddings, engagements, brides-to-be and model shoots, all with the same eye.</p>
+          <p class="note"><b>For Varma to confirm:</b> this page only uses what's on the Instagram profile. Your own story (how you started, what you love about weddings) goes here, and we'd write it with you.</p>
+          <div class="actions" data-reveal>
+            <a class="btn btn--gold" href="enquire.html" data-magnetic><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
+            <a class="btn btn--line" href="{{site.instagram}}" target="_blank" rel="noopener" data-magnetic>{{icon:instagram}}<span class="btn__label">{{site.handle}}</span></a>
+          </div>
+        </div>
+      </div>
       <div class="wrap">
-        <div class="facts" style="margin-top:0">
+        <div class="facts">
           <div class="fact" data-reveal><b><span data-count="{{site.weddings}}">{{site.weddings}}</span><sup>+</sup></b><span>Weddings captured</span></div>
           <div class="fact" data-reveal><b>{{site.since}}</b><span>Behind the camera since</span></div>
           <div class="fact" data-reveal><b>UK</b><span>Based</span></div>
-          <div class="fact" data-reveal><b>05</b><span>Kinds of shoot</span></div>
+          <div class="fact" data-reveal><b>5</b><span>Kinds of shoot</span></div>
         </div>
       </div>
     </section>
 
-    <section class="sec" data-theme="dark">
+    <section class="sec" data-theme="cream">
       <div class="wrap">
-        <div class="sh">
-          <div class="sh__bar"><span class="label">In numbers &amp; highlights</span><span class="label">From the profile</span></div>
+        <div class="sh sh--c">
+          <span class="kicker">From the profile</span>
           <h2 class="d2" data-split>The story <em>so far.</em></h2>
         </div>
         <ol class="timeline">
@@ -47,28 +45,29 @@
           <li data-reveal><b>{{site.weddings}}+</b><p><strong>Weddings captured</strong>And counting, each one with its own family, rituals and light.</p></li>
           <li data-reveal><b>London</b><p><strong>Pre-weddings at the landmarks</strong>St Paul's has its own highlight on the Instagram profile.</p></li>
           <li data-reveal><b>Today</b><p><strong>Weddings, pre-weddings &amp; model shoots</strong>Tamil weddings, engagements, brides-to-be and portfolio shoots, all UK based.</p></li>
-          <li data-reveal><b>The kit</b><p><strong>Curious about the gear?</strong>Varma shares it in the Gear highlight on <a href="{{site.instagram}}" target="_blank" rel="noopener" style="color:var(--accent)">Instagram</a>.</p></li>
+          <li data-reveal><b>The kit</b><p><strong>Curious about the gear?</strong>Varma shares it in the Gear highlight on <a href="{{site.instagram}}" target="_blank" rel="noopener">Instagram</a>.</p></li>
         </ol>
       </div>
     </section>
 
     <section class="sec">
       <div class="wrap">
-        <div class="sh">
-          <div class="sh__bar"><span class="label">Explore</span><span class="label">5 galleries</span></div>
-          <h2 class="d2" data-split>See the <em>work.</em></h2>
+        <div class="sh sh--c">
+          <span class="kicker">Explore</span>
+          <h2 class="d2" data-split>See <em>the work.</em></h2>
         </div>
         <div class="hl" data-reveal>
-          <a href="weddings.html"><span class="hl__ring"><span><x-img name="w-8" sizes="120px"></x-img></span></span><b>Tamil wedding</b></a>
-          <a href="pre-weddings.html"><span class="hl__ring"><span><x-img name="p-8" sizes="120px"></x-img></span></span><b>St Paul's</b></a>
-          <a href="portfolio.html?cat=bridetobe"><span class="hl__ring"><span><x-img name="b-4" sizes="120px"></x-img></span></span><b>Bride to be</b></a>
-          <a href="pre-weddings.html"><span class="hl__ring"><span><x-img name="p-9" sizes="120px"></x-img></span></span><b>Pre-wedding</b></a>
-          <a href="portfolio.html?cat=engagement"><span class="hl__ring"><span><x-img name="e-4" sizes="120px"></x-img></span></span><b>Engagement</b></a>
-          <a href="portfolio.html?cat=model"><span class="hl__ring"><span><x-img name="m-1" sizes="120px"></x-img></span></span><b>Model shoots</b></a>
+          <a href="weddings.html"><span class="hl__ring"><span><x-img name="w-8" sizes="132px"></x-img></span></span><b>Tamil wedding</b></a>
+          <a href="pre-weddings.html#stpauls"><span class="hl__ring"><span><x-img name="p-8" sizes="132px"></x-img></span></span><b>St Paul's</b></a>
+          <a href="portfolio.html?cat=bridetobe"><span class="hl__ring"><span><x-img name="b-4" sizes="132px"></x-img></span></span><b>Bride to be</b></a>
+          <a href="pre-weddings.html"><span class="hl__ring"><span><x-img name="p-9" sizes="132px"></x-img></span></span><b>Pre-wedding</b></a>
+          <a href="portfolio.html?cat=engagement"><span class="hl__ring"><span><x-img name="e-4" sizes="132px"></x-img></span></span><b>Engagement</b></a>
+          <a href="portfolio.html?cat=model"><span class="hl__ring"><span><x-img name="m-1" sizes="132px"></x-img></span></span><b>Model shoots</b></a>
         </div>
-        <div class="duo" style="margin-top:clamp(36px,5vw,72px)">
-          <div data-wipe><x-img name="w-6" sizes="(min-width:760px) 58vw, 100vw" link></x-img></div>
-          <div data-wipe="right"><x-img name="p-3" sizes="(min-width:760px) 40vw, 100vw" link></x-img></div>
+        <div class="trio" style="margin-top:clamp(48px,6vw,96px)">
+          <div data-wipe><x-img name="w-6" sizes="(min-width:900px) 44vw, 100vw" link></x-img></div>
+          <div data-reveal><x-img name="p-3" sizes="(min-width:900px) 26vw, 50vw" link></x-img></div>
+          <div data-reveal><x-img name="e-2" sizes="(min-width:900px) 26vw, 50vw" link></x-img></div>
         </div>
       </div>
     </section>

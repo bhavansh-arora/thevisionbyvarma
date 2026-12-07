@@ -3,20 +3,16 @@
   "description": "The portfolio of Varma Photography UK: Tamil weddings, London pre-weddings, engagements, bride-to-be portraits and model shoots. 500+ weddings since 2014.",
   "nav": "portfolio"
 } -->
-    <section class="phero phero--short" data-theme="dark">
-      <div class="wrap">
-        <div class="phero__labels" data-hero><span class="label label--dot">Portfolio</span><span class="label">5 kinds of shoot</span></div>
-        <h1 class="d-mega phero__title" data-hero-split>The <em>work.</em></h1>
-        <div class="phero__row">
-          <p class="lead" data-hero>Weddings, pre-weddings, engagements, brides-to-be and model shoots. Filter by what you're planning and tap any photo to see it full screen.</p>
-          <div class="hero__actions" data-hero>
-            <a class="btn btn--pink btn--lg" href="enquire.html" data-magnetic><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
-          </div>
-        </div>
+    <section class="phero phero--short">
+      <div class="phero__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
+      <div class="wrap phero__inner">
+        <span class="kicker" data-hero>Portfolio · Five kinds of shoot</span>
+        <h1 class="d-mega" data-hero-split>The <em>work.</em></h1>
+        <p class="lead" data-hero>Weddings, pre-weddings, engagements, brides-to-be and model shoots. Choose what you're planning and tap any photo to see it full screen.</p>
       </div>
     </section>
 
-    <section class="sec" data-filter-scope>
+    <section class="sec sec--flush-top" data-filter-scope>
       <div class="wrap">
         <div class="filterbar">
           <div class="chips" data-filters role="toolbar" aria-label="Filter the portfolio">
@@ -27,9 +23,8 @@
             <button type="button" class="chip" data-filter="bridetobe" aria-pressed="false">Bride to be</button>
             <button type="button" class="chip" data-filter="model" aria-pressed="false">Model shoots</button>
           </div>
-          <span class="label">Tap a photo to open</span>
+          <p class="note"><b>Filters:</b> the five galleries match the Instagram highlights. Links like portfolio.html?cat=model open straight on one of them, handy for a link in bio.</p>
         </div>
-        <p class="note"><b>Filters:</b> the five galleries match the Instagram highlights. Links like portfolio.html?cat=model open straight on one of them, handy for a link in bio.</p>
         <div class="gallery">
           <figure class="gallery__item" data-cat="wedding"><x-img name="w-1" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
           <figure class="gallery__item" data-cat="prewedding"><x-img name="p-1" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
@@ -70,16 +65,16 @@
 
     <section class="sec" data-theme="dark">
       <div class="wrap feature feature--flip">
-        <div class="feature__media" data-wipe><x-img name="m-2" sizes="(min-width:900px) 52vw, 100vw" link></x-img></div>
+        <div class="feature__media fill archframe" data-wipe><x-img name="m-2" sizes="(min-width:900px) 46vw, 100vw" link></x-img></div>
         <div class="feature__body">
-          <span class="label label--dot">Model shoots</span>
+          <span class="kicker kicker--left kicker--light">Model shoots</span>
           <h2 class="d2" data-split>Portfolio <em>&amp; fashion.</em></h2>
           <div class="prose" data-reveal>
             <p>Not every shoot is a wedding. Model shoots are part of the work too: portfolio images, fashion and portraits.</p>
           </div>
-          <div class="hero__actions" data-reveal>
-            <a class="btn btn--pink" href="enquire.html?events=model" data-magnetic><span class="btn__label">Book a model shoot</span>{{icon:arrow}}</a>
-            <a class="btn btn--line" href="portfolio.html?cat=model" data-magnetic><span class="btn__label">See model shoots</span></a>
+          <div class="actions" data-reveal>
+            <a class="btn btn--gold" href="enquire.html?events=model" data-magnetic><span class="btn__label">Book a model shoot</span>{{icon:arrow}}</a>
+            <a class="btn btn--light" href="portfolio.html?cat=model" data-magnetic><span class="btn__label">See model shoots</span></a>
           </div>
         </div>
       </div>

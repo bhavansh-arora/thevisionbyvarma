@@ -1,8 +1,9 @@
 /* ==========================================================================
    The Vision by Varma — interface
-   Once: smooth scroll, header, menu, cursor, the aperture loader and
-   in-place page changes (the aperture closes, the next page is swapped in
-   behind it, the aperture opens). Per page: initPage(root).
+   Once: smooth scroll, header, menu, cursor, the first-visit loader (the
+   gold ornament draws itself while the wedding count runs) and in-place
+   page changes (an ivory veil rises, the next page is swapped in behind
+   it, the veil lifts away). Per page: initPage(root).
    ========================================================================== */
 (function () {
   "use strict";
@@ -77,8 +78,8 @@
     var probe = header.offsetHeight / 2, els = document.elementsFromPoint ? document.elementsFromPoint(24, probe) : [];
     for (var k = 0; k < els.length; k++) {
       var el = els[k];
-      if (header.contains(el) || el.closest(".iris, .cursor, .mbar, .menu, .gx__float")) continue;
-      header.classList.toggle("on-dark", !!el.closest('[data-theme="dark"], [data-theme="pink"]'));
+      if (header.contains(el) || el.closest(".veil, .cursor, .mbar, .menu")) continue;
+      header.classList.toggle("on-dark", !!el.closest('[data-theme="dark"], [data-theme="wine"]'));
       return;
     }
   }
@@ -124,46 +125,47 @@
   }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
 
-  /* ---------- Aperture ---------- */
-  var iris = $(".iris");
-  var irisTitle = iris ? $(".iris__title", iris) : null;
-  var irisNum = iris ? $(".iris__num", iris) : null;
+  /* ---------- Veil ---------- */
+  var veil = $(".veil");
+  var veilTitle = veil ? $(".veil__title", veil) : null;
+  var veilNum = veil ? $(".veil__num", veil) : null;
   var OPEN_MS = 1100;
 
-  function openIris(cb) {
-    if (!iris) { if (cb) cb(); return; }
-    iris.classList.add("is-opening");
-    iris.classList.remove("is-closed");
+  function openVeil(cb) {
+    if (!veil) { if (cb) cb(); return; }
+    veil.classList.add("is-opening");
+    veil.classList.remove("is-closed");
     doc.classList.remove("is-preloading");
     setTimeout(function () {
-      iris.classList.remove("is-opening");
+      veil.classList.remove("is-opening", "is-first");
       doc.classList.remove("pt-busy");
       onScroll();
       if (cb) cb();
     }, OPEN_MS);
   }
-  function closeIris(title) {
+  function closeVeil(title) {
     return new Promise(function (resolve) {
-      if (irisTitle) irisTitle.innerHTML = title;
+      if (veilTitle) veilTitle.textContent = title;
       doc.classList.add("pt-busy");
       if (mbar) mbar.classList.remove("is-on");
-      iris.classList.add("is-closed");
-      setTimeout(resolve, 1050);
+      veil.classList.add("is-closed");
+      setTimeout(resolve, 1000);
     });
   }
 
-  /* First visit: the aperture opens as the wedding count runs */
-  if (doc.classList.contains("is-preloading") && iris && !reduced) {
+  /* First visit: the ornament draws itself while the wedding count runs */
+  if (doc.classList.contains("is-preloading") && veil && !reduced) {
     store.set("tvv_seen", "1");
-    var target = parseInt(irisNum && irisNum.getAttribute("data-target"), 10) || 500;
-    var start = performance.now(), DUR = 1700;
+    veil.classList.add("is-first");
+    var target = parseInt(veilNum && veilNum.getAttribute("data-target"), 10) || 500;
+    var start = performance.now() + 350, DUR = 1900;
     var tick = function (now) {
-      var p = Math.min(1, (now - start) / DUR);
+      var p = Math.max(0, Math.min(1, (now - start) / DUR));
       var e = 1 - Math.pow(1 - p, 3);
-      if (irisNum) irisNum.textContent = String(Math.round(e * target)).padStart(3, "0");
+      if (veilNum) veilNum.textContent = String(Math.round(e * target));
       if (p < 1) requestAnimationFrame(tick);
       else setTimeout(function () {
-        openIris();
+        openVeil();
         document.dispatchEvent(new CustomEvent("site:loaded"));
       }, 260);
     };
@@ -191,7 +193,7 @@
     document.addEventListener("mouseover", function (e) {
       var t = e.target.closest("[data-cursor], a, button, label, .chip, input[type=range]");
       cursor.classList.remove("is-hover", "is-label");
-      cursor.classList.toggle("on-dark", !!e.target.closest('[data-theme="dark"], [data-theme="pink"]'));
+      cursor.classList.toggle("on-dark", !!e.target.closest('[data-theme="dark"], [data-theme="wine"]'));
       if (!t) return;
       var txt = t.getAttribute("data-cursor");
       if (txt) { label.textContent = txt; cursor.classList.add("is-label"); } else cursor.classList.add("is-hover");
@@ -231,7 +233,7 @@
   function navigate(url, push) {
     if (navigating) return;
     navigating = true;
-    Promise.all([fetchPage(url.pathname), closeIris(titleFor(url.pathname))]).then(function (res) {
+    Promise.all([fetchPage(url.pathname), closeVeil(titleFor(url.pathname))]).then(function (res) {
       swapPage(res[0], url, push);
       navigating = false;
     }).catch(function () { location.href = url.href; });
@@ -273,7 +275,7 @@
       var t = document.getElementById(url.hash.slice(1));
       if (t) setTimeout(function () { scrollToEl(t); }, 900);
     }
-    openIris();
+    openVeil();
   }
 
   document.addEventListener("click", function (e) {
@@ -298,12 +300,12 @@
       if (t) scrollToEl(t); else scrollToEl(document.body, 0);
       return;
     }
-    if (!iris || reduced) return;
+    if (!veil || reduced) return;
     e.preventDefault();
     navigate(url, true);
   });
 
-  if (iris && !reduced) {
+  if (veil && !reduced) {
     history.replaceState({ tvv: 1 }, "", location.href);
     window.addEventListener("popstate", function () {
       var url = new URL(location.href);
@@ -311,7 +313,7 @@
     });
   }
   window.addEventListener("pageshow", function (e) {
-    if (e.persisted && iris) { closeMenu(true); iris.classList.add("no-anim"); iris.classList.remove("is-closed", "is-opening"); doc.classList.remove("pt-busy", "is-preloading"); requestAnimationFrame(function () { iris.classList.remove("no-anim"); }); }
+    if (e.persisted && veil) { closeMenu(true); veil.classList.add("no-anim"); veil.classList.remove("is-closed", "is-opening", "is-first"); doc.classList.remove("pt-busy", "is-preloading"); requestAnimationFrame(function () { veil.classList.remove("no-anim"); }); }
   });
 
   function warmPath(path) { if (path !== location.pathname) fetchPage(path).catch(function () {}); }
@@ -409,44 +411,26 @@
   var fitT; window.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(fitAll, 120); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitAll(); if (window.TVVMotion) window.TVVMotion.refresh(); });
 
-  function initTrail(root) {
-    if (!finePointer || reduced) return;
-    $$("[data-gx]", root).forEach(function (list) {
-      var float = document.createElement("div");
-      float.className = "gx__float"; float.setAttribute("aria-hidden", "true");
-      var rows = $$(".gx__row", list);
-      rows.forEach(function (row, k) {
-        var pic = $(".gx__thumbs > *", row);
-        if (!pic) return;
-        var c = pic.cloneNode(true); c.removeAttribute("loading"); c.setAttribute("data-k", k); float.appendChild(c);
-      });
-      body.appendChild(float);
-      var x = 0, y = 0, fx = 0, fy = 0, on = false, alive = true, rot = 0;
-      function loop() {
-        if (!alive) return;
-        var dx = x - fx; fx += dx * 0.14; fy += (y - fy) * 0.14; rot += (Math.max(-12, Math.min(12, dx * 0.12)) - rot) * 0.12;
-        float.style.transform = "translate3d(" + fx + "px," + fy + "px,0) translate(-50%,-50%) rotate(" + rot.toFixed(2) + "deg) scale(" + (on ? 1 : 0.6) + ")";
-        requestAnimationFrame(loop);
-      }
-      requestAnimationFrame(loop);
-      function move(e) { x = e.clientX; y = e.clientY; }
-      list.addEventListener("mousemove", move);
-      rows.forEach(function (row, k) {
-        row.addEventListener("mouseenter", function (e) {
-          if (!on) { fx = e.clientX; fy = e.clientY; }
-          on = true; float.classList.add("is-on");
-          $$("[data-k]", float).forEach(function (c) { c.classList.toggle("is-on", c.getAttribute("data-k") === String(k)); });
-        });
-      });
-      list.addEventListener("mouseleave", function () { on = false; float.classList.remove("is-on"); });
-      onCleanup(function () { alive = false; float.remove(); });
+  /* Home hero: the arch starts just under the headline, whatever the screen */
+  function fitArch(root) {
+    $$("[data-ahero]", root).forEach(function (hero) {
+      var head = $(".ahero__head", hero);
+      if (!head) return;
+      var set = function () {
+        var top = head.offsetTop + head.offsetHeight + Math.max(18, window.innerHeight * 0.035);
+        hero.style.setProperty("--at0", Math.round(Math.min(top, hero.offsetHeight * 0.62)) + "px");
+      };
+      set();
+      window.addEventListener("resize", set);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+      onCleanup(function () { window.removeEventListener("resize", set); });
     });
   }
 
   function initPage(root) {
     wireContact(root);
     fitAll();
-    initTrail(root);
+    fitArch(root);
 
     if (finePointer && !reduced) {
       $$("[data-magnetic]", document).forEach(function (el) {

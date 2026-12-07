@@ -3,98 +3,88 @@
   "description": "Tamil wedding photography by Varma Photography UK. More than 500 weddings captured since 2014: the arrival, the muhurtham, the thaali, the families and the reception. Check your date online.",
   "nav": "weddings"
 } -->
-    <section class="phero" data-theme="dark">
-      <div class="wrap">
-        <div class="phero__labels" data-hero><span class="label label--dot">Weddings · UK based</span><span class="label">{{site.weddings}}+ since {{site.since}}</span></div>
-        <h1 class="d-mega phero__title" data-hero-split>Tamil <em>weddings.</em></h1>
-        <div class="phero__row">
-          <p class="lead" data-hero>More than {{site.weddings}} weddings since {{site.since}}. The rituals, the colour, the families and the hundred small moments in between, photographed by Varma.</p>
-          <div class="hero__actions" data-hero>
-            <a class="btn btn--pink btn--lg" href="enquire.html?events=wedding" data-magnetic><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
-          </div>
+    <section class="phero">
+      <div class="phero__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
+      <div class="wrap phero__inner">
+        <span class="kicker" data-hero>Weddings · {{site.weddings}}+ since {{site.since}}</span>
+        <h1 class="d-mega" data-hero-split>Tamil <em>weddings.</em></h1>
+        <p class="lead" data-hero>More than {{site.weddings}} weddings since {{site.since}}. The rituals, the colour, the families and the hundred small moments in between, photographed by Varma.</p>
+        <div class="actions actions--c" data-hero>
+          <a class="btn btn--gold btn--lg" href="enquire.html?events=wedding" data-magnetic><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
+          <a class="btn btn--line btn--lg" href="#gallery"><span class="btn__label">See the gallery</span></a>
         </div>
       </div>
-      <div class="phero__media"><x-img name="w-1" sizes="100vw" eager></x-img></div>
+      <div class="archrow" aria-hidden="true">
+        <div class="archrow__a fill"><x-img name="w-3" sizes="26vw" class="ph--quiet"></x-img></div>
+        <div class="archrow__a archrow__a--main fill"><x-img name="w-1" sizes="(min-width:760px) 40vw, 50vw" eager></x-img></div>
+        <div class="archrow__a fill"><x-img name="w-4" sizes="26vw" class="ph--quiet"></x-img></div>
+      </div>
     </section>
 
-    <section class="sec">
+    <section class="sec statement">
       <div class="wrap">
-        <div class="sh__bar" style="margin-bottom:clamp(28px,4vw,56px)"><span class="label">01 · The day</span><span class="label">Moment by moment</span></div>
+        <span class="kicker">The day</span>
         <p class="statement__text" data-words>A Tamil wedding moves fast. <em>Garlands</em>, sacred fire, rice, <span class="statement__pic w-keep"><x-img name="w-2" sizes="160px"></x-img></span> a few seconds for the thaali, and then a whole family <em>in tears.</em></p>
         <p class="note"><b>Page built for Google:</b> "Tamil wedding photographer UK" is exactly what couples search. Today none of the Tamil wedding work can be found that way because it lives in an Instagram highlight.</p>
       </div>
     </section>
 
-    <section class="sec sec--flush-top">
+    <section class="sec" data-theme="cream">
       <div class="wrap">
-        <div class="duo">
-          <div data-wipe><x-img name="w-3" sizes="(min-width:760px) 58vw, 100vw" link></x-img></div>
-          <div data-wipe="right"><x-img name="w-4" sizes="(min-width:760px) 40vw, 100vw" link></x-img></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" data-theme="dark">
-      <div class="wrap">
-        <div class="sh">
-          <div class="sh__bar"><span class="label">02 · What we watch for</span><span class="label">05 moments</span></div>
-          <div class="sh__row">
-            <h2 class="d2" data-split>The moments <em>that matter.</em></h2>
-            <p class="lead" data-reveal>Every family does it a little differently. These are the ones nobody wants to miss.</p>
-          </div>
+        <div class="sh sh--c">
+          <span class="kicker">What we watch for</span>
+          <h2 class="d2" data-split>The moments <em>that matter.</em></h2>
+          <p class="lead" data-reveal>Every family does it a little differently. These are the ones nobody wants to miss.</p>
         </div>
         <div class="moments">
-          <article class="moment" data-reveal><h3>The <em>arrival</em></h3><p>The groom's welcome, the music, the first sight of the hall dressed in flowers.</p></article>
-          <article class="moment" data-reveal><h3>The <em>muhurtham</em></h3><p>The auspicious hour, when everything happens at once and nobody can ask for a second take.</p></article>
-          <article class="moment" data-reveal><h3>The <em>thaali</em></h3><p>A few seconds that everyone leans in for. The one photo every family wants.</p></article>
-          <article class="moment" data-reveal><h3>The <em>families</em></h3><p>Grandparents, cousins, the friends who flew in. The group photos you'll show your children.</p></article>
-          <article class="moment" data-reveal><h3>The <em>reception</em></h3><p>The speeches, the dancing, the two of you finally getting to relax.</p></article>
+          <article class="moment" data-reveal><span class="moment__n">i.</span><h3>The <em>arrival</em></h3><p>The groom's welcome, the music, the first sight of the hall dressed in flowers.</p></article>
+          <article class="moment" data-reveal><span class="moment__n">ii.</span><h3>The <em>muhurtham</em></h3><p>The auspicious hour, when everything happens at once and nobody can ask for a second take.</p></article>
+          <article class="moment" data-reveal><span class="moment__n">iii.</span><h3>The <em>thaali</em></h3><p>A few seconds that everyone leans in for. The one photo every family wants.</p></article>
+          <article class="moment" data-reveal><span class="moment__n">iv.</span><h3>The <em>families</em></h3><p>Grandparents, cousins, the friends who flew in. The group photos you'll show your children.</p></article>
+          <article class="moment" data-reveal><span class="moment__n">v.</span><h3>The <em>reception</em></h3><p>The speeches, the dancing, the two of you finally getting to relax.</p></article>
         </div>
+        <p class="note" style="margin-left:auto;margin-right:auto"><b>For Varma to check:</b> these five moments are written from what a Tamil wedding usually includes. Varma can rename them or add the ones that matter most to the couples.</p>
       </div>
     </section>
 
     <section class="sec">
       <div class="wrap">
-        <div class="sh">
-          <div class="sh__bar"><span class="label">03 · Gallery</span><span class="label">Tap to open</span></div>
-          <div class="sh__row">
-            <h2 class="d2" data-split>From the <em>weddings.</em></h2>
-            <p class="lead" data-reveal>A selection from more than {{site.weddings}} weddings. Tap any photo to see it full screen.</p>
-          </div>
+        <div class="duo">
+          <div data-wipe><x-img name="w-5" sizes="(min-width:760px) 56vw, 100vw" link></x-img></div>
+          <div data-wipe="right"><x-img name="w-6" sizes="(min-width:760px) 40vw, 100vw" link></x-img></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--flush-top" id="gallery">
+      <div class="wrap">
+        <div class="sh sh--c">
+          <span class="kicker">Gallery</span>
+          <h2 class="d2" data-split>From the <em>weddings.</em></h2>
+          <p class="lead" data-reveal>A selection from more than {{site.weddings}} weddings. Tap any photo to see it full screen.</p>
         </div>
         <div class="gallery">
-          <figure class="gallery__item" data-reveal><x-img name="w-5" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
-          <figure class="gallery__item" data-reveal><x-img name="w-6" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
           <figure class="gallery__item" data-reveal><x-img name="w-7" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
           <figure class="gallery__item" data-reveal><x-img name="w-8" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
           <figure class="gallery__item" data-reveal><x-img name="w-9" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
           <figure class="gallery__item" data-reveal><x-img name="w-10" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
           <figure class="gallery__item" data-reveal><x-img name="w-11" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
           <figure class="gallery__item" data-reveal><x-img name="w-12" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="w-3" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="w-4" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
         </div>
       </div>
     </section>
 
-    <section class="sec sec--flush-top">
-      <div class="wrap">
-        <div class="trio">
-          <div data-wipe><x-img name="w-11" sizes="(min-width:900px) 45vw, 100vw" link></x-img></div>
-          <div data-reveal><x-img name="w-12" sizes="(min-width:900px) 28vw, 50vw" link></x-img></div>
-          <div data-reveal><x-img name="w-2" sizes="(min-width:900px) 28vw, 50vw" link></x-img></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" data-theme="pink">
+    <section class="sec band-sec" data-theme="wine">
       <div class="wrap band">
-        <div style="display:grid;gap:22px">
-          <span class="label" style="color:#fff">Planning a Tamil wedding?</span>
-          <h2 class="d2" data-split>Is your date <em>still free?</em></h2>
-          <p class="lead" data-reveal style="color:#fff">Check it in seconds, then send your plans. Add a pre-wedding shoot and you'll know your photographer long before the day.</p>
-        </div>
-        <div class="hero__actions" data-reveal>
-          <a class="btn btn--paper btn--lg" href="enquire.html?events=wedding" data-magnetic><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
-          <a class="btn btn--line btn--lg" href="pre-weddings.html" data-magnetic><span class="btn__label">Pre-weddings</span></a>
+        <div class="band__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
+        <span class="kicker kicker--light">Planning a Tamil wedding?</span>
+        <h2 class="d1" data-split>Is your date <em>still free?</em></h2>
+        <p class="lead" data-reveal>Check it in seconds, then send your plans. Add a pre-wedding shoot and you'll know your photographer long before the day.</p>
+        <div class="actions actions--c" data-reveal>
+          <a class="btn btn--gold btn--lg" href="enquire.html?events=wedding" data-magnetic><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
+          <a class="btn btn--light btn--lg" href="pre-weddings.html" data-magnetic><span class="btn__label">Pre-weddings</span></a>
         </div>
       </div>
     </section>

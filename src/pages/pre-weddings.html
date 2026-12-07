@@ -3,25 +3,34 @@
   "description": "Pre-wedding, engagement and bride-to-be photoshoots in London by Varma Photography UK. St Paul's, city landmarks and photos for your invitations. Check your date online.",
   "nav": "prewedding"
 } -->
-    <section class="phero" data-theme="dark">
-      <div class="wrap">
-        <div class="phero__labels" data-hero><span class="label label--dot">Pre-weddings · London</span><span class="label">Engagements · Bride to be</span></div>
-        <h1 class="d-mega phero__title" data-hero-split>Pre-<em>weddings.</em></h1>
-        <div class="phero__row">
-          <p class="lead" data-hero>Before the big day: a shoot for just the two of you, with London as the backdrop. Photos for the invitations, and a chance to get comfortable in front of the camera.</p>
-          <div class="hero__actions" data-hero>
-            <a class="btn btn--pink btn--lg" href="enquire.html?events=prewedding" data-magnetic><span class="btn__label">Plan your shoot</span>{{icon:arrow}}</a>
-          </div>
+    <section class="phero">
+      <div class="phero__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
+      <div class="wrap phero__inner">
+        <span class="kicker" data-hero>Pre-weddings · Engagements</span>
+        <h1 class="d-mega" data-hero-split>Pre-<em>weddings.</em></h1>
+        <p class="lead" data-hero>Before the big day: a shoot for just the two of you, with London as the backdrop. Photos for the invitations, and a chance to get comfortable in front of the camera.</p>
+        <div class="actions actions--c" data-hero>
+          <a class="btn btn--gold btn--lg" href="enquire.html?events=prewedding" data-magnetic><span class="btn__label">Plan your shoot</span>{{icon:arrow}}</a>
         </div>
       </div>
-      <div class="phero__media"><x-img name="p-2" sizes="100vw" eager></x-img></div>
+      <div class="archrow" aria-hidden="true">
+        <div class="archrow__a fill"><x-img name="p-3" sizes="26vw" class="ph--quiet"></x-img></div>
+        <div class="archrow__a archrow__a--main fill"><x-img name="p-2" sizes="(min-width:760px) 40vw, 50vw" eager></x-img></div>
+        <div class="archrow__a fill"><x-img name="p-6" sizes="26vw" class="ph--quiet"></x-img></div>
+      </div>
     </section>
 
-    <section class="sec">
-      <div class="wrap feature">
-        <div class="feature__media" data-wipe><x-img name="p-1" sizes="(min-width:900px) 52vw, 100vw" link></x-img></div>
-        <div class="feature__body">
-          <span class="label label--dot">01 · St Paul's</span>
+    <section class="sec" id="stpauls">
+      <div class="wrap pw">
+        <div class="pw__media">
+          <div class="pw__main fill archframe" data-wipe><x-img name="p-1" sizes="(min-width:900px) 46vw, 88vw" link></x-img></div>
+          <div class="pw__small fill" data-speed="-1"><x-img name="p-7" sizes="(min-width:900px) 24vw, 44vw" link></x-img></div>
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200"><defs><path id="badge-pw" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#badge-pw" textLength="470" lengthAdjust="spacing">St Paul's Cathedral · London ·</textPath></text></svg>
+          </div>
+        </div>
+        <div class="pw__body">
+          <span class="kicker kicker--left">St Paul's</span>
           <h2 class="d2" data-split>Steps, columns, <em>a dome.</em></h2>
           <div class="prose" data-reveal>
             <p>St Paul's Cathedral is one of the settings you'll find in Varma's highlights, and it's easy to see why: grand steps, clean stone and the city all around.</p>
@@ -32,71 +41,62 @@
       </div>
     </section>
 
-    <section class="sec sec--flush-top">
+    <section class="sec" data-theme="cream">
       <div class="wrap">
-        <div class="trio">
-          <div data-wipe><x-img name="p-4" sizes="(min-width:900px) 45vw, 100vw" link></x-img></div>
-          <div data-reveal><x-img name="p-3" sizes="(min-width:900px) 28vw, 50vw" link></x-img></div>
-          <div data-reveal><x-img name="p-6" sizes="(min-width:900px) 28vw, 50vw" link></x-img></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" data-theme="dark">
-      <div class="wrap">
-        <div class="sh">
-          <div class="sh__bar"><span class="label">02 · Why book one</span><span class="label">03 reasons</span></div>
+        <div class="sh sh--c">
+          <span class="kicker">Why book one</span>
           <h2 class="d2" data-split>Worth it <em>before the day.</em></h2>
         </div>
         <div class="steps steps--3">
-          <article class="step" data-reveal><span class="step__n">01</span><h3 class="step__t">Ease in</h3><p>By the wedding day you already know how it feels to be photographed, and it shows.</p></article>
-          <article class="step" data-reveal><span class="step__n">02</span><h3 class="step__t">Invites &amp; save-the-dates</h3><p>Real photos of the two of you for the cards, the wedding website and the screens at the reception.</p></article>
-          <article class="step" data-reveal><span class="step__n">03</span><h3 class="step__t">Meet your photographer</h3><p>Book it with your wedding and the face behind the camera on the day is already a friend.</p></article>
+          <span class="steps__line" aria-hidden="true"></span>
+          <article class="step" data-reveal><span class="step__n">i</span><h3 class="step__t">Ease in</h3><p>By the wedding day you already know how it feels to be photographed, and it shows.</p></article>
+          <article class="step" data-reveal><span class="step__n">ii</span><h3 class="step__t">Invites &amp; save-the-dates</h3><p>Real photos of the two of you for the cards, the wedding website and the screens at the reception.</p></article>
+          <article class="step" data-reveal><span class="step__n">iii</span><h3 class="step__t">Meet your photographer</h3><p>Book it with your wedding and the face behind the camera on the day is already a friend.</p></article>
         </div>
       </div>
     </section>
 
     <section class="sec">
       <div class="wrap">
-        <div class="sh">
-          <div class="sh__bar"><span class="label">03 · Engagements &amp; bride to be</span><span class="label">Two more highlights</span></div>
-          <div class="sh__row">
-            <h2 class="d2" data-split>The ring. <em>Her moment.</em></h2>
-            <p class="lead" data-reveal>Engagement shoots for the two of you and your families, and bride-to-be portraits: her time in front of the camera before the day.</p>
-          </div>
+        <div class="sh sh--c">
+          <span class="kicker">Engagements &amp; bride to be</span>
+          <h2 class="d2" data-split>The ring. <em>Her moment.</em></h2>
+          <p class="lead" data-reveal>Engagement shoots for the two of you and your families, and bride-to-be portraits: her time in front of the camera before the day.</p>
         </div>
         <div class="duo">
-          <figure><x-img name="e-1" sizes="(min-width:760px) 58vw, 100vw" link></x-img><figcaption class="cap"><span>Engagement</span><a class="cap__link" href="portfolio.html?cat=engagement">See all →</a></figcaption></figure>
-          <figure><x-img name="b-1" sizes="(min-width:760px) 40vw, 100vw" link></x-img><figcaption class="cap"><span>Bride to be</span><a class="cap__link" href="portfolio.html?cat=bridetobe">See all →</a></figcaption></figure>
+          <figure><div class="fill" style="aspect-ratio:4/5"><x-img name="e-1" sizes="(min-width:760px) 56vw, 100vw" link></x-img></div><figcaption class="cap"><span>Engagement</span><a class="cap__link" href="portfolio.html?cat=engagement">See all →</a></figcaption></figure>
+          <figure style="border-radius:0"><div class="fill arch" style="aspect-ratio:4/5"><x-img name="b-1" sizes="(min-width:760px) 40vw, 100vw" link></x-img></div><figcaption class="cap"><span>Bride to be</span><a class="cap__link" href="portfolio.html?cat=bridetobe">See all →</a></figcaption></figure>
         </div>
       </div>
     </section>
 
     <section class="sec sec--flush-top">
       <div class="wrap">
-        <div class="sh__bar" style="margin-bottom:clamp(28px,4vw,48px)"><span class="label">04 · Gallery</span><span class="label">Tap to open</span></div>
+        <div class="sh sh--c">
+          <span class="kicker">Gallery</span>
+          <h2 class="d2" data-split>Before <em>the big day.</em></h2>
+        </div>
         <div class="gallery">
           <figure class="gallery__item" data-reveal><x-img name="p-5" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
-          <figure class="gallery__item" data-reveal><x-img name="p-7" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
-          <figure class="gallery__item" data-reveal><x-img name="e-2" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
           <figure class="gallery__item" data-reveal><x-img name="p-8" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
-          <figure class="gallery__item" data-reveal><x-img name="b-2" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="e-2" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
           <figure class="gallery__item" data-reveal><x-img name="p-9" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="b-2" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
           <figure class="gallery__item" data-reveal><x-img name="e-3" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
           <figure class="gallery__item" data-reveal><x-img name="b-3" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="p-4" sizes="(min-width:1300px) 25vw, (min-width:760px) 33vw, 50vw" link></x-img></figure>
         </div>
       </div>
     </section>
 
-    <section class="sec" data-theme="pink">
+    <section class="sec" data-theme="wine">
       <div class="wrap band">
-        <div style="display:grid;gap:22px">
-          <span class="label" style="color:#fff">Pre-wedding, engagement or bride to be</span>
-          <h2 class="d2" data-split>Pick a date, <em>pick a place.</em></h2>
-          <p class="lead" data-reveal style="color:#fff">Send your idea in a minute. Varma replies personally.</p>
-        </div>
-        <div class="hero__actions" data-reveal>
-          <a class="btn btn--paper btn--lg" href="enquire.html?events=prewedding" data-magnetic><span class="btn__label">Plan your shoot</span>{{icon:arrow}}</a>
+        <div class="band__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
+        <span class="kicker kicker--light">Pre-wedding, engagement or bride to be</span>
+        <h2 class="d1" data-split>Pick a date, <em>pick a place.</em></h2>
+        <p class="lead" data-reveal>Send your idea in a minute. Varma replies personally.</p>
+        <div class="actions actions--c" data-reveal>
+          <a class="btn btn--gold btn--lg" href="enquire.html?events=prewedding" data-magnetic><span class="btn__label">Plan your shoot</span>{{icon:arrow}}</a>
         </div>
       </div>
     </section>

@@ -10,20 +10,21 @@
       <a href="about.html" {{nav:about}}>About</a>
     </nav>
     <div class="header__actions">
-      <a class="btn btn--sm btn--pink header__cta" href="enquire.html" data-magnetic><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
+      <a class="btn btn--sm btn--gold header__cta" href="enquire.html"><span class="btn__label">Check your date</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-toggle__lines" aria-hidden="true"><i></i><i></i></span><span class="menu-toggle__text">Menu</span></button>
     </div>
   </header>
 
   <div class="menu" id="menu" inert>
+    <div class="menu__orn" aria-hidden="true">{{> ornament}}</div>
     <div class="menu__inner">
       <nav class="menu__list" aria-label="Menu">
-        <a href="index.html" {{nav:home}}>Home<small>01</small></a>
-        <a href="weddings.html" {{nav:weddings}}>Weddings<small>02</small></a>
-        <a href="pre-weddings.html" {{nav:prewedding}}>Pre-weddings<small>03</small></a>
-        <a href="portfolio.html" {{nav:portfolio}}>Portfolio<small>04</small></a>
-        <a href="about.html" {{nav:about}}>About<small>05</small></a>
-        <a href="enquire.html" {{nav:enquire}}>Your date<small>06</small></a>
+        <a href="index.html" {{nav:home}}><small>I</small>Home</a>
+        <a href="weddings.html" {{nav:weddings}}><small>II</small>Weddings</a>
+        <a href="pre-weddings.html" {{nav:prewedding}}><small>III</small>Pre-weddings</a>
+        <a href="portfolio.html" {{nav:portfolio}}><small>IV</small>Portfolio</a>
+        <a href="about.html" {{nav:about}}><small>V</small>About</a>
+        <a href="enquire.html" {{nav:enquire}}><small>VI</small>Your date</a>
       </nav>
       <div class="menu__foot">
         <a class="menu__ig" href="{{site.instagram}}" target="_blank" rel="noopener">{{icon:instagram}}<span>{{site.handle}}</span></a>
@@ -34,5 +35,5 @@
 
   <div class="mbar" aria-label="Quick enquiry">
     <a class="mbar__main" href="enquire.html">{{icon:calendar}}<span>Check your date</span></a>
-    <a class="mbar__wa" href="enquire.html" data-dm aria-label="Message on Instagram">{{icon:instagram}}</a>
+    <a class="mbar__dm" href="enquire.html" data-dm aria-label="Message on Instagram">{{icon:instagram}}</a>
   </div>
