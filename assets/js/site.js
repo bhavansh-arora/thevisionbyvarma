@@ -1,9 +1,9 @@
 /* ==========================================================================
    The Vision by Varma — interface
-   Once: smooth scroll, header, menu, cursor, the first-visit loader (the
-   gold ornament draws itself while the wedding count runs) and in-place
-   page changes (an ivory veil rises, the next page is swapped in behind
-   it, the veil lifts away). Per page: initPage(root).
+   Once: header, menu, the welcome curtain (first page of a visit: the
+   camera mark draws itself while the wedding count runs) and in-place page
+   changes (a curtain rises with the next page's name, the page is swapped
+   in behind it, the curtain lifts away). Per page: initPage(root).
    ========================================================================== */
 (function () {
   "use strict";
@@ -81,7 +81,8 @@
     $$("[data-gradplan], [data-planner], [data-datecheck]", root).forEach(function (el) { toolIO.observe(el); });
   }
   function headerTone() {
-    if (!header) return;
+    /* held while the curtain is down, so the header doesn't flicker as pages swap under it */
+    if (!header || doc.classList.contains("pt-busy")) return;
     var probe = header.offsetHeight / 2, els = document.elementsFromPoint ? document.elementsFromPoint(24, probe) : [];
     for (var k = 0; k < els.length; k++) {
       var el = els[k];
@@ -133,69 +134,108 @@
   }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
 
-  /* ---------- Veil ---------- */
+  /* ---------- Curtain ----------
+     The welcome: the head script drops the curtain before the first paint
+     (first page of a visit only); here it lifts once the hero photo is in.
+     Page changes: cover() raises it from below, leave() lifts it off the top. */
   var veil = $(".veil");
-  var veilTitle = veil ? $(".veil__title", veil) : null;
-  var veilNum = veil ? $(".veil__num", veil) : null;
-  var OPEN_MS = 700;
+  var vTitle = veil ? $(".veil__title", veil) : null;
+  var vLine = veil ? $(".veil__line", veil) : null;
+  var COVER_MS = 840, LEAVE_MS = 1100;
+  var leaveT = 0;
 
-  function openVeil(cb) {
-    if (!veil) { if (cb) cb(); return; }
-    veil.classList.add("is-opening");
-    veil.classList.remove("is-closed");
-    doc.classList.remove("is-preloading");
-    setTimeout(function () {
-      veil.classList.remove("is-opening", "is-first", "is-wide");
-      doc.classList.remove("pt-busy");
+  function leave() {
+    if (!veil) return;
+    clearTimeout(leaveT);
+    doc.classList.add("pt-leave");
+    doc.classList.remove("pt-cover", "pt-in", "is-preloading");
+    leaveT = setTimeout(function () {
+      doc.classList.remove("pt-leave", "pt-busy");
       onScroll();
-      if (cb) cb();
-    }, OPEN_MS);
+    }, LEAVE_MS);
   }
-  function closeVeil(title) {
+  function setVeil(t) {
+    if (vTitle) {
+      vTitle.innerHTML = t.t.split(" ").map(function (w, i) {
+        return '<span class="vw" style="--i:' + i + '">' + (/^<em>/.test(w) ? w : "<span>" + w + "</span>") + "</span>";
+      }).join(" ");
+    }
+    if (vLine) {
+      vLine.classList.remove("has-count");
+      vLine.innerHTML = t.s.split(" | ").map(function (x) { return "<span>" + x + "</span>"; }).join("<i></i>");
+    }
+  }
+  function cover(t) {
     return new Promise(function (resolve) {
-      if (veilTitle) veilTitle.textContent = title;
-      doc.classList.add("pt-busy");
+      clearTimeout(leaveT);
+      setVeil(t);
+      doc.classList.remove("pt-leave");
+      void veil.offsetWidth;
+      doc.classList.add("pt-busy", "pt-cover");
       if (mbar) mbar.classList.remove("is-on");
-      veil.classList.add("is-closed");
-      setTimeout(resolve, 560);
+      setTimeout(resolve, COVER_MS);
     });
   }
 
-  /* First visit: the ornament draws itself while the wedding count runs */
-  if (doc.classList.contains("is-preloading") && veil && !reduced) {
-    store.set("tvv_seen", "1");
-    veil.classList.add("is-first");
-    var target = parseInt(veilNum && veilNum.getAttribute("data-target"), 10) || 500;
-    var start = performance.now() + 120, DUR = 1050;
-    var tick = function (now) {
-      var p = Math.max(0, Math.min(1, (now - start) / DUR));
-      var e = 1 - Math.pow(1 - p, 3);
-      if (veilNum) veilNum.textContent = String(Math.round(e * target));
-      if (p < 1) requestAnimationFrame(tick);
-      else {
-        veil.classList.add("is-wide");
-        setTimeout(function () {
-          openVeil();
-          document.dispatchEvent(new CustomEvent("site:loaded"));
-        }, 380);
+  /* The welcome */
+  if (veil && doc.classList.contains("is-preloading")) {
+    if (reduced) doc.classList.remove("is-preloading");
+    else {
+      doc.classList.add("pt-busy");
+      var count = $(".veil__count", veil);
+      var target = count ? parseInt(count.textContent, 10) : 0;
+      /* the number runs up only if we are in time to start it from zero */
+      if (count && target && performance.now() < 620) {
+        vLine.classList.add("has-count");
+        count.textContent = "0";
+        var c0 = null;
+        var run = function (now) {
+          if (c0 === null) c0 = now + Math.max(0, 760 - performance.now());
+          var p = Math.max(0, Math.min(1, (now - c0) / 1250));
+          count.textContent = String(Math.round((1 - Math.pow(1 - p, 3)) * target));
+          if (p < 1 && doc.classList.contains("is-preloading")) requestAnimationFrame(run); else count.textContent = String(target);
+        };
+        requestAnimationFrame(run);
       }
-    };
-    requestAnimationFrame(tick);
-  } else {
-    doc.classList.remove("is-preloading");
+      var lifted = false;
+      var lift = function () {
+        if (lifted) return; lifted = true;
+        leave();
+        document.dispatchEvent(new CustomEvent("site:loaded"));
+      };
+      /* At least 2.3s from the start of the visit, and the hero's first photo
+         loaded (or 4.5s, whichever comes first). A tap or a key skips it. */
+      var heroImg = $("main > .hcard:first-child img");
+      var imgReady = new Promise(function (res) {
+        if (!heroImg || heroImg.complete) return res();
+        heroImg.addEventListener("load", res); heroImg.addEventListener("error", res);
+      });
+      var minWait = new Promise(function (res) { setTimeout(res, Math.max(0, 2300 - performance.now())); });
+      Promise.all([imgReady, minWait]).then(lift);
+      setTimeout(lift, Math.max(0, 4500 - performance.now()));
+      veil.addEventListener("click", function () { if (doc.classList.contains("is-preloading")) lift(); });
+      document.addEventListener("keydown", function (e) { if (doc.classList.contains("is-preloading") && e.key !== "Tab") lift(); });
+    }
   }
 
   /* ==========================================================================
      IN-PLACE PAGE CHANGES
      ========================================================================== */
+  var VW = veil ? veil.getAttribute("data-weddings") : "500", VS = veil ? veil.getAttribute("data-since") : "2014";
   var TITLES = {
-    "index": "Varma", "": "Varma", "weddings": "Weddings", "pre-weddings": "Pre-weddings", "graduations": "Graduations",
-    "portfolio": "Portfolio", "about": "About", "enquire": "Your date",
-    "preview-pack": "Preview", "404": "Lost"
+    "index": { t: "The Vision <em>by</em> Varma", s: "Elegance in every frame" },
+    "weddings": { t: "Weddings", s: VW + "+ weddings | since " + VS },
+    "pre-weddings": { t: "Pre-weddings", s: "Proposals | engagements | bride to be" },
+    "graduations": { t: "Graduations", s: "Caps | gowns | proud families" },
+    "portfolio": { t: "Portfolio", s: "Every collection | one place" },
+    "about": { t: "About <em>Varma</em>", s: "Behind the lens | since " + VS },
+    "enquire": { t: "Your <em>date</em>", s: "Varma replies personally" },
+    "preview-pack": { t: "Preview <em>notes</em>", s: "How this site was made" },
+    "404": { t: "Lost?", s: "Let's get you home" }
   };
   function titleFor(path) {
-    var key = (path.split("/").pop() || "").replace(/\.html$/, "");
-    return TITLES[key] || "Varma";
+    var key = (path.split("/").pop() || "").replace(/\.html$/, "") || "index";
+    return TITLES[key] || TITLES.index;
   }
   var pageCache = {};
   function fetchPage(path) {
@@ -216,7 +256,7 @@
   function navigate(url, push) {
     if (navigating) return;
     navigating = true;
-    Promise.all([fetchPage(url.pathname), closeVeil(titleFor(url.pathname))]).then(function (res) {
+    Promise.all([fetchPage(url.pathname), cover(titleFor(url.pathname))]).then(function (res) {
       swapPage(res[0], url, push);
       navigating = false;
     }).catch(function () { location.href = url.href; });
@@ -233,6 +273,7 @@
     runCleanups();
     closeMenu(true);
 
+    doc.classList.add("pt-in");
     $("main").replaceWith(document.importNode(newMain, true));
     document.title = next.title;
     [['meta[name="description"]', "content"], ['meta[name="robots"]', "content"], ['link[rel="canonical"]', "href"], ['meta[property="og:title"]', "content"], ['meta[property="og:url"]', "content"]].forEach(function (p) {
@@ -258,7 +299,8 @@
       var t = document.getElementById(url.hash.slice(1));
       if (t) setTimeout(function () { scrollToEl(t); }, 900);
     }
-    openVeil();
+    /* one frame for the new page to lay out under the curtain, then lift */
+    requestAnimationFrame(function () { requestAnimationFrame(leave); });
   }
 
   document.addEventListener("click", function (e) {
@@ -296,7 +338,7 @@
     });
   }
   window.addEventListener("pageshow", function (e) {
-    if (e.persisted && veil) { closeMenu(true); veil.classList.add("no-anim"); veil.classList.remove("is-closed", "is-opening", "is-first"); doc.classList.remove("pt-busy", "is-preloading"); requestAnimationFrame(function () { veil.classList.remove("no-anim"); }); }
+    if (e.persisted && veil) { closeMenu(true); clearTimeout(leaveT); navigating = false; doc.classList.remove("pt-busy", "pt-cover", "pt-in", "pt-leave", "is-preloading"); onScroll(); }
   });
 
   function warmPath(path) { if (path !== location.pathname) fetchPage(path).catch(function () {}); }

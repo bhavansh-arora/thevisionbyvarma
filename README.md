@@ -60,6 +60,14 @@ the hero slides, the word-by-word statement and the scroller arrows. Scrolling i
 With reduced motion, or if the script fails, everything simply shows and the hero stays on its first
 photo.
 
+The curtain (`src/partials/veil.html`, driven by `assets/js/site.js`): on the first page of a visit the
+head script drops it before the first paint, the camera mark draws itself, the name rises and the
+wedding count runs, then it lifts (after 2.3s and the hero photo, at most 4.5s; a tap or a key skips
+it). Page changes swap only `<main>`: a kumkum sheet and an ink sheet with curved edges rise with the
+next page's name, the page is swapped in behind them, and they lift off the top while the new hero
+rises out of a soft zoom. The state lives in classes on `<html>`: `is-preloading`, `pt-cover`, `pt-in`
+and `pt-leave`. With reduced motion there is no curtain and links load normally.
+
 ## Photos and reels
 
 Every photo is a named slot in `src/images.json`, grouped by prefix: `w-` weddings, `pr-` proposal,

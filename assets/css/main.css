@@ -996,6 +996,94 @@ a:hover > .roll > span, a:focus-visible > .roll > span, a:hover > .roll::after, 
 .totop span { display: inline-block; transition: transform .4s var(--ease); }
 .totop:hover span { transform: translateY(-4px); }
 
+/* ==========================================================================
+   CURTAIN: the welcome (first page of a visit) and page changes.
+   html classes, set by the head script and site.js:
+     .is-preloading  the welcome: the curtain is down from the first paint
+     .pt-cover       a page change: the curtain rises from below to cover
+     .pt-in          the next page has been swapped in under it
+     .pt-leave       the curtain lifts off the top and the new page settles
+   A kumkum layer runs just ahead of the ink one; their leading edges curve.
+   ========================================================================== */
+.veil { --vc: min(20vh, 24vw); --vease: cubic-bezier(.76, 0, .24, 1); position: fixed; inset: 0; z-index: 200; pointer-events: none; visibility: hidden; contain: strict; }
+.is-preloading .veil, .pt-cover .veil, .pt-leave .veil { visibility: visible; }
+.is-preloading .veil, .pt-cover .veil { pointer-events: auto; cursor: progress; }
+/* Each sheet runs a curve's depth past the screen at both ends and is cut
+   to a long oval there, so its leading edge is a soft arc and its own
+   texture fills the curve. The curves sit off screen when it is down. */
+.veil__layer, .veil__panel { position: absolute; left: -14vw; right: -14vw; top: calc(-1 * var(--vc)); bottom: calc(-1 * var(--vc)); border-radius: 50% / var(--vc); transform: translate3d(0, 100%, 0); }
+.veil__layer { background: var(--kumkum); }
+.veil__panel { overflow: hidden; background: url("../img/grain.svg"), radial-gradient(42% 46% at 50% 50%, rgba(142, 31, 47, .34), transparent 72%), var(--night); }
+.veil__kolam { position: absolute; left: 50%; top: 50%; width: min(118vmin, 1040px); aspect-ratio: 1; margin: calc(min(118vmin, 1040px) / -2) 0 0 calc(min(118vmin, 1040px) / -2); background: url("../img/kolam-gold.svg") center / contain no-repeat; }
+.is-preloading .veil__kolam { animation: vkolam 3.2s cubic-bezier(.2, .7, .2, 1) both; }
+.pt-cover .veil__kolam { animation: vkolam 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes vkolam { from { opacity: 0; transform: rotate(-40deg) scale(.82); } to { opacity: 1; transform: none; } }
+/* down */
+.is-preloading .veil__layer, .is-preloading .veil__panel, .pt-cover .veil__layer, .pt-cover .veil__panel { transform: none; }
+.pt-cover .veil__layer, .pt-cover .veil__panel { transition: transform .8s var(--vease); }
+.pt-cover .veil__panel { transition-delay: .08s; }
+/* up and away */
+.pt-leave .veil__layer, .pt-leave .veil__panel { transform: translate3d(0, -100%, 0); transition: transform .95s cubic-bezier(.66, 0, .2, 1); }
+.pt-leave .veil__layer { transition-delay: .1s; }
+
+.veil__content { position: absolute; inset: var(--vc) 14vw; display: grid; place-content: center; justify-items: center; gap: clamp(14px, 2vw, 22px); padding: var(--gut); text-align: center; color: var(--on-night); transform: translate3d(0, -24vh, 0); }
+.is-preloading .veil__content, .pt-cover .veil__content { transform: none; }
+.pt-cover .veil__content { transition: transform .9s var(--vease) .07s; }
+.pt-leave .veil__content { transform: translate3d(0, -18vh, 0); opacity: 0; transition: transform .8s cubic-bezier(.66, 0, .2, 1), opacity .5s var(--ease) .06s; }
+
+/* The camera mark draws itself on the welcome, and turns in on page changes */
+.veil__mark { width: clamp(48px, 5vw, 62px); height: auto; overflow: visible; color: var(--gold-lt); fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.veil__mark .d { stroke-dasharray: 1 1; }
+.veil__mark .dot { fill: currentColor; stroke: none; transform-box: fill-box; transform-origin: center; }
+.is-preloading .veil__mark .d { animation: vdraw 1.25s cubic-bezier(.6, 0, .2, 1) calc(.1s + var(--k) * .13s) both; }
+.is-preloading .veil__mark .dot { animation: vpop .6s var(--ease) 1.05s both; }
+.pt-cover .veil__mark { animation: vturn .9s var(--ease) .12s both; }
+@keyframes vdraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes vpop { from { transform: scale(0); opacity: 0; } 60% { transform: scale(1.8); opacity: 1; } to { transform: none; } }
+@keyframes vturn { from { transform: rotate(-120deg) scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Words rise out of a line, one after another */
+.veil__title { max-width: 14ch; font: 300 clamp(2.8rem, 8.6vw, 7.2rem)/1.04 var(--serif); letter-spacing: -.025em; color: var(--on-night); text-wrap: balance; }
+.veil__title em { font-style: italic; color: var(--gold-lt); letter-spacing: -.02em; }
+.vw { display: inline-block; vertical-align: top; padding: .06em .14em .16em; margin: -.06em -.14em -.16em; -webkit-clip-path: inset(-.4em -.6em 0 -.6em); clip-path: inset(-.4em -.6em 0 -.6em); }
+.vw > * { display: inline-block; transform-origin: 0 100%; }
+.is-preloading .vw > * { animation: vword 1.05s cubic-bezier(.2, .75, .2, 1) calc(.38s + var(--i) * .1s) both; }
+.pt-cover .vw > * { animation: vword .8s cubic-bezier(.2, .75, .2, 1) calc(.26s + var(--i) * .08s) both; }
+.is-preloading .veil__title { animation: vtrack 2.4s var(--ease) .3s both; }
+@keyframes vword { from { transform: translate3d(0, 118%, 0) rotate(5deg); } to { transform: none; } }
+@keyframes vtrack { from { letter-spacing: .05em; } to { letter-spacing: -.025em; } }
+
+.veil__line { display: inline-flex; align-items: center; gap: 12px; font: 500 .68rem/1.4 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--on-night-2); }
+.veil__line i { width: 11px; height: 11px; background: var(--gold-lt); -webkit-mask: url("../img/spark.svg") center / contain no-repeat; mask: url("../img/spark.svg") center / contain no-repeat; }
+.veil__count { display: inline-block; color: var(--gold-lt); font-variant-numeric: tabular-nums; }
+.veil__line.has-count .veil__count { min-width: 3ch; text-align: right; }
+.is-preloading .veil__line { animation: vfade .8s var(--ease) .7s both; }
+.pt-cover .veil__line { animation: vfade .7s var(--ease) .42s both; }
+@keyframes vfade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.veil__bar { position: relative; width: min(200px, 46vw); height: 1px; margin-top: 6px; overflow: hidden; background: rgba(228, 194, 141, .2); }
+.veil__bar i { position: absolute; inset: 0; background: var(--gold-lt); transform: scaleX(0); transform-origin: left; }
+.is-preloading .veil__bar i { animation: vbar 2s cubic-bezier(.45, 0, .2, 1) .2s both; }
+.pt-cover .veil__bar i { animation: vbar .9s cubic-bezier(.45, 0, .2, 1) .2s both; }
+@keyframes vbar { to { transform: none; } }
+
+/* The page underneath (the new one, .pt-in, once it is swapped in) waits,
+   then settles as the curtain lifts: the hero card rises, its photo eases
+   out of a zoom, its words come up */
+.motion main > .hcard:first-child { transition: transform 1.5s cubic-bezier(.2, .75, .2, 1); }
+.motion main > .hcard:first-child .hcard__media { transition: transform 2.2s cubic-bezier(.2, .75, .2, 1); }
+.motion.is-preloading main > .hcard:first-child, .motion.pt-in main > .hcard:first-child { transform: translate3d(0, 10vh, 0) scale(.96); }
+.motion.is-preloading main > .hcard:first-child .hcard__media, .motion.pt-in main > .hcard:first-child .hcard__media { transform: scale(1.14); }
+.motion.is-preloading main > .hcard:first-child [data-reveal], .motion.pt-in main > .hcard:first-child [data-reveal] { opacity: 0; transform: translateY(36px); }
+.motion.is-preloading main > .hcard:first-child [data-reveal] em::after, .motion.pt-in main > .hcard:first-child [data-reveal] em::after { clip-path: inset(0 100% 0 0); }
+.motion.pt-leave main > .hcard:first-child [data-reveal] { transition-delay: calc(var(--d, 0s) + .38s); }
+.motion.pt-leave main > .hcard:first-child [data-reveal] em::after { transition-delay: 1.15s; }
+.motion.pt-leave main > .hcard:first-child .hcard__stories, .motion.pt-leave main > .hcard:first-child .hcard__cap { animation: vfade .9s var(--ease) .55s both; }
+/* on the welcome the header drops in as well */
+.motion.is-preloading .site-header { transform: translateY(calc(-100% - 2 * var(--frame))); }
+.motion.pt-leave .site-header { transition-delay: .45s; }
+.pt-cover, .pt-cover body { cursor: progress; }
+
 .motion [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease) var(--d, 0s), transform 1.1s var(--ease) var(--d, 0s); }
 .motion [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {

@@ -31,6 +31,10 @@
         d.classList.add("motion");
         /* If the motion script never runs, show everything anyway */
         setTimeout(function () { if (!window.TVVMotion) d.classList.remove("motion"); }, 2500);
+        /* First page of a visit: the welcome curtain (once per session) */
+        try { if (!sessionStorage.getItem("tvv_seen")) { sessionStorage.setItem("tvv_seen", "1"); d.classList.add("is-preloading"); } } catch (e) { /* storage off: no welcome */ }
+        /* If the interface script never lifts it, lift it anyway */
+        setTimeout(function () { if (d.classList.contains("is-preloading")) { d.classList.add("pt-leave"); d.classList.remove("is-preloading"); } }, 6000);
       }
     })(document.documentElement);
   </script>
@@ -38,6 +42,7 @@
   {{page.schema}}
 </head>
 <body data-page="{{page.nav}}">
+  {{> veil}}
   <a class="skip-link" href="#main">Skip to content</a>
 
   {{> header}}
