@@ -22,6 +22,21 @@ which writes `src/partials/ornament.html`; rerun it only if you change the shape
 the aperture opens like a shutter. Key photos carry viewfinder corners (`.vf`). All styles are in
 `assets/css/main.css`, with the colour tokens at the top.
 
+A second colour, kumkum (`--kumkum`), is the deep red of Tamil bridal silk. It fills the date
+check and the "check your date" bands (`data-theme="wine"`) and glows faintly in the hero. Other
+graphic pieces, all at the end of `main.css`:
+
+- film grain on every section (`--grain-l`, `--grain-d`): tiny inline SVG noise, painted once.
+- a rotating seal with the logo's own words (`src/partials/seal.html`), one per page at most.
+- a light-meter exposure scale used as a divider (`src/partials/meter.html`).
+- chapter numerals: each section head is numbered by a CSS counter. A section that continues the
+  one above (`.sec--flush-top`) is not counted.
+- gold mats around key photos, and contact-sheet frame numbers on the Instagram grid.
+
+Scrolling is the browser's own: no smooth-scroll library and no pinned sections, so the page never
+lags behind the wheel or finger. Endless decorative animations pause while their section is off
+screen (`.is-off`, set in `site.js`).
+
 ## Photos and reels
 
 Every photo is a named slot in `src/images.json`, grouped by prefix: `w-` weddings, `pr-` proposal,

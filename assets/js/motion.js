@@ -79,11 +79,6 @@
   var gsap = window.gsap, ST = window.ScrollTrigger;
   gsap.registerPlugin(ST);
   ST.config({ ignoreMobileResize: true });
-  if (window.lenis) {
-    window.lenis.on("scroll", ST.update);
-    gsap.ticker.add(function (t) { window.lenis.raf(t * 1000); });
-    gsap.ticker.lagSmoothing(0);
-  }
 
   var ctx = null, mm = null, kills = [];
   var WORD_FROM = { yPercent: 60, autoAlpha: 0, rotate: 4 };
@@ -118,35 +113,6 @@
         if (heroBits.length) tl.to(heroBits, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.08 }, 0.55);
         if (heroLetters.length) tl.to(heroLetters, { yPercent: 0, autoAlpha: 1, duration: 1.5, stagger: 0.07, ease: "expo.out" }, 0.1);
       }
-
-      /* Home hero: the arch rises into place, then opens into the whole picture as you scroll */
-      $$("[data-ahero]", root).forEach(function (hero) {
-        var media = hero.querySelector(".ahero__media");
-        var head = hero.querySelector(".ahero__head");
-        var sides = $$(".ahero__side", hero);
-        var lines = hero.querySelector(".ahero__lines");
-        var orn = hero.querySelector(".ahero__orn");
-        var foot = hero.querySelector(".ahero__foot");
-        var reveal = hero.querySelector(".ahero__reveal");
-        if (!media) return;
-        gsap.set(media, { "--p": 0 });
-        introBits.push(function (tl) {
-          tl.from(media, { yPercent: 22, duration: 1.9, ease: "expo.out" }, 0.05);
-          if (lines) tl.from(lines, { autoAlpha: 0, yPercent: 10, duration: 1.8, ease: "expo.out" }, 0.35);
-          if (orn) tl.from(orn, { autoAlpha: 0, scale: .82, duration: 2.4, ease: "expo.out" }, 0.2);
-          if (sides.length) tl.from(sides, { yPercent: 30, autoAlpha: 0, duration: 1.8, stagger: 0.12, ease: "expo.out" }, 0.45);
-          if (foot) tl.from(foot, { autoAlpha: 0, y: 18, duration: 1.2 }, 0.9);
-        });
-        var tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: hero, start: "top top", end: "+=125%", pin: true, scrub: 0.6, anticipatePin: 1 } });
-        tl.to(media, { "--p": 1, duration: 1 }, 0)
-          .to(head, { yPercent: -60, autoAlpha: 0, duration: 0.45 }, 0)
-          .to(foot, { autoAlpha: 0, duration: 0.25 }, 0);
-        if (lines) tl.to(lines, { scale: 1.9, autoAlpha: 0, duration: 0.6 }, 0);
-        if (orn) tl.to(orn, { scale: 1.6, autoAlpha: 0, duration: 0.7 }, 0);
-        if (sides[0]) tl.to(sides[0], { xPercent: -90, autoAlpha: 0, duration: 0.6 }, 0);
-        if (sides[1]) tl.to(sides[1], { xPercent: 90, autoAlpha: 0, duration: 0.6 }, 0);
-        if (reveal) tl.fromTo(reveal, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.35 }, 0.75).to({}, { duration: 0.25 });
-      });
 
       /* Home hero: three frames rise into place, then the wall drifts as you scroll */
       $$("[data-fhero]", root).forEach(function (hero) {
@@ -232,10 +198,13 @@
         gsap.fromTo(el, { yPercent: -sp * 10 }, { yPercent: sp * 10, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
       });
 
-      /* ---------- Statement lights up word by word ---------- */
+      /* ---------- Statement lights up word by word, once ---------- */
       $$("[data-words]", root).forEach(function (el) {
         splitStatement(el);
-        gsap.to($$(".w", el), { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 50%", scrub: 0.5 } });
+        var ws = $$(".w", el);
+        ST.create({ trigger: el, start: "top 80%", once: true, onEnter: function () {
+          gsap.to(ws, { opacity: 1, duration: 0.9, ease: "power2.out", stagger: { amount: 1.1 } });
+        } });
       });
 
       /* ---------- Counters ---------- */
@@ -257,54 +226,26 @@
         var x = 0, boost = 0, alive = true, w = 0;
         function measure() { var g = track.querySelector(".marquee__group"); w = g ? g.offsetWidth : 0; }
         measure();
-        var st = ST.create({ trigger: mq, start: "top bottom", end: "bottom top", onUpdate: function (self) { boost = Math.min(8, Math.abs(self.getVelocity()) / 220); } });
+        var on = false;
         var tick = function () {
-          if (!alive) return;
+          if (!alive || !on) return;
           if (!w) measure();
           x += dir * (0.55 + boost);
           boost *= 0.93;
           if (w) { if (x <= -w) x += w; if (x > 0) x -= w; }
           track.style.transform = "translate3d(" + x + "px,0,0)";
         };
-        gsap.ticker.add(tick);
+        /* runs only while the marquee is on screen */
+        var st = ST.create({ trigger: mq, start: "top bottom", end: "bottom top",
+          onToggle: function (self) { on = self.isActive; if (on) gsap.ticker.add(tick); else gsap.ticker.remove(tick); },
+          onUpdate: function (self) { boost = Math.min(8, Math.abs(self.getVelocity()) / 220); } });
         window.addEventListener("resize", measure);
         kills.push(function () { alive = false; gsap.ticker.remove(tick); window.removeEventListener("resize", measure); st.kill(); });
       });
 
-      /* ---------- Pinned sideways rail (tablet landscape + desktop) ---------- */
-      $$("[data-rail]", root).forEach(function (rail) {
-        mm.add("(min-width: 900px)", function () {
-          var track = rail.querySelector(".rail__track, .coll__track");
-          var bar = rail.querySelector(".rail__progress i, .coll__progress i");
-          var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
-          gsap.to(track, {
-            x: function () { return -dist(); }, ease: "none",
-            scrollTrigger: { trigger: rail, start: "top top", end: function () { return "+=" + dist(); }, pin: true, scrub: 0.7, invalidateOnRefresh: true, anticipatePin: 1,
-              onUpdate: function (self) { if (bar) bar.style.transform = "scaleX(" + self.progress + ")"; } }
-          });
-        });
-      });
-
-      /* ---------- Stacking cards recede ---------- */
-      var stack = $$("[data-stack] > *", root);
-      if (stack.length) mm.add("(min-width: 900px)", function () {
-        stack.forEach(function (card, i) {
-          var next = stack[i + 1];
-          if (!next) return;
-          gsap.fromTo(card, { scale: 1, filter: "brightness(1)" }, { scale: 0.93, filter: "brightness(.55)", ease: "none", scrollTrigger: { trigger: next, start: "top 88%", end: "top 25%", scrub: true } });
-        });
-      });
-
-      /* ---------- Grow-in frame (e.g. hero → full width) ---------- */
-      $$("[data-grow]", root).forEach(function (el) {
-        mm.add("(min-width: 760px)", function () {
-          gsap.fromTo(el, { clipPath: "inset(10% 14% 10% 14% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: el, start: "top 85%", end: "top 15%", scrub: true } });
-        });
-      });
-
       /* ---------- A gold thread joins the steps ---------- */
       $$(".steps__line", root).forEach(function (el) {
-        gsap.fromTo(el, { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top 80%", end: "bottom 60%", scrub: true } });
+        gsap.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: 1.8, ease: "power2.inOut", scrollTrigger: { trigger: el.parentElement, start: "top 80%", once: true } });
       });
 
       /* ---------- Kickers open out ---------- */

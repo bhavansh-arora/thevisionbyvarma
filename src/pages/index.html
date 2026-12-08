@@ -31,6 +31,7 @@
             <div class="frame__media vf"><x-img name="g-stage" sizes="(min-width:1100px) 17vw, (min-width:760px) 24vw, 40vw"></x-img><video data-loop data-src="assets/video/graduation.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
             <figcaption><span class="label">Graduation</span><span>BPP University</span></figcaption>
           </figure>
+          {{> seal}}
         </div>
       </div>
 
@@ -56,11 +57,7 @@
       <div class="wrap">
         <span class="kicker">The Vision by Varma</span>
         <p class="statement__text" data-words>Since {{site.since}}: more than {{site.weddings}} weddings <span class="statement__pic w-keep"><x-img name="w-kiss" sizes="160px"></x-img></span>, a proposal on Tower Bridge <span class="statement__pic w-keep"><x-img name="pr-ring" sizes="160px"></x-img></span>, caps thrown in the air <span class="statement__pic w-keep"><x-img name="g-toss" sizes="160px"></x-img></span> and every quiet glance in between. <em>Elegance in every frame.</em></p>
-        <div class="facts facts--3">
-          <div class="fact" data-reveal><b><span data-count="{{site.weddings}}">{{site.weddings}}</span><sup>+</sup></b><span>Weddings captured</span></div>
-          <div class="fact" data-reveal><b>{{site.since}}</b><span>Behind the camera since</span></div>
-          <div class="fact" data-reveal><b>UK</b><span>Based</span></div>
-        </div>
+        {{> meter}}
         <p class="note"><b>Real figures only:</b> 500+ weddings, since 2014 and UK based come straight from the Instagram bio. Every photo and film on this site is Varma's own, taken from the profile.</p>
       </div>
     </section>
@@ -99,7 +96,13 @@
           </a>
         </div>
       </div>
-      <div class="coll__progress" aria-hidden="true"><i></i></div>
+      <div class="wrap coll__foot">
+        <div class="coll__progress" aria-hidden="true"><i></i></div>
+        <div class="coll__btns">
+          <button class="coll__btn" type="button" data-rail-prev aria-label="Previous collections">{{icon:chev-left}}</button>
+          <button class="coll__btn" type="button" data-rail-next aria-label="More collections">{{icon:chev-right}}</button>
+        </div>
+      </div>
       <div class="wrap"><p class="note"><b>Galleries instead of highlights:</b> on Instagram the best work hides in highlights and reels that Google can't see. Here each kind of shoot gets a page that can rank, e.g. "Tamil wedding photographer UK" or "graduation photographer London".</p></div>
     </section>
 
