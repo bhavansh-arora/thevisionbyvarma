@@ -24,6 +24,16 @@ a stack of frames. Labels are numbered automatically, `(01) · HELLO`, by a CSS 
 `.shead .eyebrow` and `.num`. Buttons are pills (`.btn`, `--ghost`, `--line`, `--ink`, `--sm`) with
 the arrow in its own circle; `.tlink` is an underlined text link, `.chip` / `.tag` are small pills.
 
+Graphics are one small set, used the same way on every page (the GRAPHICS part of `main.css`, files
+in `assets/img/`): a kolam rosette (the Tamil threshold drawing, `kolam-*.svg`) as a faint
+watermark on dark, wine, red and tinted cards; film grain (`grain.svg`) on dark cards; gold
+sparkles (`spark.svg`) in labels and marquees; a hand-drawn gold underline (`swash.svg`) under the
+hero line of each page, the footer line and any `.swash`; the rotating seal (`{{> seal}}`,
+`{{> seal-disc}}`, one per page); the rotating "Start your enquiry" badge in the footer;
+viewfinder corners on photos (`.vf`); round stickers (`.sticker`), polaroids (`.pstack`) and big
+outlined step numbers (`.stack__big`). Motion only spins and draws them; with reduced motion they
+simply show.
+
 Everything is in `assets/css/main.css`, tokens at the top. The building blocks:
 
 - `.hcard`: the dark hero card. Its photos change like Instagram stories (`[data-slides]`, bars in

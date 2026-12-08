@@ -43,6 +43,7 @@
             <span class="tag">UK based &middot; London</span>
           </div>
           <a class="tlink" href="about.html">Meet Varma</a>
+          {{> seal}}
         </div>
         <p class="note"><b>Real figures only:</b> 500+ weddings, since 2014 and UK based come straight from the Instagram bio. Every photo and film on this site is Varma's own, taken from the profile.</p>
       </div>
@@ -63,7 +64,7 @@
         <header class="shead">
           <div>
             <span class="eyebrow" data-reveal>What Varma photographs</span>
-            <h2 class="h2" data-reveal>Every kind of <em>big day.</em></h2>
+            <h2 class="h2" data-reveal>Every kind of <em class="swash">big day.</em></h2>
           </div>
           <p class="shead__p" data-reveal>Each has its own gallery, sorted the way people search: by the day they're planning.</p>
         </header>
@@ -83,6 +84,7 @@
           <a class="tile tile--photo t-pre" href="pre-weddings.html" data-reveal style="--d:.1s">
             <div class="tile__img"><x-img name="pr-kneel" sizes="(min-width:1100px) 34vw, (min-width:700px) 50vw, 100vw" pos="50% 62%"></x-img></div>
             <div class="tile__top"><span class="pill">02 &middot; Pre-weddings &amp; proposals</span></div>
+            <span class="sticker" aria-hidden="true">Heena said<b>yes!</b></span>
             <div class="tile__body"><div><h3 class="tile__title">One knee, <em>one bridge.</em></h3><p>London as your backdrop, from Big Ben to Tower Bridge.</p></div><span class="go">{{icon:arrow-ur}}</span></div>
           </a>
           <div class="tile tile--kumkum t-date" id="date" data-reveal style="--d:.1s">
@@ -105,6 +107,7 @@
           </a>
           <a class="tile tile--wine t-plan" href="#plan" data-reveal style="--d:.05s">
             <div class="tile__top"><span class="label">Booking builder</span><span class="go">{{icon:arrow-ur}}</span></div>
+            <ul class="tile__chips" aria-label="Days you can book"><li>Wedding</li><li>Pre-wedding</li><li>Proposal</li><li>Engagement</li><li>Bride to be</li><li>Graduation</li></ul>
             <div class="tile__end">
               <h3 class="tile__title">Planning <em>more than one day?</em></h3>
               <p>A proposal, a pre-wedding shoot, the wedding itself: tick everything you're planning and send it to Varma in one go.</p>
@@ -169,6 +172,7 @@
         <div class="film__media" data-reveal style="--d:.1s">
           <figure class="cinema">
             <div class="cinema__screen media">
+              <span class="vf" aria-hidden="true"></span>
               <x-img name="pr-ask" sizes="(min-width:1000px) 54vw, 100vw"></x-img>
               <video data-loop data-src="assets/video/proposal.mp4" muted loop playsinline preload="none" aria-label="Proposal film at Tower Bridge, silent loop"></video>
               <button class="cinema__toggle" type="button" data-cinema-toggle aria-pressed="false">{{icon:play}}<span>Pause film</span></button>
@@ -196,6 +200,7 @@
         <ol class="stack">
           <li class="stack__card" style="--i:0">
             <div class="stack__body">
+              <span class="stack__big" aria-hidden="true">01</span>
               <div class="stack__top"><span class="stack__n">Step 01 / 04</span><span class="pill pill--light">Takes seconds</span></div>
               <h3 class="h3">Check <em>your date.</em></h3>
               <p>See in seconds if it's open, any time of day. If it's taken, the open dates nearby show up straight away.</p>
@@ -205,6 +210,7 @@
           </li>
           <li class="stack__card" style="--i:1">
             <div class="stack__body">
+              <span class="stack__big" aria-hidden="true">02</span>
               <div class="stack__top"><span class="stack__n">Step 02 / 04</span><span class="pill pill--light">About a minute</span></div>
               <h3 class="h3">Send <em>your plans.</em></h3>
               <p>Your date, what you're booking and how to reach you. Everything you tick in the builder below goes with it.</p>
@@ -213,6 +219,7 @@
           </li>
           <li class="stack__card" style="--i:2">
             <div class="stack__body">
+              <span class="stack__big" aria-hidden="true">03</span>
               <div class="stack__top"><span class="stack__n">Step 03 / 04</span><span class="pill pill--light">Personal reply</span></div>
               <h3 class="h3">Talk it <em>through.</em></h3>
               <p>Varma replies personally and you plan it together: the rituals, the timings and the places that matter to you.</p>
@@ -221,6 +228,7 @@
           </li>
           <li class="stack__card" style="--i:3">
             <div class="stack__body">
+              <span class="stack__big" aria-hidden="true">04</span>
               <div class="stack__top"><span class="stack__n">Step 04 / 04</span><span class="pill pill--light">Photos &amp; reels</span></div>
               <h3 class="h3">The day, <em>then forever.</em></h3>
               <p>Enjoy it. Varma takes care of the frames, and then you have your photos and reels, every one of them.</p>
@@ -234,6 +242,7 @@
             <h3 class="h2" data-reveal>What are you <em>booking?</em></h3>
             <p data-reveal>Tap everything you're planning. It all goes into your enquiry, so the first reply can already talk about your plans.</p>
             <p class="book__dm" data-reveal>Prefer Instagram? <a class="link" href="{{site.instagram}}" data-dm target="_blank" rel="noopener">Message {{site.handle}}</a></p>
+            <div class="pstack" aria-hidden="true" data-reveal style="--d:.15s"><span><x-img name="w-couple" sizes="160px" alt=""></x-img></span><span><x-img name="pr-kneel" sizes="160px" pos="50% 62%" alt=""></x-img></span><span><x-img name="g-stage" sizes="160px" alt=""></x-img></span><em>every day, one enquiry</em></div>
           </div>
           <div class="planner" data-planner data-reveal style="--d:.1s">
             <div class="planner__head"><span class="eyebrow">Tap to choose</span><span class="planner__hint">Pick as many as you like</span></div>
@@ -271,7 +280,7 @@
         </header>
         <div class="kind">
           <figure class="review" data-reveal>
-            <div class="media"><x-img name="pr-kneel" sizes="(min-width:860px) 28vw, 100vw" pos="50% 58%"></x-img></div>
+            <div class="media"><x-img name="pr-kneel" sizes="(min-width:860px) 28vw, 100vw" pos="50% 58%"></x-img><span class="vf vf--plain" aria-hidden="true"></span></div>
             <div class="review__body">
               <blockquote><p>Proposal at my favorite place in the world &ndash; the place I lived in to fulfill my career dream became the place I get to tell our children as our proposal place.</p></blockquote>
               <figcaption class="review__who"><b>Heena</b><span>Proposal film &middot; Tower Bridge</span></figcaption>
