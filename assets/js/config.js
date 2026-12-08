@@ -29,12 +29,12 @@ window.SITE_CONFIG = {
 
   /* What people can book (from the Instagram bio, highlights and recent posts) */
   events: [
-    { id: "wedding", label: "Wedding day", note: "Tamil weddings & more", img: "assets/img/w-couple-720.webp", pos: "50% 45%" },
+    { id: "wedding", label: "Wedding day", note: "Tamil weddings & more", img: "assets/img/w-couple-480.webp", pos: "50% 45%" },
     { id: "prewedding", label: "Pre-wedding shoot", note: "London as your backdrop", img: "assets/img/pw-night-480.webp", pos: "50% 50%" },
-    { id: "proposal", label: "Proposal", note: "The question, caught on camera", img: "assets/img/pr-kneel-960.webp", pos: "50% 62%" },
-    { id: "engagement", label: "Engagement", note: "The ring, the families", img: "assets/img/w-hands-720.webp", pos: "50% 50%" },
-    { id: "bridetobe", label: "Bride to be", note: "Her moment before the day", img: "assets/img/b-veil-1280.webp", pos: "50% 40%" },
-    { id: "graduation", label: "Graduation", note: "Ceremony & portraits", img: "assets/img/g-hall-720.webp", pos: "50% 50%" },
-    { id: "model", label: "Model / portrait shoot", note: "Portfolio & fashion", img: "assets/img/a-walk-720.webp", pos: "50% 55%" }
+    { id: "proposal", label: "Proposal", note: "The question, caught on camera", img: "assets/img/pr-kneel-480.webp", pos: "50% 62%" },
+    { id: "engagement", label: "Engagement", note: "The ring, the families", img: "assets/img/w-hands-480.webp", pos: "50% 50%" },
+    { id: "bridetobe", label: "Bride to be", note: "Her moment before the day", img: "assets/img/b-veil-480.webp", pos: "50% 40%" },
+    { id: "graduation", label: "Graduation", note: "Ceremony & portraits", img: "assets/img/g-hall-480.webp", pos: "50% 50%" },
+    { id: "model", label: "Model / portrait shoot", note: "Portfolio & fashion", img: "assets/img/a-walk-480.webp", pos: "50% 55%" }
   ]
 };

@@ -7,7 +7,7 @@
   <meta name="description" content="The Vision by Varma: UK based wedding, pre-wedding, proposal and graduation photographer since 2014, with more than 500 weddings captured. Elegance in every frame. Check your date online.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://thevisionbyvarma.codebunny.net/">
-  <meta name="theme-color" content="#0c0a08">
+  <meta name="theme-color" content="#f7f3ee">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Varma Photography">
   <meta property="og:title" content="Varma Photography UK · Wedding, Pre-Wedding, Proposal & Graduation Photographer · 500+ weddings">
@@ -22,16 +22,16 @@
   <link rel="preload" href="assets/fonts/cormorant-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css?v=0fb29031">
-  <link rel="stylesheet" href="assets/css/main.css?v=b888ff4c">
+  <link rel="stylesheet" href="assets/css/main.css?v=cddef4bf">
   <script>
     (function (d) {
       d.classList.add("js");
-      var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (/[?&]notes=1/.test(location.search)) d.classList.add("show-notes");
-      try {
-        if (rm || d.classList.contains("no-preloader") || sessionStorage.getItem("tvv_seen")) d.classList.add("no-preloader");
-        else d.classList.add("is-preloading");
-      } catch (e) { d.classList.add("no-preloader"); }
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        d.classList.add("motion");
+        /* If the motion script never runs, show everything anyway */
+        setTimeout(function () { if (!window.TVVMotion) d.classList.remove("motion"); }, 2500);
+      }
     })(document.documentElement);
   </script>
   <script type="application/ld+json">{
@@ -53,22 +53,11 @@
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="veil" aria-hidden="true">
-    <div class="veil__inner">
-      <div class="veil__orn"><svg class="orn" viewBox="-110 -110 220 220" aria-hidden="true" focusable="false"><g class="orn__lines" fill="none" stroke="currentColor" stroke-width="1"><circle r="100" pathLength="1" style="--k:0"/><circle r="91" pathLength="1" style="--k:1"/><circle r="58" pathLength="1" style="--k:2"/><path d="M5.08,-20.38Q25.19,6 52.25,25.18" pathLength="1" style="--k:3"/><path d="M20.19,-5.79Q7.4,24.82 4.32,57.84" pathLength="1" style="--k:3.35"/><path d="M15.11,14.59Q-17.79,18.82 -47.93,32.66" pathLength="1" style="--k:3.7"/><path d="M-5.08,20.38Q-25.19,-6 -52.25,-25.18" pathLength="1" style="--k:4.05"/><path d="M-20.19,5.79Q-7.4,-24.82 -4.32,-57.84" pathLength="1" style="--k:4.4"/><path d="M-15.11,-14.59Q17.79,-18.82 47.93,-32.66" pathLength="1" style="--k:4.75"/><path d="M43.03,-53.03L53.03,-53.03L53.03,-43.03" pathLength="1" style="--k:6"/><path d="M43.03,53.03L53.03,53.03L53.03,43.03" pathLength="1" style="--k:6.3"/><path d="M-43.03,53.03L-53.03,53.03L-53.03,43.03" pathLength="1" style="--k:6.6"/><path d="M-43.03,-53.03L-53.03,-53.03L-53.03,-43.03" pathLength="1" style="--k:6.9"/></g><g class="orn__dots"><path d="M0,-92.5L0,-98.5M9.83,-93.49L10.14,-96.47M19.54,-91.95L20.17,-94.88M29.05,-89.4L29.97,-92.25M38.23,-85.87L39.45,-88.61M46.25,-80.11L49.25,-85.3M55.25,-76.05L57.02,-78.47M62.9,-69.86L64.91,-72.09M69.86,-62.9L72.09,-64.91M76.05,-55.25L78.47,-57.02M80.11,-46.25L85.3,-49.25M85.87,-38.23L88.61,-39.45M89.4,-29.05L92.25,-29.97M91.95,-19.54L94.88,-20.17M93.49,-9.83L96.47,-10.14M92.5,0L98.5,0M93.49,9.83L96.47,10.14M91.95,19.54L94.88,20.17M89.4,29.05L92.25,29.97M85.87,38.23L88.61,39.45M80.11,46.25L85.3,49.25M76.05,55.25L78.47,57.02M69.86,62.9L72.09,64.91M62.9,69.86L64.91,72.09M55.25,76.05L57.02,78.47M46.25,80.11L49.25,85.3M38.23,85.87L39.45,88.61M29.05,89.4L29.97,92.25M19.54,91.95L20.17,94.88M9.83,93.49L10.14,96.47M0,92.5L0,98.5M-9.83,93.49L-10.14,96.47M-19.54,91.95L-20.17,94.88M-29.05,89.4L-29.97,92.25M-38.23,85.87L-39.45,88.61M-46.25,80.11L-49.25,85.3M-55.25,76.05L-57.02,78.47M-62.9,69.86L-64.91,72.09M-69.86,62.9L-72.09,64.91M-76.05,55.25L-78.47,57.02M-80.11,46.25L-85.3,49.25M-85.87,38.23L-88.61,39.45M-89.4,29.05L-92.25,29.97M-91.95,19.54L-94.88,20.17M-93.49,9.83L-96.47,10.14M-92.5,0L-98.5,0M-93.49,-9.83L-96.47,-10.14M-91.95,-19.54L-94.88,-20.17M-89.4,-29.05L-92.25,-29.97M-85.87,-38.23L-88.61,-39.45M-80.11,-46.25L-85.3,-49.25M-76.05,-55.25L-78.47,-57.02M-69.86,-62.9L-72.09,-64.91M-62.9,-69.86L-64.91,-72.09M-55.25,-76.05L-57.02,-78.47M-46.25,-80.11L-49.25,-85.3M-38.23,-85.87L-39.45,-88.61M-29.05,-89.4L-29.97,-92.25M-19.54,-91.95L-20.17,-94.88M-9.83,-93.49L-10.14,-96.47" fill="none" stroke="currentColor" stroke-width=".7"/><circle r="2.4" fill="currentColor"/></g></svg>
-</div>
-      <span class="veil__kick">The Vision by Varma</span>
-      <span class="veil__title">Varma</span>
-      <span class="veil__tag">Elegance in every frame.</span>
-      <span class="veil__count"><b class="veil__num" data-target="500">0</b><span>+ weddings since 2014</span></span>
-    </div>
-  </div>
-
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Varma Photography, home">
       <span class="brand__mark"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8.6 17.4h5.6l2.6-3.8h6.4l2.6 3.8h5.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.2" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="24.2" r="3.1" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="29.2" cy="13.6" r="1.1" fill="currentColor"/></svg>
 </span>
-      <span class="brand__word"><b>Varma</b><small>The Vision by</small></span>
+      <span class="brand__word"><small>The Vision by</small><b>Varma</b></span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="weddings.html" >Weddings</a>
@@ -78,27 +67,25 @@
       <a href="about.html" >About</a>
     </nav>
     <div class="header__actions">
-      <a class="btn btn--sm btn--gold header__cta" href="enquire.html"><span class="btn__label">Check your date</span></a>
+      <a class="btn btn--sm header__cta" href="enquire.html"><span class="btn__label">Check your date</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-toggle__lines" aria-hidden="true"><i></i><i></i></span><span class="menu-toggle__text">Menu</span></button>
     </div>
   </header>
 
   <div class="menu" id="menu" inert>
-    <div class="menu__orn" aria-hidden="true"><svg class="orn" viewBox="-110 -110 220 220" aria-hidden="true" focusable="false"><g class="orn__lines" fill="none" stroke="currentColor" stroke-width="1"><circle r="100" pathLength="1" style="--k:0"/><circle r="91" pathLength="1" style="--k:1"/><circle r="58" pathLength="1" style="--k:2"/><path d="M5.08,-20.38Q25.19,6 52.25,25.18" pathLength="1" style="--k:3"/><path d="M20.19,-5.79Q7.4,24.82 4.32,57.84" pathLength="1" style="--k:3.35"/><path d="M15.11,14.59Q-17.79,18.82 -47.93,32.66" pathLength="1" style="--k:3.7"/><path d="M-5.08,20.38Q-25.19,-6 -52.25,-25.18" pathLength="1" style="--k:4.05"/><path d="M-20.19,5.79Q-7.4,-24.82 -4.32,-57.84" pathLength="1" style="--k:4.4"/><path d="M-15.11,-14.59Q17.79,-18.82 47.93,-32.66" pathLength="1" style="--k:4.75"/><path d="M43.03,-53.03L53.03,-53.03L53.03,-43.03" pathLength="1" style="--k:6"/><path d="M43.03,53.03L53.03,53.03L53.03,43.03" pathLength="1" style="--k:6.3"/><path d="M-43.03,53.03L-53.03,53.03L-53.03,43.03" pathLength="1" style="--k:6.6"/><path d="M-43.03,-53.03L-53.03,-53.03L-53.03,-43.03" pathLength="1" style="--k:6.9"/></g><g class="orn__dots"><path d="M0,-92.5L0,-98.5M9.83,-93.49L10.14,-96.47M19.54,-91.95L20.17,-94.88M29.05,-89.4L29.97,-92.25M38.23,-85.87L39.45,-88.61M46.25,-80.11L49.25,-85.3M55.25,-76.05L57.02,-78.47M62.9,-69.86L64.91,-72.09M69.86,-62.9L72.09,-64.91M76.05,-55.25L78.47,-57.02M80.11,-46.25L85.3,-49.25M85.87,-38.23L88.61,-39.45M89.4,-29.05L92.25,-29.97M91.95,-19.54L94.88,-20.17M93.49,-9.83L96.47,-10.14M92.5,0L98.5,0M93.49,9.83L96.47,10.14M91.95,19.54L94.88,20.17M89.4,29.05L92.25,29.97M85.87,38.23L88.61,39.45M80.11,46.25L85.3,49.25M76.05,55.25L78.47,57.02M69.86,62.9L72.09,64.91M62.9,69.86L64.91,72.09M55.25,76.05L57.02,78.47M46.25,80.11L49.25,85.3M38.23,85.87L39.45,88.61M29.05,89.4L29.97,92.25M19.54,91.95L20.17,94.88M9.83,93.49L10.14,96.47M0,92.5L0,98.5M-9.83,93.49L-10.14,96.47M-19.54,91.95L-20.17,94.88M-29.05,89.4L-29.97,92.25M-38.23,85.87L-39.45,88.61M-46.25,80.11L-49.25,85.3M-55.25,76.05L-57.02,78.47M-62.9,69.86L-64.91,72.09M-69.86,62.9L-72.09,64.91M-76.05,55.25L-78.47,57.02M-80.11,46.25L-85.3,49.25M-85.87,38.23L-88.61,39.45M-89.4,29.05L-92.25,29.97M-91.95,19.54L-94.88,20.17M-93.49,9.83L-96.47,10.14M-92.5,0L-98.5,0M-93.49,-9.83L-96.47,-10.14M-91.95,-19.54L-94.88,-20.17M-89.4,-29.05L-92.25,-29.97M-85.87,-38.23L-88.61,-39.45M-80.11,-46.25L-85.3,-49.25M-76.05,-55.25L-78.47,-57.02M-69.86,-62.9L-72.09,-64.91M-62.9,-69.86L-64.91,-72.09M-55.25,-76.05L-57.02,-78.47M-46.25,-80.11L-49.25,-85.3M-38.23,-85.87L-39.45,-88.61M-29.05,-89.4L-29.97,-92.25M-19.54,-91.95L-20.17,-94.88M-9.83,-93.49L-10.14,-96.47" fill="none" stroke="currentColor" stroke-width=".7"/><circle r="2.4" fill="currentColor"/></g></svg>
-</div>
     <div class="menu__inner">
       <nav class="menu__list" aria-label="Menu">
-        <a href="index.html" aria-current="page"><small>I</small>Home</a>
-        <a href="weddings.html" ><small>II</small>Weddings</a>
-        <a href="pre-weddings.html" ><small>III</small>Pre-weddings</a>
-        <a href="graduations.html" ><small>IV</small>Graduations</a>
-        <a href="portfolio.html" ><small>V</small>Portfolio</a>
-        <a href="about.html" ><small>VI</small>About</a>
-        <a href="enquire.html" ><small>VII</small>Your date</a>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="weddings.html" >Weddings</a>
+        <a href="pre-weddings.html" >Pre-weddings</a>
+        <a href="graduations.html" >Graduations</a>
+        <a href="portfolio.html" >Portfolio</a>
+        <a href="about.html" >About</a>
+        <a href="enquire.html" >Check your date</a>
       </nav>
       <div class="menu__foot">
         <a class="menu__ig" href="https://www.instagram.com/thevisionby_varma/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span>@thevisionby_varma</span></a>
-        <span class="label">500+ weddings · since 2014</span>
+        <span class="eyebrow eyebrow--muted">500+ weddings since 2014</span>
       </div>
     </div>
   </div>
@@ -111,313 +98,210 @@
 
   <main id="main" data-title="Varma Photography UK · Wedding, Pre-Wedding, Proposal & Graduation Photographer · 500+ weddings">
 
-    <section class="cover" data-theme="dark" data-cover>
-      <div class="cover__orn" aria-hidden="true"><div class="spin"><svg class="orn" viewBox="-110 -110 220 220" aria-hidden="true" focusable="false"><g class="orn__lines" fill="none" stroke="currentColor" stroke-width="1"><circle r="100" pathLength="1" style="--k:0"/><circle r="91" pathLength="1" style="--k:1"/><circle r="58" pathLength="1" style="--k:2"/><path d="M5.08,-20.38Q25.19,6 52.25,25.18" pathLength="1" style="--k:3"/><path d="M20.19,-5.79Q7.4,24.82 4.32,57.84" pathLength="1" style="--k:3.35"/><path d="M15.11,14.59Q-17.79,18.82 -47.93,32.66" pathLength="1" style="--k:3.7"/><path d="M-5.08,20.38Q-25.19,-6 -52.25,-25.18" pathLength="1" style="--k:4.05"/><path d="M-20.19,5.79Q-7.4,-24.82 -4.32,-57.84" pathLength="1" style="--k:4.4"/><path d="M-15.11,-14.59Q17.79,-18.82 47.93,-32.66" pathLength="1" style="--k:4.75"/><path d="M43.03,-53.03L53.03,-53.03L53.03,-43.03" pathLength="1" style="--k:6"/><path d="M43.03,53.03L53.03,53.03L53.03,43.03" pathLength="1" style="--k:6.3"/><path d="M-43.03,53.03L-53.03,53.03L-53.03,43.03" pathLength="1" style="--k:6.6"/><path d="M-43.03,-53.03L-53.03,-53.03L-53.03,-43.03" pathLength="1" style="--k:6.9"/></g><g class="orn__dots"><path d="M0,-92.5L0,-98.5M9.83,-93.49L10.14,-96.47M19.54,-91.95L20.17,-94.88M29.05,-89.4L29.97,-92.25M38.23,-85.87L39.45,-88.61M46.25,-80.11L49.25,-85.3M55.25,-76.05L57.02,-78.47M62.9,-69.86L64.91,-72.09M69.86,-62.9L72.09,-64.91M76.05,-55.25L78.47,-57.02M80.11,-46.25L85.3,-49.25M85.87,-38.23L88.61,-39.45M89.4,-29.05L92.25,-29.97M91.95,-19.54L94.88,-20.17M93.49,-9.83L96.47,-10.14M92.5,0L98.5,0M93.49,9.83L96.47,10.14M91.95,19.54L94.88,20.17M89.4,29.05L92.25,29.97M85.87,38.23L88.61,39.45M80.11,46.25L85.3,49.25M76.05,55.25L78.47,57.02M69.86,62.9L72.09,64.91M62.9,69.86L64.91,72.09M55.25,76.05L57.02,78.47M46.25,80.11L49.25,85.3M38.23,85.87L39.45,88.61M29.05,89.4L29.97,92.25M19.54,91.95L20.17,94.88M9.83,93.49L10.14,96.47M0,92.5L0,98.5M-9.83,93.49L-10.14,96.47M-19.54,91.95L-20.17,94.88M-29.05,89.4L-29.97,92.25M-38.23,85.87L-39.45,88.61M-46.25,80.11L-49.25,85.3M-55.25,76.05L-57.02,78.47M-62.9,69.86L-64.91,72.09M-69.86,62.9L-72.09,64.91M-76.05,55.25L-78.47,57.02M-80.11,46.25L-85.3,49.25M-85.87,38.23L-88.61,39.45M-89.4,29.05L-92.25,29.97M-91.95,19.54L-94.88,20.17M-93.49,9.83L-96.47,10.14M-92.5,0L-98.5,0M-93.49,-9.83L-96.47,-10.14M-91.95,-19.54L-94.88,-20.17M-89.4,-29.05L-92.25,-29.97M-85.87,-38.23L-88.61,-39.45M-80.11,-46.25L-85.3,-49.25M-76.05,-55.25L-78.47,-57.02M-69.86,-62.9L-72.09,-64.91M-62.9,-69.86L-64.91,-72.09M-55.25,-76.05L-57.02,-78.47M-46.25,-80.11L-49.25,-85.3M-38.23,-85.87L-39.45,-88.61M-29.05,-89.4L-29.97,-92.25M-19.54,-91.95L-20.17,-94.88M-9.83,-93.49L-10.14,-96.47" fill="none" stroke="currentColor" stroke-width=".7"/><circle r="2.4" fill="currentColor"/></g></svg>
-</div></div>
-      <div class="wrap cover__wrap">
-        <div class="cover__meta" data-hero aria-hidden="true"><span>Varma Photography</span><span>Est. 2014</span><span>London &middot; UK</span><span>500+ weddings</span></div>
-        <div class="cover__stage">
-          <h1 class="cover__title" aria-label="Elegance in every frame."><span class="cover__line cover__l1">Elegance</span><span class="cover__line cover__l2"><em>in every frame.</em></span></h1>
-          <figure class="cover__arch" data-hero-media>
-            <img src="assets/img/w-couple-720.webp" srcset="assets/img/w-couple-480.webp 480w, assets/img/w-couple-720.webp 720w" sizes="(min-width:900px) 30vw, 66vw" width="720" height="1280" alt="Tamil bride and groom in garlands, seated on the temple steps" loading="eager" fetchpriority="high" decoding="async" style="object-position:50% 50%;background-color:#ab9ea2">
-            <video data-loop data-src="assets/video/tamil.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-          </figure>
-          <div class="cover__title cover__ghost" aria-hidden="true"><span class="cover__line cover__l1">Elegance</span><span class="cover__line cover__l2"><em>in every frame.</em></span></div>
-          <figure class="cover__print cover__print--a" data-hero>
-            <div class="cover__pic"><img src="assets/img/pr-kneel-960.webp" srcset="assets/img/pr-kneel-480.webp 480w, assets/img/pr-kneel-960.webp 960w, assets/img/pr-kneel-1080.webp 1080w" sizes="(min-width:900px) 13vw, 26vw" width="1080" height="1920" alt="He kneels to propose by Tower Bridge" loading="lazy" decoding="async" style="object-position:50% 62%;background-color:#808a95"></div>
-            <figcaption><span class="label">Proposal</span><span>Tower Bridge</span></figcaption>
-          </figure>
-          <figure class="cover__print cover__print--b" data-hero>
-            <div class="cover__pic"><img src="assets/img/g-stage-720.webp" srcset="assets/img/g-stage-480.webp 480w, assets/img/g-stage-720.webp 720w" sizes="(min-width:900px) 11vw, 24vw" width="720" height="1280" alt="A graduate shakes hands on stage at his BPP University ceremony" loading="lazy" decoding="async" style="object-position:50% 55%;background-color:#5e3a3e"><video data-loop data-src="assets/video/graduation.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-            <figcaption><span class="label">Graduation</span><span>BPP</span></figcaption>
-          </figure>
-          <div class="seal" aria-hidden="true">
-  <div class="seal__in" data-reveal>
-    <svg class="seal__text" viewBox="0 0 200 200" focusable="false">
-      <defs><path id="sealpath" d="M100 100m-79 0a79 79 0 1 1 158 0a79 79 0 1 1-158 0"/></defs>
-      <circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" stroke-width=".8" opacity=".55"/>
-      <circle cx="100" cy="100" r="63" fill="none" stroke="currentColor" stroke-width=".8" opacity=".55"/>
-      <text><textPath href="#sealpath" textLength="492" lengthAdjust="spacing">Elegance in every frame &#183; The vision by Varma &#183;</textPath></text>
-    </svg>
-    <span class="seal__mark"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8.6 17.4h5.6l2.6-3.8h6.4l2.6 3.8h5.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.2" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="24.2" r="3.1" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="29.2" cy="13.6" r="1.1" fill="currentColor"/></svg>
-</span>
-  </div>
-</div>
-
-        </div>
-        <div class="cover__foot">
-          <p class="cover__lead" data-hero>Tamil weddings, London pre-weddings, proposals on Tower Bridge and graduation days, photographed by Varma.</p>
-            <div class="actions cover__actions" data-hero>
-              <a class="btn btn--gold btn--lg" href="enquire.html" data-magnetic><span class="btn__label">Check your date</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-              <a class="btn btn--light btn--lg" href="portfolio.html" data-magnetic><span class="btn__label">See the work</span></a>
-            </div>
-          <div class="cover__stats" data-hero>
-            <div><b>500<sup>+</sup></b><span>Weddings captured</span></div>
-            <div><b>2014</b><span>Behind the camera since</span></div>
+    <section class="hero">
+      <div class="wrap hero__top">
+        <h1 class="hero__title" data-reveal>Elegance <em>in every frame.</em></h1>
+        <div class="hero__side" data-reveal style="--d:.12s">
+          <p>Tamil weddings, London pre-weddings, proposals on Tower Bridge and graduation days, photographed by Varma since 2014.</p>
+          <div class="actions">
+            <a class="btn" href="enquire.html"><span class="btn__label">Check your date</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="tlink" href="portfolio.html">See the work</a>
           </div>
         </div>
-        <p class="note"><b>Why this opening:</b> the logo says "Elegance in Every Frame", so the site opens on it like a magazine cover: the words run behind the Tamil wedding reel and continue in gold outline across it. The proposal and a graduation reel sit beside it like loose prints.</p>
+      </div>
+      <div class="wrap hero__row">
+        <figure class="hero__f" data-reveal style="--d:.15s"><div class="media"><img src="assets/img/w-couple-720.webp" srcset="assets/img/w-couple-480.webp 480w, assets/img/w-couple-720.webp 720w" sizes="(min-width:900px) 24vw, 56vw" width="720" height="1280" alt="Tamil bride and groom in garlands, seated on the temple steps" loading="eager" fetchpriority="high" decoding="async" style="object-position:50% 50%;background-color:#ab9ea2"></div><figcaption>Tamil wedding</figcaption></figure>
+        <figure class="hero__f" data-reveal style="--d:.25s"><div class="media"><img src="assets/img/w-bride-720.webp" srcset="assets/img/w-bride-480.webp 480w, assets/img/w-bride-720.webp 720w" sizes="(min-width:900px) 24vw, 44vw" width="720" height="1204" alt="Tamil bride in a red silk saree and jasmine garland" loading="eager" fetchpriority="high" decoding="async" style="object-position:50% 40%;background-color:#918488"></div><figcaption>The bride</figcaption></figure>
+        <figure class="hero__f" data-reveal style="--d:.35s"><div class="media"><img src="assets/img/pr-kneel-960.webp" srcset="assets/img/pr-kneel-480.webp 480w, assets/img/pr-kneel-960.webp 960w, assets/img/pr-kneel-1080.webp 1080w" sizes="(min-width:900px) 24vw, 44vw" width="1080" height="1920" alt="He kneels to propose by Tower Bridge" loading="eager" fetchpriority="high" decoding="async" style="object-position:50% 62%;background-color:#808a95"></div><figcaption>Proposal, Tower Bridge</figcaption></figure>
+        <figure class="hero__f" data-reveal style="--d:.45s"><div class="media"><img src="assets/img/g-hall-720.webp" srcset="assets/img/g-hall-480.webp 480w, assets/img/g-hall-720.webp 720w" sizes="(min-width:900px) 24vw, 1px" width="720" height="1280" alt="A graduate walks out under the chandeliers" loading="lazy" decoding="async" style="object-position:50% 55%;background-color:#866d58"></div><figcaption>Graduation day</figcaption></figure>
+      </div>
+      <div class="wrap"><p class="note"><b>Photos first:</b> the opening is four of Varma's own frames, one for each kind of day, under the line from the logo. Nothing else competes with the work.</p></div>
+    </section>
+
+    <section class="sec intro">
+      <div class="wrap intro__grid">
+        <figure class="intro__img" data-reveal><div class="media"><a class="lb-link" href="assets/img/w-standing-720.webp" data-lightbox="wedding" data-cursor="View" aria-label="Open photo: Bride and groom hand in hand at the temple"><img src="assets/img/w-standing-720.webp" srcset="assets/img/w-standing-480.webp 480w, assets/img/w-standing-720.webp 720w" sizes="(min-width:900px) 38vw, 100vw" width="720" height="1280" alt="Bride and groom hand in hand at the temple" loading="lazy" decoding="async" style="object-position:50% 45%;background-color:#9b9198"></a></div></figure>
+        <div class="intro__body">
+          <span class="eyebrow" data-reveal>The Vision by Varma</span>
+          <p class="intro__text" data-reveal>Since 2014, more than 500 weddings. The garlands on the temple steps, a ring on Tower Bridge, caps thrown in the air, and every quiet glance in between.</p>
+          <dl class="stats" data-reveal>
+            <div><dt>Weddings captured</dt><dd>500+</dd></div>
+            <div><dt>Behind the camera since</dt><dd>2014</dd></div>
+            <div><dt>Based in</dt><dd>London</dd></div>
+          </dl>
+          <a class="tlink" href="about.html" data-reveal>About Varma</a>
+          <p class="note"><b>Real figures only:</b> 500+ weddings, since 2014 and UK based come straight from the Instagram bio. Every photo and film on this site is Varma's own, taken from the profile.</p>
+        </div>
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <div class="marquee__group">
-          <span>Tamil weddings <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8.6 17.4h5.6l2.6-3.8h6.4l2.6 3.8h5.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.2" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="24.2" r="3.1" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="29.2" cy="13.6" r="1.1" fill="currentColor"/></svg></span><span>Pre-weddings <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8.6 17.4h5.6l2.6-3.8h6.4l2.6 3.8h5.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.2" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="24.2" r="3.1" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="29.2" cy="13.6" r="1.1" fill="currentColor"/></svg></span><span>Proposals <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8.6 17.4h5.6l2.6-3.8h6.4l2.6 3.8h5.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.2" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="24.2" r="3.1" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="29.2" cy="13.6" r="1.1" fill="currentColor"/></svg></span><span>Bride to be <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8.6 17.4h5.6l2.6-3.8h6.4l2.6 3.8h5.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.2" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="24.2" r="3.1" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="29.2" cy="13.6" r="1.1" fill="currentColor"/></svg></span><span>Graduations <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8.6 17.4h5.6l2.6-3.8h6.4l2.6 3.8h5.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.2" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="24.2" r="3.1" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="29.2" cy="13.6" r="1.1" fill="currentColor"/></svg></span><span>Engagements <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8.6 17.4h5.6l2.6-3.8h6.4l2.6 3.8h5.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.2" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="24.2" r="3.1" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="29.2" cy="13.6" r="1.1" fill="currentColor"/></svg></span><span>Model shoots <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8.6 17.4h5.6l2.6-3.8h6.4l2.6 3.8h5.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.2" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="24.2" r="3.1" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="29.2" cy="13.6" r="1.1" fill="currentColor"/></svg></span>
-        </div>
-      </div>
-    </div>
-
-    <section class="sec statement">
-      <div class="wrap statement__grid">
-        <div class="statement__side">
-          <span class="kicker kicker--left">The Vision by Varma</span>
-          <div class="prints" data-reveal aria-hidden="true">
-            <figure class="print"><div class="print__pic"><img src="assets/img/w-bride-720.webp" srcset="assets/img/w-bride-480.webp 480w, assets/img/w-bride-720.webp 720w" sizes="(min-width:900px) 24vw, 1px" width="720" height="1204" alt="" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#918488"></div><figcaption><span>Tamil wedding</span><span class="label">N&deg; 001</span></figcaption></figure>
-            <figure class="print print--b"><div class="print__pic"><img src="assets/img/pw-night-480.webp" srcset="assets/img/pw-night-480.webp 480w" sizes="(min-width:900px) 14vw, 1px" width="480" height="640" alt="" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#191a1b"></div><figcaption><span>The Thames</span><span class="label">N&deg; 002</span></figcaption></figure>
-          </div>
-        </div>
-        <p class="statement__text" data-words>Since 2014: more than 500 weddings <span class="statement__pic w-keep"><img src="assets/img/w-kiss-720.webp" srcset="assets/img/w-kiss-480.webp 480w, assets/img/w-kiss-720.webp 720w" sizes="160px" width="720" height="1280" alt="A kiss on the forehead" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#c2bab9"></span>, a proposal on Tower Bridge <span class="statement__pic w-keep"><img src="assets/img/pr-ring-720.webp" srcset="assets/img/pr-ring-480.webp 480w, assets/img/pr-ring-720.webp 720w" sizes="160px" width="720" height="346" alt="The ring goes on" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#8f7c71"></span>, caps thrown in the air <span class="statement__pic w-keep"><img src="assets/img/g-toss-360.webp" srcset="assets/img/g-toss-360.webp 360w" sizes="160px" width="360" height="640" alt="Cap off against a red brick wall" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#866b6d"></span> and every quiet glance in between. <em>Elegance in every frame.</em></p>
-        <div class="meter" aria-hidden="true" data-reveal>
-  <div class="meter__ticks"></div>
-  <div class="meter__nums"><span>&minus;2</span><span>&minus;1</span><span class="is-zero">0</span><span>+1</span><span>+2</span></div>
-</div>
-
-        <p class="note"><b>Real figures only:</b> 500+ weddings, since 2014 and UK based come straight from the Instagram bio. Every photo and film on this site is Varma's own, taken from the profile.</p>
-      </div>
-    </section>
-
-    <section class="sec idx" data-theme="cream">
+    <section class="sec sec--top0 svc">
       <div class="wrap">
-        <div class="idx__head">
-          <h2 class="idx__label">The collections <span>06</span></h2>
-          <p class="idx__lead" data-reveal>Everything on the Instagram grid and in the highlights, sorted the way people search: by the day they're planning.</p>
+        <header class="shead">
+          <div>
+            <span class="eyebrow" data-reveal>What Varma photographs</span>
+            <h2 class="h2" data-reveal>Every kind of <em>big day.</em></h2>
+          </div>
+          <p class="shead__p" data-reveal>Each has its own gallery, sorted the way people search: by the day they're planning.</p>
+        </header>
+        <div class="svc__grid">
+          <a class="card" href="weddings.html" data-reveal>
+            <div class="media"><img src="assets/img/w-kiss-720.webp" srcset="assets/img/w-kiss-480.webp 480w, assets/img/w-kiss-720.webp 720w" sizes="(min-width:760px) 31vw, 100vw" width="720" height="1280" alt="A kiss on the forehead" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#c2bab9"></div>
+            <div class="card__body"><span class="card__n">01</span><h3 class="h3">Tamil weddings</h3><p>Garlands, silk, the thaali and the temple steps.</p></div>
+          </a>
+          <a class="card" href="pre-weddings.html" data-reveal style="--d:.1s">
+            <div class="media"><img src="assets/img/pw-night-480.webp" srcset="assets/img/pw-night-480.webp 480w" sizes="(min-width:760px) 31vw, 100vw" width="480" height="640" alt="A couple by the Thames at night with Big Ben lit up behind" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#191a1b"></div>
+            <div class="card__body"><span class="card__n">02</span><h3 class="h3">Pre-weddings</h3><p>London as your backdrop, just the two of you.</p></div>
+          </a>
+          <a class="card" href="graduations.html" data-reveal style="--d:.2s">
+            <div class="media"><img src="assets/img/g-stage-720.webp" srcset="assets/img/g-stage-480.webp 480w, assets/img/g-stage-720.webp 720w" sizes="(min-width:760px) 31vw, 100vw" width="720" height="1280" alt="A graduate shakes hands on stage at his BPP University ceremony" loading="lazy" decoding="async" style="object-position:50% 55%;background-color:#5e3a3e"></div>
+            <div class="card__body"><span class="card__n">03</span><h3 class="h3">Graduations</h3><p>The stage, the gown and the family outside.</p></div>
+          </a>
         </div>
-        <ol class="idx__list" data-idx>
-          <li><a class="idx__row" href="weddings.html" data-idx-img="assets/img/w-standing-720.webp" data-cursor="Open">
-            <span class="idx__n">01</span>
-            <h3 class="idx__t">Tamil <span class="idx__pic"><img src="assets/img/w-standing-720.webp" srcset="assets/img/w-standing-480.webp 480w, assets/img/w-standing-720.webp 720w" sizes="220px" width="720" height="1280" alt="" loading="lazy" decoding="async" style="object-position:50% 45%;background-color:#9b9198"></span> <em>weddings</em></h3>
-            <span class="idx__s">Garlands, silk and the temple steps</span>
-            <span class="idx__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-          </a></li>
-          <li><a class="idx__row" href="pre-weddings.html" data-idx-img="assets/img/pw-night-480.webp" data-cursor="Open">
-            <span class="idx__n">02</span>
-            <h3 class="idx__t">London <span class="idx__pic"><img src="assets/img/pw-night-480.webp" srcset="assets/img/pw-night-480.webp 480w" sizes="220px" width="480" height="640" alt="" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#191a1b"></span> <em>couples</em></h3>
-            <span class="idx__s">Pre-wedding shoots by the Thames, just the two of you</span>
-            <span class="idx__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-          </a></li>
-          <li><a class="idx__row" href="pre-weddings.html#proposal" data-idx-img="assets/img/pr-kneel-960.webp" data-cursor="Open">
-            <span class="idx__n">03</span>
-            <h3 class="idx__t">The <em>proposal</em> <span class="idx__pic"><img src="assets/img/pr-kneel-960.webp" srcset="assets/img/pr-kneel-480.webp 480w, assets/img/pr-kneel-960.webp 960w, assets/img/pr-kneel-1080.webp 1080w" sizes="220px" width="1080" height="1920" alt="" loading="lazy" decoding="async" style="object-position:50% 62%;background-color:#808a95"></span></h3>
-            <span class="idx__s">One knee, one bridge, one yes</span>
-            <span class="idx__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-          </a></li>
-          <li><a class="idx__row" href="pre-weddings.html#bride-to-be" data-idx-img="assets/img/b-bridge-960.webp" data-cursor="Open">
-            <span class="idx__n">04</span>
-            <h3 class="idx__t">Bride <span class="idx__pic"><img src="assets/img/b-bridge-960.webp" srcset="assets/img/b-bridge-480.webp 480w, assets/img/b-bridge-960.webp 960w, assets/img/b-bridge-1280.webp 1280w" sizes="220px" width="1280" height="720" alt="" loading="lazy" decoding="async" style="object-position:42% 50%;background-color:#aab7bc"></span> <em>to be</em></h3>
-            <span class="idx__s">Her moment, her friends, her London</span>
-            <span class="idx__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-          </a></li>
-          <li><a class="idx__row" href="graduations.html" data-idx-img="assets/img/g-hall-720.webp" data-cursor="Open">
-            <span class="idx__n">05</span>
-            <h3 class="idx__t">Graduation <span class="idx__pic"><img src="assets/img/g-hall-720.webp" srcset="assets/img/g-hall-480.webp 480w, assets/img/g-hall-720.webp 720w" sizes="220px" width="720" height="1280" alt="" loading="lazy" decoding="async" style="object-position:50% 55%;background-color:#866d58"></span> <em>day</em></h3>
-            <span class="idx__s">The stage, the gown, the family outside</span>
-            <span class="idx__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-          </a></li>
-          <li><a class="idx__row" href="portfolio.html?cat=portrait" data-idx-img="assets/img/a-walk-720.webp" data-cursor="Open">
-            <span class="idx__n">06</span>
-            <h3 class="idx__t">Model <span class="idx__pic"><img src="assets/img/a-walk-720.webp" srcset="assets/img/a-walk-480.webp 480w, assets/img/a-walk-720.webp 720w" sizes="220px" width="720" height="1280" alt="" loading="lazy" decoding="async" style="object-position:50% 60%;background-color:#b07856"></span> <em>shoots</em></h3>
-            <span class="idx__s">Portraits in autumn London light</span>
-            <span class="idx__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-          </a></li>
-        </ol>
+        <ul class="more" data-reveal>
+          <li><a href="pre-weddings.html#proposal"><span class="media"><img src="assets/img/pr-ring-720.webp" srcset="assets/img/pr-ring-480.webp 480w, assets/img/pr-ring-720.webp 720w" sizes="80px" width="720" height="346" alt="" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#8f7c71"></span><span><b>Proposals</b><small>One knee, one bridge, one yes</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="pre-weddings.html#bride-to-be"><span class="media"><img src="assets/img/b-veil-960.webp" srcset="assets/img/b-veil-480.webp 480w, assets/img/b-veil-960.webp 960w, assets/img/b-veil-1280.webp 1280w" sizes="80px" width="1280" height="720" alt="" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#666366"></span><span><b>Bride to be</b><small>Her moment before the day</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="portfolio.html?cat=portrait"><span class="media"><img src="assets/img/a-walk-720.webp" srcset="assets/img/a-walk-480.webp 480w, assets/img/a-walk-720.webp 720w" sizes="80px" width="720" height="1280" alt="" loading="lazy" decoding="async" style="object-position:50% 60%;background-color:#b07856"></span><span><b>Model &amp; portrait shoots</b><small>Autumn light in London</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        </ul>
         <p class="note"><b>Galleries instead of highlights:</b> on Instagram the best work hides in highlights and reels that Google can't see. Here each kind of shoot gets a page that can rank, e.g. "Tamil wedding photographer UK" or "graduation photographer London".</p>
       </div>
-      <div class="idx__float" aria-hidden="true"><div class="idx__float-in"><img alt="" src="assets/img/w-standing-720.webp" loading="lazy" decoding="async"></div></div>
     </section>
 
-    <section class="film film--bleed" data-theme="dark" id="proposal">
-      <figure class="cinema cinema--bleed">
-        <div class="cinema__screen vf">
-          <img src="assets/img/pr-ask-720.webp" srcset="assets/img/pr-ask-480.webp 480w, assets/img/pr-ask-720.webp 720w" sizes="100vw" width="720" height="346" alt="Down on one knee in front of Tower Bridge" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#7d93a6">
-          <video data-loop data-src="assets/video/proposal.mp4" muted loop playsinline preload="none" aria-label="Proposal film at Tower Bridge, silent loop"></video>
-          <div class="cinema__over">
-            <div class="wrap">
-              <span class="kicker kicker--left kicker--light">Proposal &middot; Tower Bridge, London</span>
-              <h2 class="cinema__title" data-split>She said <em>yes.</em></h2>
+    <section class="sec film" data-theme="dark" id="proposal">
+      <div class="wrap film__grid">
+        <div class="film__text">
+          <span class="eyebrow" data-reveal>Proposal film &middot; Tower Bridge</span>
+          <h2 class="h2" data-reveal>She said <em>yes.</em></h2>
+          <p data-reveal>A sunny morning, Big Ben, the Thames and then one knee in front of Tower Bridge. The whole proposal, filmed and photographed, from the walk to the ring.</p>
+          <blockquote class="quote" data-reveal>
+            <p>&ldquo;Proposal at my favorite place in the world &ndash; the place I lived in to fulfill my career dream became the place I get to tell our children as our proposal place.&rdquo;</p>
+            <cite>Heena, on her proposal film</cite>
+          </blockquote>
+          <div class="actions" data-reveal>
+            <a class="btn" href="enquire.html?events=proposal"><span class="btn__label">Plan a proposal</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="tlink" href="pre-weddings.html#proposal">More from the day</a>
+          </div>
+          <p class="note"><b>Their words, not ours:</b> the quote is Heena's own caption on the proposal reel she posted with Varma. We'd ask her before launch, but this is the kind of proof that sells a proposal shoot.</p>
+        </div>
+        <div class="film__media" data-reveal style="--d:.1s">
+          <figure class="cinema">
+            <div class="cinema__screen media">
+              <img src="assets/img/pr-ask-720.webp" srcset="assets/img/pr-ask-480.webp 480w, assets/img/pr-ask-720.webp 720w" sizes="(min-width:1000px) 54vw, 100vw" width="720" height="346" alt="Down on one knee in front of Tower Bridge" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#7d93a6">
+              <video data-loop data-src="assets/video/proposal.mp4" muted loop playsinline preload="none" aria-label="Proposal film at Tower Bridge, silent loop"></video>
+              <button class="cinema__toggle" type="button" data-cinema-toggle aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 8.2v7.6l6-3.8z" fill="currentColor"/></svg><span>Pause film</span></button>
             </div>
-          </div>
-          <button class="cinema__toggle" type="button" data-cinema-toggle aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 8.2v7.6l6-3.8z" fill="currentColor"/></svg><span>Pause film</span></button>
-        </div>
-        <figcaption class="wrap cinema__cap"><span>From the proposal reel on Instagram</span><a href="https://www.instagram.com/reel/Dgk7KptxeED/" target="_blank" rel="noopener">Watch with sound <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></figcaption>
-      </figure>
-      <div class="wrap film__wrap">
-        <div class="film__body">
-          <div class="film__text">
-            <p class="lead" data-reveal>A sunny morning, Big Ben, the Thames and then one knee in front of Tower Bridge. The whole proposal, filmed and photographed, from the walk to the ring.</p>
-            <figure class="quote" data-reveal>
-            <span class="quote__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote>Proposal at my favorite place in the world - the place I lived in to fulfill my career dream became the place I get to tell our children as our proposal place.</blockquote>
-            <figcaption>Heena, on her proposal film</figcaption>
+            <figcaption class="cinema__cap"><span>From the proposal reel</span><a href="https://www.instagram.com/reel/Dgk7KptxeED/" target="_blank" rel="noopener">Watch with sound <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></figcaption>
           </figure>
-          </div>
-          <div class="strip" data-reveal aria-label="Stills from the proposal">
-            <div class="strip__f" data-n="01"><a class="lb-link" href="assets/img/pr-bigben-720.webp" data-lightbox="proposal" data-cursor="View" aria-label="Open photo: Walking past Big Ben on the morning of the proposal"><img src="assets/img/pr-bigben-720.webp" srcset="assets/img/pr-bigben-480.webp 480w, assets/img/pr-bigben-720.webp 720w" sizes="300px" width="720" height="346" alt="Walking past Big Ben on the morning of the proposal" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#6a9ad1"></a></div>
-            <div class="strip__f" data-n="02"><a class="lb-link" href="assets/img/pr-bridge-720.webp" data-lightbox="proposal" data-cursor="View" aria-label="Open photo: Tower Bridge on a clear blue morning"><img src="assets/img/pr-bridge-720.webp" srcset="assets/img/pr-bridge-480.webp 480w, assets/img/pr-bridge-720.webp 720w" sizes="300px" width="720" height="346" alt="Tower Bridge on a clear blue morning" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#6f8bb2"></a></div>
-            <div class="strip__f" data-n="03"><a class="lb-link" href="assets/img/pr-close-720.webp" data-lightbox="proposal" data-cursor="View" aria-label="Open photo: The moment before the question"><img src="assets/img/pr-close-720.webp" srcset="assets/img/pr-close-480.webp 480w, assets/img/pr-close-720.webp 720w" sizes="300px" width="720" height="346" alt="The moment before the question" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#9e8a7b"></a></div>
-            <div class="strip__f" data-n="04"><a class="lb-link" href="assets/img/pr-ring-720.webp" data-lightbox="proposal" data-cursor="View" aria-label="Open photo: The ring goes on"><img src="assets/img/pr-ring-720.webp" srcset="assets/img/pr-ring-480.webp 480w, assets/img/pr-ring-720.webp 720w" sizes="300px" width="720" height="346" alt="The ring goes on" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#8f7c71"></a></div>
-            <div class="strip__f" data-n="05"><a class="lb-link" href="assets/img/pr-thames-720.webp" data-lightbox="proposal" data-cursor="View" aria-label="Open photo: Together by the Thames, the City skyline behind them"><img src="assets/img/pr-thames-720.webp" srcset="assets/img/pr-thames-480.webp 480w, assets/img/pr-thames-720.webp 720w" sizes="300px" width="720" height="346" alt="Together by the Thames, the City skyline behind them" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#a3acb7"></a></div>
+          <div class="stills" aria-label="Stills from the proposal">
+            <div class="media"><a class="lb-link" href="assets/img/pr-bigben-720.webp" data-lightbox="proposal" data-cursor="View" aria-label="Open photo: Walking past Big Ben on the morning of the proposal"><img src="assets/img/pr-bigben-720.webp" srcset="assets/img/pr-bigben-480.webp 480w, assets/img/pr-bigben-720.webp 720w" sizes="(min-width:1000px) 18vw, 33vw" width="720" height="346" alt="Walking past Big Ben on the morning of the proposal" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#6a9ad1"></a></div>
+            <div class="media"><a class="lb-link" href="assets/img/pr-ring-720.webp" data-lightbox="proposal" data-cursor="View" aria-label="Open photo: The ring goes on"><img src="assets/img/pr-ring-720.webp" srcset="assets/img/pr-ring-480.webp 480w, assets/img/pr-ring-720.webp 720w" sizes="(min-width:1000px) 18vw, 33vw" width="720" height="346" alt="The ring goes on" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#8f7c71"></a></div>
+            <div class="media"><a class="lb-link" href="assets/img/pr-thames-720.webp" data-lightbox="proposal" data-cursor="View" aria-label="Open photo: Together by the Thames, the City skyline behind them"><img src="assets/img/pr-thames-720.webp" srcset="assets/img/pr-thames-480.webp 480w, assets/img/pr-thames-720.webp 720w" sizes="(min-width:1000px) 18vw, 33vw" width="720" height="346" alt="Together by the Thames, the City skyline behind them" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#a3acb7"></a></div>
           </div>
         </div>
-        <div class="actions actions--c mt-l" data-reveal>
-          <a class="btn btn--gold btn--lg" href="enquire.html?events=proposal" data-magnetic><span class="btn__label">Plan a proposal</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--light btn--lg" href="pre-weddings.html#proposal" data-magnetic><span class="btn__label">More from the day</span></a>
-        </div>
-        <p class="note" style="margin-left:auto;margin-right:auto"><b>Their words, not ours:</b> the quote is Heena's own caption on the proposal reel she posted with Varma. We'd ask her before launch, but this is the kind of proof that sells a proposal shoot.</p>
       </div>
     </section>
 
-    <section class="sec book" data-theme="wine" id="date">
-      <div class="book__orn book__orn--a" aria-hidden="true"><div class="spin"><svg class="orn" viewBox="-110 -110 220 220" aria-hidden="true" focusable="false"><g class="orn__lines" fill="none" stroke="currentColor" stroke-width="1"><circle r="100" pathLength="1" style="--k:0"/><circle r="91" pathLength="1" style="--k:1"/><circle r="58" pathLength="1" style="--k:2"/><path d="M5.08,-20.38Q25.19,6 52.25,25.18" pathLength="1" style="--k:3"/><path d="M20.19,-5.79Q7.4,24.82 4.32,57.84" pathLength="1" style="--k:3.35"/><path d="M15.11,14.59Q-17.79,18.82 -47.93,32.66" pathLength="1" style="--k:3.7"/><path d="M-5.08,20.38Q-25.19,-6 -52.25,-25.18" pathLength="1" style="--k:4.05"/><path d="M-20.19,5.79Q-7.4,-24.82 -4.32,-57.84" pathLength="1" style="--k:4.4"/><path d="M-15.11,-14.59Q17.79,-18.82 47.93,-32.66" pathLength="1" style="--k:4.75"/><path d="M43.03,-53.03L53.03,-53.03L53.03,-43.03" pathLength="1" style="--k:6"/><path d="M43.03,53.03L53.03,53.03L53.03,43.03" pathLength="1" style="--k:6.3"/><path d="M-43.03,53.03L-53.03,53.03L-53.03,43.03" pathLength="1" style="--k:6.6"/><path d="M-43.03,-53.03L-53.03,-53.03L-53.03,-43.03" pathLength="1" style="--k:6.9"/></g><g class="orn__dots"><path d="M0,-92.5L0,-98.5M9.83,-93.49L10.14,-96.47M19.54,-91.95L20.17,-94.88M29.05,-89.4L29.97,-92.25M38.23,-85.87L39.45,-88.61M46.25,-80.11L49.25,-85.3M55.25,-76.05L57.02,-78.47M62.9,-69.86L64.91,-72.09M69.86,-62.9L72.09,-64.91M76.05,-55.25L78.47,-57.02M80.11,-46.25L85.3,-49.25M85.87,-38.23L88.61,-39.45M89.4,-29.05L92.25,-29.97M91.95,-19.54L94.88,-20.17M93.49,-9.83L96.47,-10.14M92.5,0L98.5,0M93.49,9.83L96.47,10.14M91.95,19.54L94.88,20.17M89.4,29.05L92.25,29.97M85.87,38.23L88.61,39.45M80.11,46.25L85.3,49.25M76.05,55.25L78.47,57.02M69.86,62.9L72.09,64.91M62.9,69.86L64.91,72.09M55.25,76.05L57.02,78.47M46.25,80.11L49.25,85.3M38.23,85.87L39.45,88.61M29.05,89.4L29.97,92.25M19.54,91.95L20.17,94.88M9.83,93.49L10.14,96.47M0,92.5L0,98.5M-9.83,93.49L-10.14,96.47M-19.54,91.95L-20.17,94.88M-29.05,89.4L-29.97,92.25M-38.23,85.87L-39.45,88.61M-46.25,80.11L-49.25,85.3M-55.25,76.05L-57.02,78.47M-62.9,69.86L-64.91,72.09M-69.86,62.9L-72.09,64.91M-76.05,55.25L-78.47,57.02M-80.11,46.25L-85.3,49.25M-85.87,38.23L-88.61,39.45M-89.4,29.05L-92.25,29.97M-91.95,19.54L-94.88,20.17M-93.49,9.83L-96.47,10.14M-92.5,0L-98.5,0M-93.49,-9.83L-96.47,-10.14M-91.95,-19.54L-94.88,-20.17M-89.4,-29.05L-92.25,-29.97M-85.87,-38.23L-88.61,-39.45M-80.11,-46.25L-85.3,-49.25M-76.05,-55.25L-78.47,-57.02M-69.86,-62.9L-72.09,-64.91M-62.9,-69.86L-64.91,-72.09M-55.25,-76.05L-57.02,-78.47M-46.25,-80.11L-49.25,-85.3M-38.23,-85.87L-39.45,-88.61M-29.05,-89.4L-29.97,-92.25M-19.54,-91.95L-20.17,-94.88M-9.83,-93.49L-10.14,-96.47" fill="none" stroke="currentColor" stroke-width=".7"/><circle r="2.4" fill="currentColor"/></g></svg>
-</div></div>
-      <div class="book__orn book__orn--b" aria-hidden="true"><div class="spin"><svg class="orn" viewBox="-110 -110 220 220" aria-hidden="true" focusable="false"><g class="orn__lines" fill="none" stroke="currentColor" stroke-width="1"><circle r="100" pathLength="1" style="--k:0"/><circle r="91" pathLength="1" style="--k:1"/><circle r="58" pathLength="1" style="--k:2"/><path d="M5.08,-20.38Q25.19,6 52.25,25.18" pathLength="1" style="--k:3"/><path d="M20.19,-5.79Q7.4,24.82 4.32,57.84" pathLength="1" style="--k:3.35"/><path d="M15.11,14.59Q-17.79,18.82 -47.93,32.66" pathLength="1" style="--k:3.7"/><path d="M-5.08,20.38Q-25.19,-6 -52.25,-25.18" pathLength="1" style="--k:4.05"/><path d="M-20.19,5.79Q-7.4,-24.82 -4.32,-57.84" pathLength="1" style="--k:4.4"/><path d="M-15.11,-14.59Q17.79,-18.82 47.93,-32.66" pathLength="1" style="--k:4.75"/><path d="M43.03,-53.03L53.03,-53.03L53.03,-43.03" pathLength="1" style="--k:6"/><path d="M43.03,53.03L53.03,53.03L53.03,43.03" pathLength="1" style="--k:6.3"/><path d="M-43.03,53.03L-53.03,53.03L-53.03,43.03" pathLength="1" style="--k:6.6"/><path d="M-43.03,-53.03L-53.03,-53.03L-53.03,-43.03" pathLength="1" style="--k:6.9"/></g><g class="orn__dots"><path d="M0,-92.5L0,-98.5M9.83,-93.49L10.14,-96.47M19.54,-91.95L20.17,-94.88M29.05,-89.4L29.97,-92.25M38.23,-85.87L39.45,-88.61M46.25,-80.11L49.25,-85.3M55.25,-76.05L57.02,-78.47M62.9,-69.86L64.91,-72.09M69.86,-62.9L72.09,-64.91M76.05,-55.25L78.47,-57.02M80.11,-46.25L85.3,-49.25M85.87,-38.23L88.61,-39.45M89.4,-29.05L92.25,-29.97M91.95,-19.54L94.88,-20.17M93.49,-9.83L96.47,-10.14M92.5,0L98.5,0M93.49,9.83L96.47,10.14M91.95,19.54L94.88,20.17M89.4,29.05L92.25,29.97M85.87,38.23L88.61,39.45M80.11,46.25L85.3,49.25M76.05,55.25L78.47,57.02M69.86,62.9L72.09,64.91M62.9,69.86L64.91,72.09M55.25,76.05L57.02,78.47M46.25,80.11L49.25,85.3M38.23,85.87L39.45,88.61M29.05,89.4L29.97,92.25M19.54,91.95L20.17,94.88M9.83,93.49L10.14,96.47M0,92.5L0,98.5M-9.83,93.49L-10.14,96.47M-19.54,91.95L-20.17,94.88M-29.05,89.4L-29.97,92.25M-38.23,85.87L-39.45,88.61M-46.25,80.11L-49.25,85.3M-55.25,76.05L-57.02,78.47M-62.9,69.86L-64.91,72.09M-69.86,62.9L-72.09,64.91M-76.05,55.25L-78.47,57.02M-80.11,46.25L-85.3,49.25M-85.87,38.23L-88.61,39.45M-89.4,29.05L-92.25,29.97M-91.95,19.54L-94.88,20.17M-93.49,9.83L-96.47,10.14M-92.5,0L-98.5,0M-93.49,-9.83L-96.47,-10.14M-91.95,-19.54L-94.88,-20.17M-89.4,-29.05L-92.25,-29.97M-85.87,-38.23L-88.61,-39.45M-80.11,-46.25L-85.3,-49.25M-76.05,-55.25L-78.47,-57.02M-69.86,-62.9L-72.09,-64.91M-62.9,-69.86L-64.91,-72.09M-55.25,-76.05L-57.02,-78.47M-46.25,-80.11L-49.25,-85.3M-38.23,-85.87L-39.45,-88.61M-29.05,-89.4L-29.97,-92.25M-19.54,-91.95L-20.17,-94.88M-9.83,-93.49L-10.14,-96.47" fill="none" stroke="currentColor" stroke-width=".7"/><circle r="2.4" fill="currentColor"/></g></svg>
-</div></div>
-      <div class="wrap">
-        <div class="book__top">
+    <section class="sec book" id="date">
+      <div class="wrap book__grid">
         <div class="book__intro">
-          <span class="kicker kicker--left kicker--light">Your date · no DM needed</span>
-          <h2 class="d1" data-split>Is your date <em>still open?</em></h2>
-        </div>
-        <div class="book__check">
-          <p class="lead" data-reveal>Pick your date and see straight away whether it's free. Then tell Varma what you're planning, in a minute.</p>
+          <span class="eyebrow" data-reveal>Your date &middot; no DM needed</span>
+          <h2 class="h2" data-reveal>Is your date <em>still open?</em></h2>
+          <p data-reveal>Pick your date and see straight away whether it's free. Then tell Varma what you're planning. It takes about a minute.</p>
           <div class="dc" data-datecheck data-reveal>
             <div class="dc__row">
               <label class="dc__field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg><span class="dc__ph" aria-hidden="true">Pick your date</span><input type="date" aria-label="Your date"></label>
-              <a class="btn btn--gold btn--lg" href="enquire.html" data-dc-go data-magnetic><span class="btn__label">Hold it</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn" href="enquire.html" data-dc-go><span class="btn__label">Hold it</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
             <div class="dc__result" hidden aria-live="polite"></div>
           </div>
+          <p class="book__dm" data-reveal>Prefer Instagram? <a href="https://www.instagram.com/thevisionby_varma/" data-dm target="_blank" rel="noopener">Message @thevisionby_varma</a></p>
           <p class="note"><b>Live date check:</b> reads Varma's booked dates from one settings file. The dates in this preview are examples, e.g. try 22 May 2027.</p>
         </div>
-        </div>
-        <div class="planner" data-planner>
-          <div class="planner__head"><span class="label">What are you booking?</span><span class="planner__hint">Tap everything you're planning</span></div>
-          <div class="planner__events" data-reveal>
+        <div class="planner" data-planner data-reveal style="--d:.1s">
+          <div class="planner__head"><span class="eyebrow">What are you booking?</span><span class="planner__hint">Tap everything you're planning</span></div>
+          <div class="planner__events">
             <aside class="planner__summary" aria-live="polite">
-              <span class="label">Your booking</span>
-              <div style="display:flex;gap:14px;align-items:baseline"><span class="planner__count">02</span><span class="label">picked</span></div>
+              <div class="planner__tally"><span class="planner__count">02</span><span class="eyebrow eyebrow--muted">picked</span></div>
               <p class="planner__days"></p>
               <ul class="planner__list"></ul>
-              <a class="btn btn--dark btn--block" href="enquire.html" data-plan-go><span class="btn__label">Send to Varma</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn" href="enquire.html" data-plan-go><span class="btn__label">Send to Varma</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </aside>
           </div>
           <p class="note"><b>Booking builder:</b> whatever is ticked here is carried into the enquiry form, so the first reply can already talk about their plans.</p>
         </div>
       </div>
-    </section>
-
-    <section class="sec grad">
-      <div class="bigword" aria-hidden="true"><div class="bigword__w" data-fit>Graduate</div></div>
-      <div class="wrap split">
-        <div class="split__media split__media--trio">
-          <div data-wipe><a class="lb-link" href="assets/img/g-stage-720.webp" data-lightbox="graduation" data-cursor="View" aria-label="Open photo: A graduate shakes hands on stage at his BPP University ceremony"><img src="assets/img/g-stage-720.webp" srcset="assets/img/g-stage-480.webp 480w, assets/img/g-stage-720.webp 720w" sizes="(min-width:900px) 26vw, 52vw" width="720" height="1280" alt="A graduate shakes hands on stage at his BPP University ceremony" loading="lazy" decoding="async" style="object-position:50% 55%;background-color:#5e3a3e"></a></div>
-          <div data-wipe="right"><a class="lb-link" href="assets/img/g-sign-720.webp" data-lightbox="graduation" data-cursor="View" aria-label="Open photo: Holding the BPP Graduate sign at the photo wall"><img src="assets/img/g-sign-720.webp" srcset="assets/img/g-sign-480.webp 480w, assets/img/g-sign-720.webp 720w" sizes="(min-width:900px) 20vw, 40vw" width="720" height="1280" alt="Holding the BPP Graduate sign at the photo wall" loading="lazy" decoding="async" style="object-position:50% 45%;background-color:#45425f"></a></div>
-          <div class="split__tag" data-reveal><a class="lb-link" href="assets/img/g-toss-360.webp" data-lightbox="graduation" data-cursor="View" aria-label="Open photo: Cap off against a red brick wall"><img src="assets/img/g-toss-360.webp" srcset="assets/img/g-toss-360.webp 360w" sizes="(min-width:900px) 12vw, 26vw" width="360" height="640" alt="Cap off against a red brick wall" loading="lazy" decoding="async" style="object-position:50% 50%;background-color:#866b6d"></a></div>
-        </div>
-        <div class="split__body">
-          <span class="kicker kicker--left">Graduations · London</span>
-          <h2 class="d2" data-split>Caps in <em>the air.</em></h2>
-          <div class="prose" data-reveal>
-            <p>Graduation season fills a big part of the feed: the BPP University ceremony, the University of East London, the handshake on stage and the portraits outside afterwards.</p>
-            <p>Plan yours in a minute: university, ceremony date, and what you'd love captured.</p>
-          </div>
-          <div class="actions" data-reveal>
-            <a class="btn btn--gold" href="graduations.html#plan" data-magnetic><span class="btn__label">Plan your graduation shoot</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-          <p class="note"><b>A second business, hiding:</b> four of the last twelve posts are graduations, yet nothing on the profile says Varma photographs them. Now they have their own page and a planner.</p>
-        </div>
+      <div class="wrap">
+        <ol class="steps" data-reveal>
+          <li><span class="steps__n">01</span><b>Check your date</b><p>See in seconds if it's open, any time of day.</p></li>
+          <li><span class="steps__n">02</span><b>Send your plans</b><p>Your date, what you're booking, how to reach you.</p></li>
+          <li><span class="steps__n">03</span><b>Talk it through</b><p>Varma replies personally and you plan it together.</p></li>
+          <li><span class="steps__n">04</span><b>The day itself</b><p>Then your photos and reels, every frame of it.</p></li>
+        </ol>
       </div>
     </section>
 
-    <section class="sec" data-theme="cream">
+    <section class="sec ig">
       <div class="wrap">
-        <div class="sh sh--c">
-          <span class="kicker">How booking works</span>
-          <h2 class="d2" data-split>From hello <em>to your photos.</em></h2>
-          <p class="lead" data-reveal>All of it can start here on the site, or in a DM like always.</p>
+        <header class="shead">
+          <div>
+            <span class="eyebrow" data-reveal>On Instagram</span>
+            <h2 class="h2" data-reveal><a href="https://www.instagram.com/thevisionby_varma/" target="_blank" rel="noopener">@thevisionby_varma</a></h2>
+          </div>
+          <a class="tlink" href="https://www.instagram.com/thevisionby_varma/" target="_blank" rel="noopener" data-reveal>Follow on Instagram</a>
+        </header>
+        <div class="iggrid" data-reveal>
+          <a href="https://www.instagram.com/reel/Dgk7KptxeED/" target="_blank" rel="noopener" aria-label="Instagram reel: proposal at Tower Bridge"><img src="assets/img/ig-1-360.webp" srcset="assets/img/ig-1-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="Proposal at Tower Bridge (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#808a95"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
+          <a href="https://www.instagram.com/reel/Dgh_FtNI2wG/" target="_blank" rel="noopener" aria-label="Instagram reel: graduation portrait"><img src="assets/img/ig-2-360.webp" srcset="assets/img/ig-2-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="Graduation portrait by a red brick wall (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#866b6d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
+          <a href="https://www.instagram.com/reel/DgaDYPYIbKE/" target="_blank" rel="noopener" aria-label="Instagram reel: Tamil wedding"><img src="assets/img/ig-3-360.webp" srcset="assets/img/ig-3-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="Tamil wedding at the temple (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#ab9ea2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
+          <a href="https://www.instagram.com/reel/DgFkbUBoVqI/" target="_blank" rel="noopener" aria-label="Instagram reel: bride to be"><img src="assets/img/b-veil-960.webp" srcset="assets/img/b-veil-480.webp 480w, assets/img/b-veil-960.webp 960w, assets/img/b-veil-1280.webp 1280w" sizes="(min-width:900px) 16vw, 33vw" width="1280" height="720" alt="The bride-to-be veil and bow" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#666366"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
+          <a href="https://www.instagram.com/reel/DgFN5nbxGog/" target="_blank" rel="noopener" aria-label="Instagram reel: BPP University graduation"><img src="assets/img/ig-5-360.webp" srcset="assets/img/ig-5-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="BPP University graduation ceremony (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#5e3a3e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
+          <a href="https://www.instagram.com/reel/Df3pAPKonJd/" target="_blank" rel="noopener" aria-label="Instagram reel: autumn portraits"><img src="assets/img/ig-6-360.webp" srcset="assets/img/ig-6-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="Autumn portrait shoot (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#b07856"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
+          <a href="https://www.instagram.com/reel/DflrQnkIxwX/" target="_blank" rel="noopener" aria-label="Instagram reel: graduation portrait in a saree"><img src="assets/img/ig-7-360.webp" srcset="assets/img/ig-7-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="Graduation portrait in a saree (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#6e6c62"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
+          <a href="https://www.instagram.com/reel/Dflq19-o_Kj/" target="_blank" rel="noopener" aria-label="Instagram reel: University of East London graduation"><img src="assets/img/ig-8-360.webp" srcset="assets/img/ig-8-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="University of East London graduation (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#667b7f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
+          <a href="https://www.instagram.com/p/DfjrHo8iMyo/" target="_blank" rel="noopener" aria-label="Instagram post: a bride by the window"><img src="assets/img/ig-9-640.webp" srcset="assets/img/ig-9-480.webp 480w, assets/img/ig-9-640.webp 640w" sizes="(min-width:900px) 16vw, 33vw" width="640" height="640" alt="A bride by the window (photo)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#bcb1cc"></a>
+          <a href="https://www.instagram.com/reel/DfjTTE8oDET/" target="_blank" rel="noopener" aria-label="Instagram reel: pre-wedding shoot"><img src="assets/img/ig-10-640.webp" srcset="assets/img/ig-10-480.webp 480w, assets/img/ig-10-640.webp 640w" sizes="(min-width:900px) 16vw, 33vw" width="640" height="360" alt="Pre-wedding shoot (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#656662"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
+          <a href="https://www.instagram.com/reel/DfcipUyIHo9/" target="_blank" rel="noopener" aria-label="Instagram reel: pre-wedding walk in London"><img src="assets/img/ig-11-360.webp" srcset="assets/img/ig-11-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="Pre-wedding walk in London (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#4d4d48"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
+          <a href="https://www.instagram.com/p/DfY6QePiL_i/" target="_blank" rel="noopener" aria-label="Instagram post: couple at night by the Thames"><img src="assets/img/ig-12-480.webp" srcset="assets/img/ig-12-480.webp 480w" sizes="(min-width:900px) 16vw, 33vw" width="480" height="640" alt="Couple at night by the Thames (photo)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#191a1b"></a>
         </div>
-        <div class="steps">
-          <span class="steps__line" aria-hidden="true"></span>
-          <article class="step" data-reveal><span class="step__n">i</span><h3 class="step__t">Check your date</h3><p>See in seconds if your date is open, any time of day.</p></article>
-          <article class="step" data-reveal><span class="step__n">ii</span><h3 class="step__t">Send your plans</h3><p>Three short steps: your date, what you're booking, how to reach you.</p></article>
-          <article class="step" data-reveal><span class="step__n">iii</span><h3 class="step__t">Talk it through</h3><p>Varma replies personally, and you plan the shoot or the day together.</p></article>
-          <article class="step" data-reveal><span class="step__n">iv</span><h3 class="step__t">The day itself</h3><p>Then your photos and reels, every frame of it.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="wrap">
-        <a class="handle" href="https://www.instagram.com/thevisionby_varma/" target="_blank" rel="noopener" data-cursor="Follow">
-          <span class="kicker kicker--left">On Instagram &middot; the twelve latest posts</span>
-          <span class="handle__w" data-fit>@thevisionby_varma</span>
-        </a>
-        <div class="iggrid">
-          <a href="https://www.instagram.com/reel/Dgk7KptxeED/" target="_blank" rel="noopener" data-cursor="Watch" aria-label="Instagram reel: proposal at Tower Bridge"><img src="assets/img/ig-1-360.webp" srcset="assets/img/ig-1-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="Proposal at Tower Bridge (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#808a95"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
-          <a href="https://www.instagram.com/reel/Dgh_FtNI2wG/" target="_blank" rel="noopener" data-cursor="Watch" aria-label="Instagram reel: graduation portrait"><img src="assets/img/ig-2-360.webp" srcset="assets/img/ig-2-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="Graduation portrait by a red brick wall (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#866b6d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
-          <a href="https://www.instagram.com/reel/DgaDYPYIbKE/" target="_blank" rel="noopener" data-cursor="Watch" aria-label="Instagram reel: Tamil wedding"><img src="assets/img/ig-3-360.webp" srcset="assets/img/ig-3-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="Tamil wedding at the temple (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#ab9ea2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
-          <a href="https://www.instagram.com/reel/DgFN5nbxGog/" target="_blank" rel="noopener" data-cursor="Watch" aria-label="Instagram reel: BPP University graduation"><img src="assets/img/ig-5-360.webp" srcset="assets/img/ig-5-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="BPP University graduation ceremony (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#5e3a3e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
-          <a href="https://www.instagram.com/reel/Df3pAPKonJd/" target="_blank" rel="noopener" data-cursor="Watch" aria-label="Instagram reel: autumn portraits"><img src="assets/img/ig-6-360.webp" srcset="assets/img/ig-6-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="Autumn portrait shoot (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#b07856"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
-          <a href="https://www.instagram.com/reel/Dflq19-o_Kj/" target="_blank" rel="noopener" data-cursor="Watch" aria-label="Instagram reel: University of East London graduation"><img src="assets/img/ig-8-360.webp" srcset="assets/img/ig-8-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="University of East London graduation (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#667b7f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
-          <a href="https://www.instagram.com/reel/DflrQnkIxwX/" target="_blank" rel="noopener" data-cursor="Watch" aria-label="Instagram reel: graduation portrait in a saree"><img src="assets/img/ig-7-360.webp" srcset="assets/img/ig-7-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="Graduation portrait in a saree (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#6e6c62"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
-          <a href="https://www.instagram.com/reel/DfcipUyIHo9/" target="_blank" rel="noopener" data-cursor="Watch" aria-label="Instagram reel: pre-wedding walk in London"><img src="assets/img/ig-11-360.webp" srcset="assets/img/ig-11-360.webp 360w" sizes="(min-width:900px) 16vw, 33vw" width="360" height="640" alt="Pre-wedding walk in London (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#4d4d48"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
-          <a href="https://www.instagram.com/p/DfY6QePiL_i/" target="_blank" rel="noopener" data-cursor="Open" aria-label="Instagram post: couple at night by the Thames"><img src="assets/img/ig-12-480.webp" srcset="assets/img/ig-12-480.webp 480w" sizes="(min-width:900px) 16vw, 33vw" width="480" height="640" alt="Couple at night by the Thames (photo)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#191a1b"></a>
-          <a href="https://www.instagram.com/reel/DgFkbUBoVqI/" target="_blank" rel="noopener" data-cursor="Watch" aria-label="Instagram reel: bride to be"><img src="assets/img/b-veil-960.webp" srcset="assets/img/b-veil-480.webp 480w, assets/img/b-veil-960.webp 960w, assets/img/b-veil-1280.webp 1280w" sizes="(min-width:900px) 16vw, 33vw" width="1280" height="720" alt="The bride-to-be veil and bow" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#666366"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
-          <a href="https://www.instagram.com/reel/DfjTTE8oDET/" target="_blank" rel="noopener" data-cursor="Watch" aria-label="Instagram reel: pre-wedding shoot"><img src="assets/img/ig-10-640.webp" srcset="assets/img/ig-10-480.webp 480w, assets/img/ig-10-640.webp 640w" sizes="(min-width:900px) 16vw, 33vw" width="640" height="360" alt="Pre-wedding shoot (reel)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#656662"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></a>
-          <a href="https://www.instagram.com/p/DfjrHo8iMyo/" target="_blank" rel="noopener" data-cursor="Open" aria-label="Instagram post: a bride by the window"><img src="assets/img/ig-9-640.webp" srcset="assets/img/ig-9-480.webp 480w, assets/img/ig-9-640.webp 640w" sizes="(min-width:900px) 16vw, 33vw" width="640" height="640" alt="A bride by the window (photo)" loading="lazy" decoding="async" style="object-position:50% 40%;background-color:#bcb1cc"></a>
-        </div>
-        <p class="note" style="margin-left:auto;margin-right:auto"><b>Real posts:</b> these are the twelve most recent posts, each linking to the original on Instagram, so the site and the profile feed each other.</p>
+        <p class="note"><b>Real posts:</b> these are the twelve most recent posts, each linking to the original on Instagram, so the site and the profile feed each other.</p>
       </div>
     </section>
 
   </main>
 
   <footer class="site-footer" data-theme="dark">
-    <div class="wrap footer__cta">
-      <div class="footer__orn" aria-hidden="true"><svg class="orn" viewBox="-110 -110 220 220" aria-hidden="true" focusable="false"><g class="orn__lines" fill="none" stroke="currentColor" stroke-width="1"><circle r="100" pathLength="1" style="--k:0"/><circle r="91" pathLength="1" style="--k:1"/><circle r="58" pathLength="1" style="--k:2"/><path d="M5.08,-20.38Q25.19,6 52.25,25.18" pathLength="1" style="--k:3"/><path d="M20.19,-5.79Q7.4,24.82 4.32,57.84" pathLength="1" style="--k:3.35"/><path d="M15.11,14.59Q-17.79,18.82 -47.93,32.66" pathLength="1" style="--k:3.7"/><path d="M-5.08,20.38Q-25.19,-6 -52.25,-25.18" pathLength="1" style="--k:4.05"/><path d="M-20.19,5.79Q-7.4,-24.82 -4.32,-57.84" pathLength="1" style="--k:4.4"/><path d="M-15.11,-14.59Q17.79,-18.82 47.93,-32.66" pathLength="1" style="--k:4.75"/><path d="M43.03,-53.03L53.03,-53.03L53.03,-43.03" pathLength="1" style="--k:6"/><path d="M43.03,53.03L53.03,53.03L53.03,43.03" pathLength="1" style="--k:6.3"/><path d="M-43.03,53.03L-53.03,53.03L-53.03,43.03" pathLength="1" style="--k:6.6"/><path d="M-43.03,-53.03L-53.03,-53.03L-53.03,-43.03" pathLength="1" style="--k:6.9"/></g><g class="orn__dots"><path d="M0,-92.5L0,-98.5M9.83,-93.49L10.14,-96.47M19.54,-91.95L20.17,-94.88M29.05,-89.4L29.97,-92.25M38.23,-85.87L39.45,-88.61M46.25,-80.11L49.25,-85.3M55.25,-76.05L57.02,-78.47M62.9,-69.86L64.91,-72.09M69.86,-62.9L72.09,-64.91M76.05,-55.25L78.47,-57.02M80.11,-46.25L85.3,-49.25M85.87,-38.23L88.61,-39.45M89.4,-29.05L92.25,-29.97M91.95,-19.54L94.88,-20.17M93.49,-9.83L96.47,-10.14M92.5,0L98.5,0M93.49,9.83L96.47,10.14M91.95,19.54L94.88,20.17M89.4,29.05L92.25,29.97M85.87,38.23L88.61,39.45M80.11,46.25L85.3,49.25M76.05,55.25L78.47,57.02M69.86,62.9L72.09,64.91M62.9,69.86L64.91,72.09M55.25,76.05L57.02,78.47M46.25,80.11L49.25,85.3M38.23,85.87L39.45,88.61M29.05,89.4L29.97,92.25M19.54,91.95L20.17,94.88M9.83,93.49L10.14,96.47M0,92.5L0,98.5M-9.83,93.49L-10.14,96.47M-19.54,91.95L-20.17,94.88M-29.05,89.4L-29.97,92.25M-38.23,85.87L-39.45,88.61M-46.25,80.11L-49.25,85.3M-55.25,76.05L-57.02,78.47M-62.9,69.86L-64.91,72.09M-69.86,62.9L-72.09,64.91M-76.05,55.25L-78.47,57.02M-80.11,46.25L-85.3,49.25M-85.87,38.23L-88.61,39.45M-89.4,29.05L-92.25,29.97M-91.95,19.54L-94.88,20.17M-93.49,9.83L-96.47,10.14M-92.5,0L-98.5,0M-93.49,-9.83L-96.47,-10.14M-91.95,-19.54L-94.88,-20.17M-89.4,-29.05L-92.25,-29.97M-85.87,-38.23L-88.61,-39.45M-80.11,-46.25L-85.3,-49.25M-76.05,-55.25L-78.47,-57.02M-69.86,-62.9L-72.09,-64.91M-62.9,-69.86L-64.91,-72.09M-55.25,-76.05L-57.02,-78.47M-46.25,-80.11L-49.25,-85.3M-38.23,-85.87L-39.45,-88.61M-29.05,-89.4L-29.97,-92.25M-19.54,-91.95L-20.17,-94.88M-9.83,-93.49L-10.14,-96.47" fill="none" stroke="currentColor" stroke-width=".7"/><circle r="2.4" fill="currentColor"/></g></svg>
-</div>
-      <span class="kicker kicker--light" data-reveal>The Vision by Varma</span>
-      <h2 class="d1" data-split>Let&rsquo;s tell <em>your story.</em></h2>
-      <p class="footer__lead" data-reveal>Weddings, pre-weddings, proposals and graduations. Check your date and send your plans in a minute, or DM like always.</p>
-      <div class="footer__btns" data-reveal>
-        <a class="btn btn--gold btn--lg" href="enquire.html" data-magnetic><span class="btn__label">Check your date</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn--light btn--lg" href="enquire.html" data-dm data-magnetic><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span class="btn__label">DM on Instagram</span></a>
+    <div class="wrap footer__top">
+      <h2 class="h1 footer__title" data-reveal>Let&rsquo;s tell <em>your story.</em></h2>
+      <div class="footer__side" data-reveal style="--d:.1s">
+        <p>Weddings, pre-weddings, proposals and graduations across the UK. Check your date and send your plans in a minute, or DM like always.</p>
+        <div class="actions">
+          <a class="btn" href="enquire.html"><span class="btn__label">Check your date</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="tlink" href="enquire.html" data-dm>Message on Instagram</a>
+        </div>
       </div>
     </div>
     <div class="wrap footer__grid">
       <div class="footer__about">
         <a class="brand" href="index.html" aria-label="Varma Photography, home"><span class="brand__mark"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8.6 17.4h5.6l2.6-3.8h6.4l2.6 3.8h5.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="24.2" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="24.2" r="3.1" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="29.2" cy="13.6" r="1.1" fill="currentColor"/></svg>
-</span><span class="brand__word"><b>Varma</b><small>The Vision by</small></span></a>
-        <p>Varma Photography UK. Weddings, pre-weddings, proposals, brides-to-be, graduations and model shoots. UK based since 2014, with 500+ weddings captured.</p>
+</span><span class="brand__word"><small>The Vision by</small><b>Varma</b></span></a>
+        <p>Varma Photography UK. Elegance in every frame since 2014, with more than 500 weddings captured.</p>
       </div>
       <nav class="footer__col" aria-label="Footer">
-        <span class="label">Explore</span>
+        <span class="eyebrow eyebrow--muted">Explore</span>
         <a href="weddings.html">Weddings</a>
         <a href="pre-weddings.html">Pre-weddings &amp; proposals</a>
         <a href="graduations.html">Graduations</a>
         <a href="portfolio.html">Portfolio</a>
         <a href="about.html">About</a>
-        <a href="enquire.html">Check your date</a>
       </nav>
       <div class="footer__col">
-        <span class="label">Say hello</span>
-        <a href="https://www.instagram.com/thevisionby_varma/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg> @thevisionby_varma</a>
-        <a href="enquire.html" data-wa hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.9a8.1 8.1 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg> WhatsApp</a>
-        <a href="enquire.html" data-mail hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg> <span data-mail-text>Email</span></a>
+        <span class="eyebrow eyebrow--muted">Say hello</span>
+        <a href="enquire.html">Check your date</a>
+        <a href="https://www.instagram.com/thevisionby_varma/" target="_blank" rel="noopener">@thevisionby_varma</a>
+        <a href="enquire.html" data-wa hidden>WhatsApp</a>
+        <a href="enquire.html" data-mail hidden><span data-mail-text>Email</span></a>
       </div>
     </div>
-    <div class="footer__word" aria-hidden="true" data-footer-word data-fit><span>V</span><span>A</span><span>R</span><span>M</span><span>A</span></div>
-    <span class="footer__tag" aria-hidden="true">The vision by Varma &middot; elegance in every frame.</span>
     <div class="wrap footer__base">
       <span>&copy; <span data-year>2026</span> Varma Photography UK</span>
       <span>Site preview by <a href="https://codebunny.net" target="_blank" rel="noopener">Code Bunny</a></span>
@@ -433,11 +317,9 @@
   </div>
 
 
-  <script src="assets/js/config.js?v=8374a104"></script>
-  <script src="assets/vendor/gsap.min.js?v=47da594c" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js?v=ba1fa78e" defer></script>
-  <script src="assets/js/site.js?v=f5a43c8a" defer></script>
+  <script src="assets/js/config.js?v=3c1969c0"></script>
+  <script src="assets/js/site.js?v=1fe86c5c" defer></script>
   <script src="assets/js/tools.js?v=59016186" defer></script>
-  <script src="assets/js/motion.js?v=7a1b862c" defer></script>
+  <script src="assets/js/motion.js?v=0c5bb6ab" defer></script>
 </body>
 </html>

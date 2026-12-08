@@ -3,23 +3,25 @@
   "description": "Check if your date is free and send your wedding, proposal, pre-wedding or graduation enquiry to Varma Photography UK in three short steps.",
   "nav": "enquire"
 } -->
-    <section class="phero phero--short" data-theme="dark">
-      <div class="phero__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
-      <div class="phero__word" aria-hidden="true"><div class="phero__w" data-fit>Your date</div></div>
-      <div class="wrap phero__inner">
-        <span class="kicker" data-hero>Your date · about a minute</span>
-        <h1 class="d1" data-hero-split>Check your <em>date.</em></h1>
-        <p class="lead" data-hero>See straight away if your date is open, then send your plans in three short steps. Varma replies personally.</p>
-        <div class="dc" data-datecheck data-hero style="width:min(100%,520px);text-align:left">
-          <div class="dc__row">
-            <label class="dc__field">{{icon:calendar}}<span class="dc__ph" aria-hidden="true">Pick your date</span><input type="date" aria-label="Your date"></label>
+    <section class="hero hero--page hero--text">
+      <div class="wrap hero__top">
+        <div class="hero__intro">
+          <span class="eyebrow" data-reveal>Your date &middot; about a minute</span>
+          <h1 class="hero__title" data-reveal>Check your <em>date.</em></h1>
+        </div>
+        <div class="hero__side" data-reveal style="--d:.12s">
+          <p>See straight away if your date is open, then send your plans in three short steps. Varma replies personally.</p>
+          <div class="dc" data-datecheck>
+            <div class="dc__row">
+              <label class="dc__field">{{icon:calendar}}<span class="dc__ph" aria-hidden="true">Pick your date</span><input type="date" aria-label="Your date"></label>
+            </div>
+            <div class="dc__result" hidden aria-live="polite"></div>
           </div>
-          <div class="dc__result" hidden aria-live="polite"></div>
         </div>
       </div>
     </section>
 
-    <section class="sec" id="form">
+    <section class="sec sec--tight" id="form">
       <div class="wrap eq-layout">
         <form class="eq" data-enquiry novalidate>
           <div class="eq__head"><span class="eq__count">Step 1 of 3</span><span class="label">The Vision by Varma</span></div>
@@ -42,7 +44,7 @@
               <span class="field__err">Pick at least one.</span>
             </div>
             <div class="field">
-              <span class="field__label">If it's a wedding, what kind? <span style="text-transform:none;letter-spacing:0">(optional)</span></span>
+              <span class="field__label">If it's a wedding, what kind? <span class="label__soft">(optional)</span></span>
               <div class="ticks">
                 <label class="tick"><input type="radio" name="style" value="Tamil"><span>Tamil</span></label>
                 <label class="tick"><input type="radio" name="style" value="Punjabi"><span>Punjabi</span></label>
@@ -64,7 +66,7 @@
                 <span class="field__err">Add the town, even if the venue isn't fixed yet.</span>
               </div>
               <div class="field">
-                <label for="eq-guests">Roughly how many guests? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+                <label for="eq-guests">Roughly how many guests? <span class="label__soft">(optional)</span></label>
                 <select id="eq-guests" name="guests">
                   <option value="">Choose one</option>
                   <option>Just us (a shoot)</option><option>A few family &amp; friends</option><option>Under 100</option><option>100–300</option><option>300–600</option><option>600+</option>
@@ -72,7 +74,7 @@
               </div>
             </div>
             <div class="field">
-              <label for="eq-msg">Anything Varma should know? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+              <label for="eq-msg">Anything Varma should know? <span class="label__soft">(optional)</span></label>
               <textarea id="eq-msg" name="message" placeholder="Timings, the rituals that matter to your families, a London spot you love, your ceremony time…"></textarea>
             </div>
           </fieldset>
@@ -92,7 +94,7 @@
                 <span class="field__err">That email doesn't look quite right.</span>
               </div>
               <div class="field">
-                <label for="eq-phone">Phone / WhatsApp <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+                <label for="eq-phone">Phone / WhatsApp <span class="label__soft">(optional)</span></label>
                 <input id="eq-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+44">
               </div>
               <div class="field">
@@ -108,18 +110,18 @@
 
           <div class="eq__nav">
             <button type="button" class="btn btn--line" data-eq-back hidden>{{icon:arrow-left}}<span class="btn__label">Back</span></button>
-            <button type="submit" class="btn btn--gold btn--lg" data-eq-next data-magnetic><span class="btn__label">Continue</span>{{icon:arrow}}</button>
+            <button type="submit" class="btn" data-eq-next><span class="btn__label">Continue</span>{{icon:arrow}}</button>
           </div>
-          <p class="eq__promise" data-reply-promise style="margin-top:14px"></p>
+          <p class="eq__promise" data-reply-promise></p>
 
           <div class="eq__done" aria-live="polite">
-            <span class="kicker kicker--left">Enquiry ready</span>
+            <span class="eyebrow">Enquiry ready</span>
             <h2 class="eq__title">Thank you, <em data-sent-name>you</em>.</h2>
-            <p data-done-mode style="font-size:1.05rem"></p>
+            <p data-done-mode></p>
             <dl class="eq__recap"></dl>
             <div class="actions">
-              <a class="btn btn--gold" href="{{site.instagram}}" data-done-dm target="_blank" rel="noopener" hidden>{{icon:instagram}}<span class="btn__label">Open Instagram again</span></a>
-              <a class="btn btn--gold" href="#" data-done-wa target="_blank" rel="noopener" hidden>{{icon:whatsapp}}<span class="btn__label">Send on WhatsApp</span></a>
+              <a class="btn" href="{{site.instagram}}" data-done-dm target="_blank" rel="noopener" hidden>{{icon:instagram}}<span class="btn__label">Open Instagram again</span></a>
+              <a class="btn" href="#" data-done-wa target="_blank" rel="noopener" hidden>{{icon:whatsapp}}<span class="btn__label">Send on WhatsApp</span></a>
               <a class="btn btn--line" href="portfolio.html"><span class="btn__label">Keep browsing</span></a>
             </div>
           </div>
@@ -127,14 +129,14 @@
         </form>
 
         <aside class="eq-side">
-          <div class="callout callout--dark" data-reveal>
-            <span class="kicker kicker--left">Prefer Instagram?</span>
+          <div class="callout callout--dark" data-theme="dark" data-reveal>
+            <span class="eyebrow">Prefer Instagram?</span>
             <h3>DM {{site.handle}}</h3>
             <p>Bookings by DM still work. The form just makes sure nothing gets missed: your date, your plans and how to reach you, in one message.</p>
-            <a class="btn btn--ivory btn--block" href="{{site.instagram}}" data-dm target="_blank" rel="noopener">{{icon:instagram}}<span class="btn__label">Open Instagram</span></a>
+            <a class="btn btn--block" href="{{site.instagram}}" data-dm target="_blank" rel="noopener">{{icon:instagram}}<span class="btn__label">Open Instagram</span></a>
           </div>
           <div class="callout" data-reveal>
-            <span class="kicker kicker--left">What happens next</span>
+            <span class="eyebrow">What happens next</span>
             <ol class="nextlist">
               <li>Varma reads your enquiry and checks the date.</li>
               <li>You get a personal reply about your date and plans.</li>

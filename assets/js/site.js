@@ -185,39 +185,6 @@
     doc.classList.remove("is-preloading");
   }
 
-  /* ---------- Cursor ---------- */
-  if (finePointer && !reduced) {
-    doc.classList.add("has-cursor");
-    var cursor = document.createElement("div");
-    cursor.className = "cursor"; cursor.setAttribute("aria-hidden", "true");
-    cursor.innerHTML = '<div class="cursor__dot"></div><div class="cursor__ring"><span></span></div>';
-    body.appendChild(cursor);
-    var dot = $(".cursor__dot", cursor), ring = $(".cursor__ring", cursor), label = $("span", ring);
-    var mx = -100, my = -100, rx = -100, ry = -100;
-    var looping = true;
-    function loop() {
-      rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2;
-      dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
-      ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
-      if (Math.abs(mx - rx) + Math.abs(my - ry) > 0.3) requestAnimationFrame(loop); else looping = false;
-    }
-    loop(); /* parks the cursor off screen until the mouse moves */
-    window.addEventListener("mousemove", function (e) {
-      mx = e.clientX; my = e.clientY;
-      if (!looping) { looping = true; requestAnimationFrame(loop); }
-    }, { passive: true });
-    document.addEventListener("mouseover", function (e) {
-      var t = e.target.closest("[data-cursor], a, button, label, .chip, input[type=range]");
-      cursor.classList.remove("is-hover", "is-label");
-      cursor.classList.toggle("on-dark", !!e.target.closest('[data-theme="dark"], [data-theme="wine"]'));
-      if (!t) return;
-      var txt = t.getAttribute("data-cursor");
-      if (txt) { label.textContent = txt; cursor.classList.add("is-label"); } else cursor.classList.add("is-hover");
-    });
-    document.addEventListener("mouseleave", function () { cursor.style.opacity = "0"; });
-    document.addEventListener("mouseenter", function () { cursor.style.opacity = "1"; });
-  }
-
   /* ==========================================================================
      IN-PLACE PAGE CHANGES
      ========================================================================== */

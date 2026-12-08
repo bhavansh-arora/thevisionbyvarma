@@ -7,7 +7,7 @@
   <meta name="description" content="{{page.description}}">
   <meta name="robots" content="{{page.robots}}">
   <link rel="canonical" href="{{page.canonical}}">
-  <meta name="theme-color" content="#0c0a08">
+  <meta name="theme-color" content="#f7f3ee">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{site.name}}">
   <meta property="og:title" content="{{page.title}}">
@@ -26,12 +26,12 @@
   <script>
     (function (d) {
       d.classList.add("js");
-      var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (/[?&]notes=1/.test(location.search)) d.classList.add("show-notes");
-      try {
-        if (rm || d.classList.contains("no-preloader") || sessionStorage.getItem("tvv_seen")) d.classList.add("no-preloader");
-        else d.classList.add("is-preloading");
-      } catch (e) { d.classList.add("no-preloader"); }
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        d.classList.add("motion");
+        /* If the motion script never runs, show everything anyway */
+        setTimeout(function () { if (!window.TVVMotion) d.classList.remove("motion"); }, 2500);
+      }
     })(document.documentElement);
   </script>
   <script type="application/ld+json">{{> schema}}</script>
@@ -40,7 +40,6 @@
 <body data-page="{{page.nav}}">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  {{> veil}}
   {{> header}}
 
   <main id="main" data-title="{{page.ttl}}">
@@ -52,8 +51,6 @@
   {{> lightbox}}
 
   <script src="assets/js/config.js"></script>
-  <script src="assets/vendor/gsap.min.js" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/tools.js" defer></script>
   <script src="assets/js/motion.js" defer></script>

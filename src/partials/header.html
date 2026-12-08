@@ -1,7 +1,7 @@
 <header class="site-header">
     <a class="brand" href="index.html" aria-label="Varma Photography, home">
       <span class="brand__mark">{{> mark}}</span>
-      <span class="brand__word"><b>Varma</b><small>The Vision by</small></span>
+      <span class="brand__word"><small>The Vision by</small><b>Varma</b></span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="weddings.html" {{nav:weddings}}>Weddings</a>
@@ -11,26 +11,25 @@
       <a href="about.html" {{nav:about}}>About</a>
     </nav>
     <div class="header__actions">
-      <a class="btn btn--sm btn--gold header__cta" href="enquire.html"><span class="btn__label">Check your date</span></a>
+      <a class="btn btn--sm header__cta" href="enquire.html"><span class="btn__label">Check your date</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-toggle__lines" aria-hidden="true"><i></i><i></i></span><span class="menu-toggle__text">Menu</span></button>
     </div>
   </header>
 
   <div class="menu" id="menu" inert>
-    <div class="menu__orn" aria-hidden="true">{{> ornament}}</div>
     <div class="menu__inner">
       <nav class="menu__list" aria-label="Menu">
-        <a href="index.html" {{nav:home}}><small>I</small>Home</a>
-        <a href="weddings.html" {{nav:weddings}}><small>II</small>Weddings</a>
-        <a href="pre-weddings.html" {{nav:prewedding}}><small>III</small>Pre-weddings</a>
-        <a href="graduations.html" {{nav:graduations}}><small>IV</small>Graduations</a>
-        <a href="portfolio.html" {{nav:portfolio}}><small>V</small>Portfolio</a>
-        <a href="about.html" {{nav:about}}><small>VI</small>About</a>
-        <a href="enquire.html" {{nav:enquire}}><small>VII</small>Your date</a>
+        <a href="index.html" {{nav:home}}>Home</a>
+        <a href="weddings.html" {{nav:weddings}}>Weddings</a>
+        <a href="pre-weddings.html" {{nav:prewedding}}>Pre-weddings</a>
+        <a href="graduations.html" {{nav:graduations}}>Graduations</a>
+        <a href="portfolio.html" {{nav:portfolio}}>Portfolio</a>
+        <a href="about.html" {{nav:about}}>About</a>
+        <a href="enquire.html" {{nav:enquire}}>Check your date</a>
       </nav>
       <div class="menu__foot">
         <a class="menu__ig" href="{{site.instagram}}" target="_blank" rel="noopener">{{icon:instagram}}<span>{{site.handle}}</span></a>
-        <span class="label">{{site.weddings}}+ weddings · since {{site.since}}</span>
+        <span class="eyebrow eyebrow--muted">{{site.weddings}}+ weddings since {{site.since}}</span>
       </div>
     </div>
   </div>

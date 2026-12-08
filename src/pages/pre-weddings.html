@@ -3,157 +3,131 @@
   "description": "Pre-wedding, proposal, engagement and bride-to-be photoshoots in London by Varma Photography UK: Tower Bridge, Big Ben, the Thames and St Paul's. Check your date online.",
   "nav": "prewedding"
 } -->
-    <section class="phero phero--into-dark" data-theme="dark">
-      <div class="phero__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
-      <div class="phero__word" aria-hidden="true"><div class="phero__w" data-fit>Before</div></div>
-      <div class="wrap phero__inner">
-        <span class="kicker" data-hero>Pre-weddings · Proposals · Bride to be</span>
-        <h1 class="d-mega" data-hero-split>Before <em>the big day.</em></h1>
-        <p class="lead" data-hero>A question on one knee, a walk along the Thames, a bride-to-be with her best friend. London as the backdrop, and photos for the invitations long before the wedding.</p>
-        <div class="phero__chips" data-hero>
-          <a href="#proposal">Proposals</a><a href="#couples">Pre-weddings</a><a href="#bride-to-be">Bride to be</a><a href="#gallery">Gallery</a>
+    <section class="hero hero--page hero--three">
+      <div class="wrap hero__top">
+        <div class="hero__intro">
+          <span class="eyebrow" data-reveal>Pre-weddings &middot; Proposals &middot; Bride to be</span>
+          <h1 class="hero__title" data-reveal>Before <em>the big day.</em></h1>
+        </div>
+        <div class="hero__side" data-reveal style="--d:.12s">
+          <p>A question on one knee, a walk along the Thames, a bride-to-be with her best friend. London as the backdrop, and photos for the invitations long before the wedding.</p>
+          <nav class="jump" aria-label="On this page"><a href="#proposal">Proposals</a><a href="#couples">Pre-weddings</a><a href="#bride-to-be">Bride to be</a><a href="#gallery">Gallery</a></nav>
         </div>
       </div>
-      <div class="archrow">
-        <div class="archrow__a fill"><x-img name="pw-night" sizes="26vw"></x-img><span class="archrow__cap">By night</span></div>
-        <div class="archrow__a archrow__a--main fill vf"><x-img name="pr-kneel" sizes="(min-width:760px) 40vw, 50vw" eager pos="50% 66%"></x-img><span class="archrow__cap">Tower Bridge</span></div>
-        <div class="archrow__a fill"><x-img name="b-bridge" sizes="26vw" pos="40% 50%"></x-img><span class="archrow__cap">Bride to be</span></div>
-        {{> seal}}
+      <div class="wrap hero__row">
+        <figure class="hero__f" data-reveal style="--d:.15s"><div class="media"><x-img name="pr-kneel" sizes="(min-width:900px) 32vw, 56vw" pos="50% 64%" eager></x-img></div><figcaption>Proposal, Tower Bridge</figcaption></figure>
+        <figure class="hero__f" data-reveal style="--d:.25s"><div class="media"><x-img name="pw-night" sizes="(min-width:900px) 32vw, 44vw" eager></x-img></div><figcaption>The Thames by night</figcaption></figure>
+        <figure class="hero__f" data-reveal style="--d:.35s"><div class="media"><x-img name="b-bridge" sizes="(min-width:900px) 32vw, 44vw" pos="38% 50%" eager></x-img></div><figcaption>Bride to be</figcaption></figure>
       </div>
     </section>
 
-    <section class="sec film" data-theme="dark" id="proposal">
-      <div class="wrap">
-        <div class="film__head">
-          <span class="kicker kicker--left kicker--light">Proposals · Tower Bridge, London</span>
-          <h2 class="d1" data-split>One knee, <em>one bridge.</em></h2>
-          <p class="lead" data-reveal>The morning started at Big Ben and ended in front of Tower Bridge with a ring. Filmed and photographed, so the yes can be watched again and again.</p>
-        </div>
-        <figure class="cinema" data-reveal>
-          <div class="cinema__screen vf">
-            <x-img name="pr-ask" sizes="(min-width:1440px) 1312px, 92vw"></x-img>
-            <video data-loop data-src="assets/video/proposal.mp4" muted loop playsinline preload="none" aria-label="Proposal film at Tower Bridge, silent loop"></video>
-            <button class="cinema__toggle" type="button" data-cinema-toggle aria-pressed="false">{{icon:play}}<span>Pause film</span></button>
+    <section class="sec film" data-theme="dark" id="proposal" style="margin-top:var(--sec)">
+      <div class="wrap film__grid">
+        <div class="film__text">
+          <span class="eyebrow" data-reveal>Proposals &middot; Tower Bridge, London</span>
+          <h2 class="h2" data-reveal>One knee, <em>one bridge.</em></h2>
+          <p data-reveal>The morning started at Big Ben and ended in front of Tower Bridge with a ring. Filmed and photographed, so the yes can be watched again and again.</p>
+          <blockquote class="quote" data-reveal>
+            <p>&ldquo;Proposal at my favorite place in the world &ndash; the place I lived in to fulfill my career dream became the place I get to tell our children as our proposal place.&rdquo;</p>
+            <cite>Heena, on her proposal film</cite>
+          </blockquote>
+          <p data-reveal>Planning one? Tell Varma the place and the time you have in mind. Nobody else has to know until the ring comes out.</p>
+          <div class="actions" data-reveal>
+            <a class="btn" href="enquire.html?events=proposal"><span class="btn__label">Plan a proposal</span>{{icon:arrow}}</a>
           </div>
-          <figcaption class="cinema__cap"><span>From the proposal reel on Instagram</span><a href="https://www.instagram.com/reel/Dgk7KptxeED/" target="_blank" rel="noopener">Watch with sound {{icon:arrow-ur}}</a></figcaption>
-        </figure>
-        <div class="strip mt-l" data-reveal aria-label="Stills from the proposal">
-          <div class="strip__f" data-n="01"><x-img name="pr-bigben" sizes="300px" link cat="proposal"></x-img></div>
-          <div class="strip__f" data-n="02"><x-img name="pr-eye" sizes="300px" link cat="proposal"></x-img></div>
-          <div class="strip__f" data-n="03"><x-img name="pr-bridge" sizes="300px" link cat="proposal"></x-img></div>
-          <div class="strip__f" data-n="04"><x-img name="pr-close" sizes="300px" link cat="proposal"></x-img></div>
-          <div class="strip__f" data-n="05"><x-img name="pr-ask" sizes="300px" link cat="proposal"></x-img></div>
-          <div class="strip__f" data-n="06"><x-img name="pr-ring" sizes="300px" link cat="proposal"></x-img></div>
-          <div class="strip__f" data-n="07"><x-img name="pr-thames" sizes="300px" link cat="proposal"></x-img></div>
         </div>
-        <div class="film__body">
-          <figure class="quote" data-reveal>
-            <span class="quote__mark" aria-hidden="true">&ldquo;</span>
-            <blockquote>Proposal at my favorite place in the world - the place I lived in to fulfill my career dream became the place I get to tell our children as our proposal place.</blockquote>
-            <figcaption>Heena, on her proposal film</figcaption>
-          </figure>
-          <div class="prose" data-reveal>
-            <p>Planning a proposal? Tell Varma the place and the time you have in mind. You plan the moment together, and nobody else has to know until the ring comes out.</p>
-            <div class="actions" style="margin-top:26px">
-              <a class="btn btn--gold btn--lg" href="enquire.html?events=proposal" data-magnetic><span class="btn__label">Plan a proposal</span>{{icon:arrow}}</a>
+        <div class="film__media" data-reveal style="--d:.1s">
+          <figure class="cinema">
+            <div class="cinema__screen media">
+              <x-img name="pr-ask" sizes="(min-width:1000px) 54vw, 100vw"></x-img>
+              <video data-loop data-src="assets/video/proposal.mp4" muted loop playsinline preload="none" aria-label="Proposal film at Tower Bridge, silent loop"></video>
+              <button class="cinema__toggle" type="button" data-cinema-toggle aria-pressed="false">{{icon:play}}<span>Pause film</span></button>
             </div>
+            <figcaption class="cinema__cap"><span>From the proposal reel</span><a href="https://www.instagram.com/reel/Dgk7KptxeED/" target="_blank" rel="noopener">Watch with sound {{icon:arrow-ur}}</a></figcaption>
+          </figure>
+          <div class="stills" aria-label="Stills from the proposal">
+            <div class="media"><x-img name="pr-bigben" sizes="(min-width:1000px) 18vw, 33vw" link cat="proposal"></x-img></div>
+            <div class="media"><x-img name="pr-eye" sizes="(min-width:1000px) 18vw, 33vw" link cat="proposal"></x-img></div>
+            <div class="media"><x-img name="pr-ring" sizes="(min-width:1000px) 18vw, 33vw" link cat="proposal"></x-img></div>
+            <div class="media"><x-img name="pr-bridge" sizes="(min-width:1000px) 18vw, 33vw" link cat="proposal"></x-img></div>
+            <div class="media"><x-img name="pr-close" sizes="(min-width:1000px) 18vw, 33vw" link cat="proposal"></x-img></div>
+            <div class="media"><x-img name="pr-thames" sizes="(min-width:1000px) 18vw, 33vw" link cat="proposal"></x-img></div>
           </div>
         </div>
       </div>
     </section>
 
     <section class="sec" id="couples">
-      <div class="wrap split">
-        <div class="split__media">
-          <div data-wipe><x-img name="pw-night" sizes="(min-width:900px) 26vw, 52vw" link cat="prewedding"></x-img></div>
-          <div data-wipe="right"><x-img name="pw-walk" sizes="(min-width:900px) 20vw, 40vw" link cat="prewedding"></x-img></div>
+      <div class="wrap spread">
+        <div class="spread__media" data-reveal>
+          <div class="media"><x-img name="pw-night" sizes="(min-width:900px) 32vw, 56vw" link cat="prewedding"></x-img></div>
+          <div class="media"><x-img name="pw-walk" sizes="(min-width:900px) 24vw, 44vw" link cat="prewedding"></x-img></div>
         </div>
-        <div class="split__body">
-          <span class="kicker kicker--left">Pre-weddings in London</span>
-          <h2 class="d2" data-split>London, <em>as your backdrop.</em></h2>
+        <div class="spread__body">
+          <span class="eyebrow" data-reveal>Pre-weddings in London</span>
+          <h2 class="h2" data-reveal>London, <em>as your backdrop.</em></h2>
           <div class="prose" data-reveal>
             <p>Big Ben lit up at night, a brick-lined lane, the river and its bridges. The pre-wedding shoot is where you two get used to the camera before the big day, and come away with photos for the invitations and the save-the-dates.</p>
             <p>St Paul's has its own highlight on the Instagram profile too. Tell Varma where you'd love to shoot, or ask for ideas.</p>
           </div>
-          <figure class="quote quote--sm" data-reveal>
-            <blockquote>Two hearts, one beautiful journey, and a lifetime of togetherness waiting to begin.</blockquote>
-            <figcaption>Varma, on a pre-wedding reel</figcaption>
-          </figure>
-          <div class="actions" data-reveal>
-            <a class="btn btn--gold" href="enquire.html?events=prewedding" data-magnetic><span class="btn__label">Plan your shoot</span>{{icon:arrow}}</a>
-          </div>
+          <blockquote class="quote quote--light" data-reveal>
+            <p>&ldquo;Two hearts, one beautiful journey, and a lifetime of togetherness waiting to begin.&rdquo;</p>
+            <cite>Varma, on a pre-wedding reel</cite>
+          </blockquote>
+          <a class="btn" href="enquire.html?events=prewedding" data-reveal><span class="btn__label">Plan your shoot</span>{{icon:arrow}}</a>
         </div>
       </div>
-    </section>
-
-    <section class="sec" data-theme="cream">
       <div class="wrap">
-        <div class="sh sh--c">
-          <span class="kicker">Why book one</span>
-          <h2 class="d2" data-split>Worth it <em>before the day.</em></h2>
-        </div>
-        <div class="steps steps--3">
-          <span class="steps__line" aria-hidden="true"></span>
-          <article class="step" data-reveal><span class="step__n">i</span><h3 class="step__t">Ease in</h3><p>By the wedding day you already know how it feels to be photographed, and it shows.</p></article>
-          <article class="step" data-reveal><span class="step__n">ii</span><h3 class="step__t">Invites &amp; save-the-dates</h3><p>Real photos of the two of you for the cards, the wedding website and the screens at the reception.</p></article>
-          <article class="step" data-reveal><span class="step__n">iii</span><h3 class="step__t">Meet your photographer</h3><p>Book it with your wedding and the face behind the camera on the day is already a friend.</p></article>
-        </div>
+        <ol class="steps" style="--n:3" data-reveal>
+          <li><span class="steps__n">01</span><b>Ease in</b><p>By the wedding day you already know how it feels to be photographed, and it shows.</p></li>
+          <li><span class="steps__n">02</span><b>Invites &amp; save-the-dates</b><p>Real photos of the two of you for the cards, the wedding website and the screens at the reception.</p></li>
+          <li><span class="steps__n">03</span><b>Meet your photographer</b><p>Book it with your wedding and the face behind the camera on the day is already a friend.</p></li>
+        </ol>
       </div>
     </section>
 
     <section class="sec" id="bride-to-be">
       <div class="wrap">
-        <div class="sh sh--c">
-          <span class="kicker">Bride to be</span>
-          <h2 class="d2" data-split>Her moment, <em>her London.</em></h2>
-          <figure class="quote" data-reveal style="max-width:760px;justify-items:center;text-align:center;margin:0 auto">
-            <blockquote style="font-size:clamp(1.45rem,2.2vw,2.1rem)">Little madness, endless laughter, and memories with London in her frame and forever in her heart.</blockquote>
-            <figcaption style="color:var(--gold-ink)">Varma, on the bride-to-be shoot</figcaption>
-          </figure>
+        <header class="shead">
+          <div>
+            <span class="eyebrow" data-reveal>Bride to be</span>
+            <h2 class="h2" data-reveal>Her moment, <em>her London.</em></h2>
+          </div>
+          <p class="shead__p" data-reveal>&ldquo;Little madness, endless laughter, and memories with London in her frame and forever in her heart.&rdquo; <span class="cite">Varma, on the bride-to-be shoot</span></p>
+        </header>
+        <div class="bento" data-reveal>
+          <div class="media"><x-img name="b-leaves" sizes="(min-width:900px) 64vw, 100vw" link cat="bridetobe"></x-img></div>
+          <div class="media"><x-img name="b-veil" sizes="(min-width:900px) 32vw, 50vw" link cat="bridetobe"></x-img></div>
+          <div class="media"><x-img name="b-polaroid" sizes="(min-width:900px) 32vw, 50vw" link cat="bridetobe"></x-img></div>
+          <div class="media"><x-img name="b-friends" sizes="(min-width:900px) 48vw, 50vw" link cat="bridetobe"></x-img></div>
+          <div class="media"><x-img name="b-bridge" sizes="(min-width:900px) 48vw, 50vw" link cat="bridetobe"></x-img></div>
         </div>
-        <div class="bento">
-          <div data-wipe><x-img name="b-leaves" sizes="(min-width:900px) 64vw, 100vw" link cat="bridetobe"></x-img></div>
-          <div data-reveal><x-img name="b-veil" sizes="(min-width:900px) 32vw, 50vw" link cat="bridetobe"></x-img></div>
-          <div data-reveal><x-img name="b-polaroid" sizes="(min-width:900px) 32vw, 50vw" link cat="bridetobe"></x-img></div>
-          <div data-reveal><x-img name="b-friends" sizes="(min-width:900px) 48vw, 50vw" link cat="bridetobe"></x-img></div>
-          <div data-reveal><x-img name="b-bridge" sizes="(min-width:900px) 48vw, 50vw" link cat="bridetobe"></x-img></div>
-        </div>
-        <div class="actions actions--c mt-l" data-reveal>
-          <a class="btn btn--gold btn--lg" href="enquire.html?events=bridetobe" data-magnetic><span class="btn__label">Book a bride-to-be shoot</span>{{icon:arrow}}</a>
-          <a class="btn btn--line btn--lg" href="https://www.instagram.com/reel/DgFkbUBoVqI/" target="_blank" rel="noopener" data-magnetic>{{icon:instagram}}<span class="btn__label">Watch the reel</span></a>
+        <div class="actions gallery__more" data-reveal>
+          <a class="btn" href="enquire.html?events=bridetobe"><span class="btn__label">Book a bride-to-be shoot</span>{{icon:arrow}}</a>
+          <a class="tlink" href="https://www.instagram.com/reel/DgFkbUBoVqI/" target="_blank" rel="noopener">Watch the reel</a>
         </div>
       </div>
     </section>
 
-    <section class="sec sec--flush-top" id="gallery">
+    <section class="sec sec--tint" id="gallery">
       <div class="wrap">
-        <div class="sh sh--c">
-          <span class="kicker">Gallery</span>
-          <h2 class="d2" data-split>Before <em>the big day.</em></h2>
-        </div>
-        <div class="gallery gallery--3">
-          <figure class="gallery__item" data-reveal><x-img name="pr-kneel" sizes="(min-width:760px) 33vw, 50vw" link cat="prewedding"></x-img></figure>
-          <figure class="gallery__item" data-reveal><x-img name="b-profile" sizes="(min-width:760px) 33vw, 50vw" link cat="prewedding"></x-img></figure>
-          <figure class="gallery__item" data-reveal><x-img name="pr-thames" sizes="(min-width:760px) 33vw, 50vw" link cat="prewedding"></x-img></figure>
-          <figure class="gallery__item" data-reveal><x-img name="pw-laugh" sizes="(min-width:760px) 33vw, 50vw" link cat="prewedding"></x-img></figure>
-          <figure class="gallery__item" data-reveal><x-img name="pw-walk" sizes="(min-width:760px) 33vw, 50vw" link cat="prewedding"></x-img></figure>
-          <figure class="gallery__item" data-reveal><x-img name="b-shoes" sizes="(min-width:760px) 33vw, 50vw" link cat="prewedding"></x-img></figure>
-          <figure class="gallery__item" data-reveal><x-img name="pw-night" sizes="(min-width:760px) 33vw, 50vw" link cat="prewedding"></x-img></figure>
-          <figure class="gallery__item" data-reveal><x-img name="b-smile" sizes="(min-width:760px) 33vw, 50vw" link cat="prewedding"></x-img></figure>
-          <figure class="gallery__item" data-reveal><x-img name="pr-ring" sizes="(min-width:760px) 33vw, 50vw" link cat="prewedding"></x-img></figure>
-          <figure class="gallery__item" data-reveal><x-img name="pr-bigben" sizes="(min-width:760px) 33vw, 50vw" link cat="prewedding"></x-img></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" data-theme="wine">
-      <div class="wrap band">
-        <div class="band__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
-        <span class="kicker kicker--light">Pre-wedding, proposal or bride to be</span>
-        <h2 class="d1" data-split>Pick a date, <em>pick a place.</em></h2>
-        <p class="lead" data-reveal>Send your idea in a minute. Varma replies personally.</p>
-        <div class="actions actions--c" data-reveal>
-          <a class="btn btn--gold btn--lg" href="enquire.html?events=prewedding" data-magnetic><span class="btn__label">Plan your shoot</span>{{icon:arrow}}</a>
+        <header class="shead">
+          <div>
+            <span class="eyebrow" data-reveal>Gallery</span>
+            <h2 class="h2" data-reveal>Before <em>the big day.</em></h2>
+          </div>
+          <p class="shead__p" data-reveal>Tap any photo to see it full screen.</p>
+        </header>
+        <div class="gallery gallery--land">
+          <figure class="gallery__item" data-reveal><x-img name="pr-thames" sizes="(min-width:760px) 32vw, 50vw" link cat="prewedding"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="b-smile" sizes="(min-width:760px) 32vw, 50vw" link cat="prewedding"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="pw-laugh" sizes="(min-width:760px) 32vw, 50vw" link cat="prewedding"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="b-profile" sizes="(min-width:760px) 32vw, 50vw" link cat="prewedding"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="pr-close" sizes="(min-width:760px) 32vw, 50vw" link cat="prewedding"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="b-shoes" sizes="(min-width:760px) 32vw, 50vw" link cat="prewedding"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="pr-bigben" sizes="(min-width:760px) 32vw, 50vw" link cat="prewedding"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="b-polaroid" sizes="(min-width:760px) 32vw, 50vw" link cat="prewedding"></x-img></figure>
+          <figure class="gallery__item" data-reveal><x-img name="pr-ring" sizes="(min-width:760px) 32vw, 50vw" link cat="prewedding"></x-img></figure>
         </div>
       </div>
     </section>
