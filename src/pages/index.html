@@ -54,8 +54,14 @@
     </div>
 
     <section class="sec statement">
-      <div class="wrap">
-        <span class="kicker">The Vision by Varma</span>
+      <div class="wrap statement__grid">
+        <div class="statement__side">
+          <span class="kicker kicker--left">The Vision by Varma</span>
+          <div class="prints" data-reveal aria-hidden="true">
+            <figure class="print"><div class="print__pic"><x-img name="w-bride" sizes="(min-width:900px) 24vw, 1px" alt=""></x-img></div><figcaption><span>Tamil wedding</span><span class="label">N&deg; 001</span></figcaption></figure>
+            <figure class="print print--b"><div class="print__pic"><x-img name="pw-night" sizes="(min-width:900px) 14vw, 1px" alt=""></x-img></div><figcaption><span>The Thames</span><span class="label">N&deg; 002</span></figcaption></figure>
+          </div>
+        </div>
         <p class="statement__text" data-words>Since {{site.since}}: more than {{site.weddings}} weddings <span class="statement__pic w-keep"><x-img name="w-kiss" sizes="160px"></x-img></span>, a proposal on Tower Bridge <span class="statement__pic w-keep"><x-img name="pr-ring" sizes="160px"></x-img></span>, caps thrown in the air <span class="statement__pic w-keep"><x-img name="g-toss" sizes="160px"></x-img></span> and every quiet glance in between. <em>Elegance in every frame.</em></p>
         {{> meter}}
         <p class="note"><b>Real figures only:</b> 500+ weddings, since 2014 and UK based come straight from the Instagram bio. Every photo and film on this site is Varma's own, taken from the profile.</p>
@@ -146,10 +152,13 @@
     <section class="sec book" data-theme="wine" id="date">
       <div class="book__orn book__orn--a" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
       <div class="book__orn book__orn--b" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
-      <div class="wrap book__grid">
+      <div class="wrap">
+        <div class="book__top">
         <div class="book__intro">
           <span class="kicker kicker--left kicker--light">Your date · no DM needed</span>
           <h2 class="d1" data-split>Is your date <em>still open?</em></h2>
+        </div>
+        <div class="book__check">
           <p class="lead" data-reveal>Pick your date and see straight away whether it's free. Then tell Varma what you're planning, in a minute.</p>
           <div class="dc" data-datecheck data-reveal>
             <div class="dc__row">
@@ -160,16 +169,18 @@
           </div>
           <p class="note"><b>Live date check:</b> reads Varma's booked dates from one settings file. The dates in this preview are examples, e.g. try 22 May 2027.</p>
         </div>
+        </div>
         <div class="planner" data-planner>
-          <span class="label" style="color:var(--gold-hi)">What are you booking?</span>
-          <div class="planner__events" data-reveal></div>
-          <aside class="planner__summary" data-reveal aria-live="polite">
-            <span class="label">Your booking</span>
-            <div style="display:flex;gap:14px;align-items:baseline"><span class="planner__count">02</span><span class="label">picked</span></div>
-            <p class="planner__days"></p>
-            <ul class="planner__list"></ul>
-            <a class="btn btn--dark btn--block" href="enquire.html" data-plan-go><span class="btn__label">Send this to Varma</span>{{icon:arrow}}</a>
-          </aside>
+          <div class="planner__head"><span class="label">What are you booking?</span><span class="planner__hint">Tap everything you're planning</span></div>
+          <div class="planner__events" data-reveal>
+            <aside class="planner__summary" aria-live="polite">
+              <span class="label">Your booking</span>
+              <div style="display:flex;gap:14px;align-items:baseline"><span class="planner__count">02</span><span class="label">picked</span></div>
+              <p class="planner__days"></p>
+              <ul class="planner__list"></ul>
+              <a class="btn btn--dark btn--block" href="enquire.html" data-plan-go><span class="btn__label">Send to Varma</span>{{icon:arrow}}</a>
+            </aside>
+          </div>
           <p class="note"><b>Booking builder:</b> whatever is ticked here is carried into the enquiry form, so the first reply can already talk about their plans.</p>
         </div>
       </div>

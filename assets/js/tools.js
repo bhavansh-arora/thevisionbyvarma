@@ -112,11 +112,14 @@
       if (!list) return;
       var plan = readPlan();
       var chosen = plan.events || ["wedding", "prewedding"];
-      list.innerHTML = EVENTS.map(function (ev, i) {
+      /* One arch per kind of shoot, each with Varma's own photo; the summary card stays last */
+      $$(".pev", list).forEach(function (old) { old.remove(); });
+      list.insertAdjacentHTML("afterbegin", EVENTS.map(function (ev, i) {
         var on = chosen.indexOf(ev.id) > -1;
-        return '<button type="button" class="pev' + (on ? " is-on" : "") + '" data-ev="' + ev.id + '" aria-pressed="' + on + '">' +
+        var pic = ev.img ? '<img src="' + ev.img + '" alt="" loading="lazy" decoding="async" style="object-position:' + (ev.pos || "50% 50%") + '">' : "";
+        return '<button type="button" class="pev' + (on ? " is-on" : "") + '" data-ev="' + ev.id + '" aria-pressed="' + on + '">' + pic +
           '<span class="pev__n">' + String(i + 1).padStart(2, "0") + '</span><span class="pev__t">' + ev.label + '</span><span class="pev__s">' + (ev.note || "") + '</span><i class="pev__tick" aria-hidden="true"></i></button>';
-      }).join("");
+      }).join(""));
 
       function update() {
         var evs = $$(".pev.is-on", list).map(function (b) { return b.getAttribute("data-ev"); });

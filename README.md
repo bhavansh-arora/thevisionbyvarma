@@ -31,7 +31,19 @@ graphic pieces, all at the end of `main.css`:
 - a light-meter exposure scale used as a divider (`src/partials/meter.html`).
 - chapter numerals: each section head is numbered by a CSS counter. A section that continues the
   one above (`.sec--flush-top`) is not counted.
-- gold mats around key photos, and contact-sheet frame numbers on the Instagram grid.
+- gold mats around key photos, and contact-sheet frame numbers on the Instagram grid and galleries.
+
+Layouts are editorial rather than centred blocks (the "v5" section of `main.css`):
+
+- section heads (`.sh--c`) open as a spread on wide screens: headline left, intro right, a rule below.
+- statements (`.statement__grid`) set the text large beside album prints with kumkum photo corners
+  (`.print`); the prints only show from 900px wide.
+- the booking builder shows each kind of shoot as a photo arch. The photo for each comes from
+  `events` in `assets/js/config.js` (`img`, `pos`); the summary card is the last arch.
+- "how it works" steps (`.steps`) read as an order of the day with outlined roman numerals.
+- the Instagram feed is a mosaic (some posts double size, some arched); galleries crop photos to
+  different heights so the columns stagger.
+- the wedding moments (`.moments`) are a numbered index of the day.
 
 Scrolling is the browser's own: no smooth-scroll library and no pinned sections, so the page never
 lags behind the wheel or finger. Endless decorative animations pause while their section is off
