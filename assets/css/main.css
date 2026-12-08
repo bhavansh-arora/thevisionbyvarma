@@ -971,6 +971,31 @@ a.hreview:hover .hfact__go svg { transform: translateX(3px); }
 .ring .ring__core svg { width: 20px; height: 20px; }
 .ring:hover .ring__core { transform: scale(1.06); }
 
+/* Footer type in motion (motion.js adds .ft-anim, then .is-on as each part comes into view) */
+.ft-anim .footer__title .fw { display: inline-block; opacity: 0; transform: translateY(.42em) rotate(2deg); filter: blur(10px); transition: opacity .9s var(--ease), transform 1.1s var(--ease), filter .9s var(--ease); transition-delay: calc(.12s + var(--i) * .11s); }
+.ft-anim .footer__top.is-on .footer__title .fw { opacity: 1; transform: none; filter: none; }
+.ft-anim .footer__title em::after { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s var(--ease) .95s; }
+.ft-anim .footer__top.is-on .footer__title em::after { clip-path: inset(0 0 0 0); }
+.ft-anim .footer__grid > * { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform 1s var(--ease); }
+.ft-anim .footer__grid > :nth-child(2) { transition-delay: .08s; } .ft-anim .footer__grid > :nth-child(3) { transition-delay: .16s; } .ft-anim .footer__grid > :nth-child(4) { transition-delay: .24s; }
+.ft-anim .footer__grid.is-on > * { opacity: 1; transform: none; }
+.ft-anim .footer__base { opacity: 0; transition: opacity 1s var(--ease) .5s; }
+.ft-anim .footer__base.is-on { opacity: 1; }
+/* The name: letters rise one by one, then a shine runs across them every few seconds */
+.wordmark.is-split { background: none; }
+.wordmark .ch { display: inline-block; padding: .22em .16em .3em; margin: -.22em -.16em -.3em; background-image: linear-gradient(100deg, transparent 38%, rgba(255, 244, 222, .95) 50%, transparent 62%), linear-gradient(180deg, #f1d7ac 0%, #c99a5b 55%, #8a5a2c 100%); background-size: 320% 100%, 100% 100%; background-position: 120% 0, 0 0; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0; transform: translateY(.38em) rotate(5deg); filter: blur(12px); transition: opacity .9s var(--ease), transform 1.2s var(--ease), filter 1s var(--ease); transition-delay: calc(var(--i) * .05s); }
+.wordmark.is-measuring .ch { transform: none !important; transition: none !important; }
+.wordmark.no-tr .ch { transition: none !important; }
+.wordmark.is-on .ch { opacity: 1; transform: none; filter: none; animation: shine 7s var(--ease) calc(1.5s + var(--i) * .06s) infinite; }
+@keyframes shine { 0% { background-position: 120% 0, 0 0; } 24%, 100% { background-position: -20% 0, 0 0; } }
+/* Links roll to a gold italic copy on hover */
+.roll { position: relative; display: inline-block; vertical-align: top; -webkit-clip-path: inset(0 -3em 0 -.3em); clip-path: inset(0 -3em 0 -.3em); }
+.roll > span { display: block; transition: transform .5s var(--ease); }
+.roll::after { content: attr(data-t); position: absolute; left: 0; top: 100%; font-family: var(--serif); font-style: italic; font-size: 1.06em; color: var(--gold-lt); white-space: nowrap; transition: transform .5s var(--ease); }
+a:hover > .roll > span, a:focus-visible > .roll > span, a:hover > .roll::after, a:focus-visible > .roll::after { transform: translateY(-100%); }
+.totop span { display: inline-block; transition: transform .4s var(--ease); }
+.totop:hover span { transform: translateY(-4px); }
+
 .motion [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease) var(--d, 0s), transform 1.1s var(--ease) var(--d, 0s); }
 .motion [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {

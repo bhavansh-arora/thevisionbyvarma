@@ -382,9 +382,17 @@
       var cs = getComputedStyle(box);
       var avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       el.style.fontSize = "100px";
-      /* measure the text itself, not its box */
-      var rg = document.createRange(); rg.selectNodeContents(el);
-      var w = rg.getBoundingClientRect().width;
+      /* measure the text itself, not its box: the union of its text runs, so
+         padded or moving letters (the footer animation splits them) don't count */
+      el.classList.add("is-measuring");
+      var rg = document.createRange(), tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, l = Infinity, r = -Infinity;
+      while ((n = tw.nextNode())) {
+        if (!n.textContent.trim()) continue;
+        rg.selectNodeContents(n); var b = rg.getBoundingClientRect();
+        if (b.width) { l = Math.min(l, b.left); r = Math.max(r, b.right); }
+      }
+      el.classList.remove("is-measuring");
+      var w = r - l;
       if (w > 0 && avail > 0) el.style.fontSize = (100 * avail / w).toFixed(2) + "px";
     });
   }
