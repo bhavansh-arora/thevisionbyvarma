@@ -14,31 +14,41 @@ The builder writes the finished pages to the repo root, which GitHub Pages serve
 
 ## The look
 
-Quiet and photo-led, so the work is the colour. Ivory paper (`--paper`), warm ink (`--ink`) and one
-deep kumkum red (`--accent`, the red of Tamil bridal silk) for small details only. One dark section
-per page (`data-theme="dark"`) gives rhythm. Cormorant (display) and Jost (text) are self-hosted in
-`assets/fonts/`; VARMA is set in spaced capitals as on the logo. Buttons are square-cornered: ink
-(`.btn`), outline (`.btn--line`) or an underlined text link (`.tlink`). No gradients, textures or
-decorative ornaments.
+"Elegance in every frame." Warm ivory paper (`--paper`, `--card`), deep ink (`--ink`), kumkum red
+(`--kumkum`, the red of Tamil bridal silk) and temple gold (`--gold`, `--gold-lt`), with wine and
+night tones for the dark cards. Noto Serif Display (headlines, italics in kumkum or gold),
+Instrument Sans (text) and DM Mono (small numbered labels) are self-hosted in `assets/fonts/`.
 
-Everything is in `assets/css/main.css`, tokens at the top, in numbered parts. The building blocks:
+Every section sits in a large rounded card inset from the screen edge (`--frame`), so pages read as
+a stack of frames. Labels are numbered automatically, `(01) · HELLO`, by a CSS counter on
+`.shead .eyebrow` and `.num`. Buttons are pills (`.btn`, `--ghost`, `--line`, `--ink`, `--sm`) with
+the arrow in its own circle; `.tlink` is an underlined text link, `.chip` / `.tag` are small pills.
 
-- `.hero`: headline left, intro and buttons right, then a row of photos (four on the home page,
-  three on inner pages with `.hero--three`; `.hero--text` has no photos).
-- `.media`: the box every photo sits in; it sets the shape and crops with `object-fit`.
-- `.intro` / `.lede`: one photo beside a large paragraph and a row of figures (`.stats`).
-- `.shead`: section title left, a line of text or a link right.
-- `.spread`: two photos beside a column of text (`.spread--flip` swaps sides).
-- `.card` grid and `.more` rows (home), `.moments` with a sticky title, `.steps`, `.bento` for
-  landscape photos, `.reels`, `.tl` (timeline), `.cats` (round links), `.rows` (preview pack).
-- `.gallery`: an even grid of 4:5 frames; landscape photos (marked `--wide` by the builder) take two
-  cells. `.gallery--4` has four columns on wide screens, `.gallery--land` crops all to 3:2.
+Everything is in `assets/css/main.css`, tokens at the top. The building blocks:
+
+- `.hcard`: the dark hero card. Its photos change like Instagram stories (`[data-slides]`, bars in
+  `.hcard__stories`), with a glass review or fact card (`.hreview`, `.hfact`) on wide screens.
+  `.hcard--page` for inner pages, `.hcard--text` + `.hcard__split` for pages without a big photo.
+- `.statement`: a large paragraph that darkens word by word as it scrolls (`[data-words]`), with
+  small photo pills inline (`.inl`).
+- `.marquee`: a slow line of moments (`--big` for the brand line).
+- `.bento8`: the home services grid of `.tile` cards (`--photo`, `--wine`, `--kumkum`), laid out
+  with grid areas: two columns on tablets, twelve on desktops.
+- `.days`: a sideways scroller of real days with arrow buttons (`[data-scroll-scope]`).
+- `.film` / `.cinema`: the proposal film, `.stack`: booking steps that stack as you scroll,
+  `.planner`: the booking builder, `.review` and `.cta-tile`, `.feed`: the Instagram grid.
+- Inner pages: `.lede` (photo + large paragraph + `.stats`), `.moments` / `.mlist`, `.spread`,
+  `.steps`, `.tl` (timeline), `.cats`, `.rows`, `.gallery` (landscape photos marked `--wide` by the
+  builder take two cells), `.reels`.
+- Footer: a dark card with the date check, a gold "Start your enquiry" ring, the site map and the
+  name set large in gold (`.wordmark`, sized to fit by `[data-fit]` in `site.js`).
 
 Photos are never shown wider than they were taken (most are 720px), so they stay sharp.
 
-Motion is one effect: `[data-reveal]` fades up as it scrolls into view (`assets/js/motion.js`, no
-library; `--d` adds a small delay). Scrolling is the browser's own. With reduced motion, or if the
-script fails, everything simply shows.
+Motion (`assets/js/motion.js`, no library): `[data-reveal]` fades up into view (`--d` adds a delay),
+the hero slides, the word-by-word statement and the scroller arrows. Scrolling is the browser's own.
+With reduced motion, or if the script fails, everything simply shows and the hero stays on its first
+photo.
 
 ## Photos and reels
 

@@ -3,44 +3,62 @@
   "description": "The Vision by Varma: UK based wedding, pre-wedding, proposal and graduation photographer since 2014, with more than 500 weddings captured. Elegance in every frame. Check your date online.",
   "nav": "home"
 } -->
-    <section class="hero">
-      <div class="wrap hero__top">
-        <h1 class="hero__title" data-reveal>Elegance <em>in every frame.</em></h1>
-        <div class="hero__side" data-reveal style="--d:.12s">
-          <p>Tamil weddings, London pre-weddings, proposals on Tower Bridge and graduation days, photographed by Varma since {{site.since}}.</p>
+    <section class="hcard" data-theme="dark" data-slides>
+      <div class="hcard__media">
+        <figure class="slide is-on" data-cap="Tamil wedding &middot; The temple steps"><x-img name="w-couple" sizes="(min-width:1000px) 54vw, 100vw" eager></x-img></figure>
+        <figure class="slide" data-cap="Proposal &middot; Tower Bridge"><x-img name="pr-kneel" sizes="(min-width:1000px) 54vw, 100vw" pos="50% 62%"></x-img></figure>
+        <figure class="slide" data-cap="The bride &middot; Silk &amp; jasmine"><x-img name="w-bride" sizes="(min-width:1000px) 54vw, 100vw"></x-img></figure>
+        <figure class="slide" data-cap="Graduation &middot; BPP University"><x-img name="g-stage" sizes="(min-width:1000px) 54vw, 100vw"></x-img></figure>
+      </div>
+      <div class="hcard__stories" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+      <p class="hcard__cap" aria-hidden="true"><span><span data-slide-n>01</span> / 04</span><b data-slide-cap>Tamil wedding &middot; The temple steps</b></p>
+      <div class="hcard__inner">
+        <p class="kicker" data-reveal>Tamil weddings &middot; Proposals &middot; Graduations &middot; UK</p>
+        <h1 class="display" data-reveal style="--d:.08s">Elegance <em>in every frame.</em></h1>
+        <div class="hcard__foot" data-reveal style="--d:.18s">
+          <p class="hcard__lead">Tamil weddings, London pre-weddings, proposals by Tower Bridge and graduation days, photographed by Varma since {{site.since}}.</p>
           <div class="actions">
             <a class="btn" href="enquire.html"><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
-            <a class="tlink" href="portfolio.html">See the work</a>
+            <a class="btn btn--ghost" href="portfolio.html"><span class="btn__label">See the work</span></a>
           </div>
         </div>
       </div>
-      <div class="wrap hero__row">
-        <figure class="hero__f" data-reveal style="--d:.15s"><div class="media"><x-img name="w-couple" sizes="(min-width:900px) 24vw, 56vw" eager></x-img></div><figcaption>Tamil wedding</figcaption></figure>
-        <figure class="hero__f" data-reveal style="--d:.25s"><div class="media"><x-img name="w-bride" sizes="(min-width:900px) 24vw, 44vw" eager></x-img></div><figcaption>The bride</figcaption></figure>
-        <figure class="hero__f" data-reveal style="--d:.35s"><div class="media"><x-img name="pr-kneel" sizes="(min-width:900px) 24vw, 44vw" pos="50% 62%" eager></x-img></div><figcaption>Proposal, Tower Bridge</figcaption></figure>
-        <figure class="hero__f" data-reveal style="--d:.45s"><div class="media"><x-img name="g-hall" sizes="(min-width:900px) 24vw, 1px"></x-img></div><figcaption>Graduation day</figcaption></figure>
+      <figure class="hreview" data-reveal style="--d:.4s">
+        <span class="hreview__mark" aria-hidden="true">&ldquo;</span>
+        <blockquote><p>Proposal at my favorite place in the world.</p></blockquote>
+        <figcaption class="hreview__who"><img src="{{src pr-ring 480}}" alt="" width="42" height="42" loading="lazy"><span><b>Heena</b><span>Proposal film &middot; Tower Bridge</span></span></figcaption>
+      </figure>
+    </section>
+    <div class="wrap"><p class="note"><b>Opens on the work:</b> four of Varma's own frames, one per kind of day, play like Instagram stories behind the line from the logo. Heena's words from her proposal reel float beside them.</p></div>
+
+    <section class="sec">
+      <div class="wrap hello">
+        <span class="eyebrow num rule" data-reveal>Hello &middot; The Vision by Varma</span>
+        <p class="statement" data-words>Since {{site.since}}, Varma has photographed more than {{site.weddings}} <span class="nw">weddings <span class="inl"><x-img name="w-couple" sizes="140px" alt=""></x-img></span></span> across the UK: the garlands on the temple steps, a ring by Tower <span class="nw">Bridge <span class="inl"><x-img name="pr-ring" sizes="140px" alt=""></x-img></span>,</span> caps thrown in the <span class="nw">air <span class="inl"><x-img name="g-toss" sizes="140px" alt=""></x-img></span></span> and <em>every quiet glance in between.</em></p>
+        <div class="hello__foot" data-reveal>
+          <div class="tags">
+            <span class="tag"><b>{{site.weddings}}+</b>&nbsp;weddings</span>
+            <span class="tag">Since&nbsp;<b>{{site.since}}</b></span>
+            <span class="tag">Photos &amp; reels</span>
+            <span class="tag">UK based &middot; London</span>
+          </div>
+          <a class="tlink" href="about.html">Meet Varma</a>
+        </div>
+        <p class="note"><b>Real figures only:</b> 500+ weddings, since 2014 and UK based come straight from the Instagram bio. Every photo and film on this site is Varma's own, taken from the profile.</p>
       </div>
-      <div class="wrap"><p class="note"><b>Photos first:</b> the opening is four of Varma's own frames, one for each kind of day, under the line from the logo. Nothing else competes with the work.</p></div>
     </section>
 
-    <section class="sec intro">
-      <div class="wrap intro__grid">
-        <figure class="intro__img" data-reveal><div class="media"><x-img name="w-standing" sizes="(min-width:900px) 38vw, 100vw" link cat="wedding"></x-img></div></figure>
-        <div class="intro__body">
-          <span class="eyebrow" data-reveal>The Vision by Varma</span>
-          <p class="intro__text" data-reveal>Since {{site.since}}, more than {{site.weddings}} weddings. The garlands on the temple steps, a ring on Tower Bridge, caps thrown in the air, and every quiet glance in between.</p>
-          <dl class="stats" data-reveal>
-            <div><dt>Weddings captured</dt><dd>{{site.weddings}}+</dd></div>
-            <div><dt>Behind the camera since</dt><dd>{{site.since}}</dd></div>
-            <div><dt>Based in</dt><dd>London</dd></div>
-          </dl>
-          <a class="tlink" href="about.html" data-reveal>About Varma</a>
-          <p class="note"><b>Real figures only:</b> 500+ weddings, since 2014 and UK based come straight from the Instagram bio. Every photo and film on this site is Varma's own, taken from the profile.</p>
+    <div class="marquee" aria-label="Moments Varma photographs">
+      <span class="eyebrow marquee__label">Every moment</span>
+      <div class="marquee__view">
+        <div class="marquee__track">
+          <div class="marquee__group"><span>The arrival</span><span>The muhurtham</span><span>The thaali</span><span>The garlands</span><span>The families</span><span>One knee, one bridge</span><span>The stage moment</span><span>Caps in the air</span></div>
+          <div class="marquee__group" aria-hidden="true"><span>The arrival</span><span>The muhurtham</span><span>The thaali</span><span>The garlands</span><span>The families</span><span>One knee, one bridge</span><span>The stage moment</span><span>Caps in the air</span></div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="sec sec--top0 svc">
+    <section class="sec" id="services">
       <div class="wrap">
         <header class="shead">
           <div>
@@ -49,44 +67,104 @@
           </div>
           <p class="shead__p" data-reveal>Each has its own gallery, sorted the way people search: by the day they're planning.</p>
         </header>
-        <div class="svc__grid">
-          <a class="card" href="weddings.html" data-reveal>
-            <div class="media"><x-img name="w-kiss" sizes="(min-width:760px) 31vw, 100vw"></x-img></div>
-            <div class="card__body"><span class="card__n">01</span><h3 class="h3">Tamil weddings</h3><p>Garlands, silk, the thaali and the temple steps.</p></div>
+        <div class="bento8">
+          <a class="tile tile--photo t-wed" href="weddings.html" data-reveal>
+            <div class="tile__img"><x-img name="w-temple" sizes="(min-width:1100px) 42vw, (min-width:700px) 50vw, 100vw"></x-img></div>
+            <div class="tile__top"><span class="pill">01 &middot; Tamil weddings</span></div>
+            <div class="tile__body"><div><h3 class="tile__title">Every ritual, <em>kept forever.</em></h3><p>Garlands, silk, the thaali and the temple gates.</p></div><span class="go">{{icon:arrow-ur}}</span></div>
           </a>
-          <a class="card" href="pre-weddings.html" data-reveal style="--d:.1s">
-            <div class="media"><x-img name="pw-night" sizes="(min-width:760px) 31vw, 100vw"></x-img></div>
-            <div class="card__body"><span class="card__n">02</span><h3 class="h3">Pre-weddings</h3><p>London as your backdrop, just the two of you.</p></div>
+          <div class="tile t-stat" data-reveal style="--d:.05s">
+            <div class="tile__top"><span class="label">Behind the lens</span><span class="pill pill--light">Since {{site.since}}</span></div>
+            <div class="tile__end">
+              <p class="big">{{site.weddings}}<sup>+</sup><em>weddings</em></p>
+              <p>Tamil weddings, proposals, pre-weddings and graduations, every one photographed by Varma.</p>
+            </div>
+          </div>
+          <a class="tile tile--photo t-pre" href="pre-weddings.html" data-reveal style="--d:.1s">
+            <div class="tile__img"><x-img name="pr-kneel" sizes="(min-width:1100px) 34vw, (min-width:700px) 50vw, 100vw" pos="50% 62%"></x-img></div>
+            <div class="tile__top"><span class="pill">02 &middot; Pre-weddings &amp; proposals</span></div>
+            <div class="tile__body"><div><h3 class="tile__title">One knee, <em>one bridge.</em></h3><p>London as your backdrop, from Big Ben to Tower Bridge.</p></div><span class="go">{{icon:arrow-ur}}</span></div>
           </a>
-          <a class="card" href="graduations.html" data-reveal style="--d:.2s">
-            <div class="media"><x-img name="g-stage" sizes="(min-width:760px) 31vw, 100vw"></x-img></div>
-            <div class="card__body"><span class="card__n">03</span><h3 class="h3">Graduations</h3><p>The stage, the gown and the family outside.</p></div>
+          <div class="tile tile--kumkum t-date" id="date" data-reveal style="--d:.1s">
+            <div class="tile__top"><span class="label">No DM needed</span><span class="label">Instant</span></div>
+            <div class="tile__end">
+              <h3 class="tile__title">Is your date <em>still open?</em></h3>
+              <div class="dc" data-datecheck>
+                <div class="dc__row">
+                  <label class="dc__field">{{icon:calendar}}<span class="dc__ph" aria-hidden="true">Pick your date</span><input type="date" aria-label="Your date"></label>
+                  <a class="btn" href="enquire.html" data-dc-go><span class="btn__label">Hold it</span>{{icon:arrow}}</a>
+                </div>
+                <div class="dc__result" hidden aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+          <a class="tile tile--photo t-grad" href="graduations.html" data-reveal>
+            <div class="tile__img"><x-img name="g-stage" sizes="(min-width:1100px) 34vw, (min-width:700px) 50vw, 100vw"></x-img></div>
+            <div class="tile__top"><span class="pill">03 &middot; Graduations</span></div>
+            <div class="tile__body"><div><h3 class="tile__title">Caps in <em>the air.</em></h3><p>BPP, UEL and more: the stage, the gown and the family outside.</p></div><span class="go">{{icon:arrow-ur}}</span></div>
+          </a>
+          <a class="tile tile--wine t-plan" href="#plan" data-reveal style="--d:.05s">
+            <div class="tile__top"><span class="label">Booking builder</span><span class="go">{{icon:arrow-ur}}</span></div>
+            <div class="tile__end">
+              <h3 class="tile__title">Planning <em>more than one day?</em></h3>
+              <p>A proposal, a pre-wedding shoot, the wedding itself: tick everything you're planning and send it to Varma in one go.</p>
+            </div>
+          </a>
+          <div class="tile t-quote" data-reveal style="--d:.1s">
+            <span class="tile__qmark" aria-hidden="true">&ldquo;</span>
+            <blockquote class="tile__quote"><p>Two hearts, one beautiful journey, and a lifetime of togetherness waiting to begin.</p></blockquote>
+            <div class="tile__who tile__end"><span><b>Varma</b>, on a pre-wedding reel</span><span class="faces"><img src="{{src pw-night 480}}" alt="" width="34" height="34" loading="lazy"><img src="{{src w-kiss 480}}" alt="" width="34" height="34" loading="lazy"><img src="{{src pr-ring 480}}" alt="" width="34" height="34" loading="lazy"></span></div>
+          </div>
+          <a class="tile tile--photo t-film" href="https://www.instagram.com/reel/DgaDYPYIbKE/" target="_blank" rel="noopener" data-reveal style="--d:.15s">
+            <div class="tile__img"><x-img name="w-standing" sizes="(min-width:1100px) 26vw, (min-width:700px) 50vw, 100vw"></x-img><video data-loop data-src="assets/video/tamil.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+            <span class="tile__ig">{{icon:instagram}}</span>
+            <div class="tile__top"><span class="pill">{{icon:play}}Reel</span></div>
+            <div class="tile__body"><div><h3 class="tile__title">The day, <em>moving.</em></h3><p>Every wedding is shared as a reel too.</p></div></div>
           </a>
         </div>
-        <ul class="more" data-reveal>
-          <li><a href="pre-weddings.html#proposal"><span class="media"><x-img name="pr-ring" sizes="80px" alt=""></x-img></span><span><b>Proposals</b><small>One knee, one bridge, one yes</small></span>{{icon:arrow}}</a></li>
-          <li><a href="pre-weddings.html#bride-to-be"><span class="media"><x-img name="b-veil" sizes="80px" alt=""></x-img></span><span><b>Bride to be</b><small>Her moment before the day</small></span>{{icon:arrow}}</a></li>
-          <li><a href="portfolio.html?cat=portrait"><span class="media"><x-img name="a-walk" sizes="80px" alt=""></x-img></span><span><b>Model &amp; portrait shoots</b><small>Autumn light in London</small></span>{{icon:arrow}}</a></li>
-        </ul>
-        <p class="note"><b>Galleries instead of highlights:</b> on Instagram the best work hides in highlights and reels that Google can't see. Here each kind of shoot gets a page that can rank, e.g. "Tamil wedding photographer UK" or "graduation photographer London".</p>
+        <p class="note"><b>Galleries instead of highlights:</b> on Instagram the best work hides in highlights and reels that Google can't see. Here each kind of shoot gets a page that can rank, e.g. "Tamil wedding photographer UK" or "graduation photographer London". The red card is a working date check.</p>
       </div>
     </section>
 
-    <section class="sec film" data-theme="dark" id="proposal">
+    <section class="sec">
+      <div class="wrap days" data-scroll-scope>
+        <div class="days__head">
+          <span class="eyebrow num rule" data-reveal>Real days</span>
+          <h2 class="h2" data-reveal>Real days, <em>real people.</em></h2>
+          <p data-reveal>A temple wedding, a proposal by Tower Bridge, a graduate on stage. A few of the days Varma has photographed, and the people in them.</p>
+          <div class="arrows" data-reveal>
+            <button type="button" data-scroll-prev aria-label="Previous">{{icon:chev-left}}</button>
+            <button type="button" data-scroll-next aria-label="Next">{{icon:chev-right}}</button>
+          </div>
+        </div>
+        <div class="scroller" data-scroller tabindex="0" role="region" aria-label="Real days, scroll sideways">
+          <a class="story" href="weddings.html" data-reveal><div class="media"><x-img name="w-couple" sizes="300px"></x-img><span class="pill">Tamil wedding</span></div><div class="story__meta"><b>On the temple <em>steps</em></b><span>London</span></div></a>
+          <a class="story" href="pre-weddings.html#proposal" data-reveal style="--d:.06s"><div class="media"><x-img name="pr-kneel" sizes="300px" pos="50% 62%"></x-img><span class="pill">Proposal</span></div><div class="story__meta"><b>Heena&rsquo;s <em>yes</em></b><span>Tower Bridge</span></div></a>
+          <a class="story" href="graduations.html" data-reveal style="--d:.12s"><div class="media"><x-img name="g-stage" sizes="300px"></x-img><span class="pill">Graduation</span></div><div class="story__meta"><b>Name called, <em>on stage</em></b><span>BPP</span></div></a>
+          <a class="story" href="pre-weddings.html#bride-to-be" data-reveal style="--d:.18s"><div class="media"><x-img name="b-friends" sizes="300px" pos="62% 50%"></x-img><span class="pill">Bride to be</span></div><div class="story__meta"><b>Best friends, <em>one bridge</em></b><span>Tower Bridge</span></div></a>
+          <a class="story" href="weddings.html#gallery"><div class="media"><x-img name="w-bride" sizes="300px"></x-img><span class="pill">Tamil wedding</span></div><div class="story__meta"><b>Red silk, <em>jasmine</em></b><span>The bride</span></div></a>
+          <a class="story" href="pre-weddings.html#couples"><div class="media"><x-img name="pw-night" sizes="300px"></x-img><span class="pill">Pre-wedding</span></div><div class="story__meta"><b>Big Ben <em>by night</em></b><span>The Thames</span></div></a>
+          <a class="story" href="graduations.html#gallery"><div class="media"><x-img name="g-hall" sizes="300px"></x-img><span class="pill">Graduation</span></div><div class="story__meta"><b>The walk <em>out</em></b><span>The hall</span></div></a>
+          <a class="story" href="portfolio.html?cat=portrait"><div class="media"><x-img name="a-walk" sizes="300px"></x-img><span class="pill">Portrait</span></div><div class="story__meta"><b>Autumn <em>light</em></b><span>London</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec film panel" data-theme="dark" id="proposal">
       <div class="wrap film__grid">
         <div class="film__text">
-          <span class="eyebrow" data-reveal>Proposal film &middot; Tower Bridge</span>
+          <span class="eyebrow num rule" data-reveal>Proposal film &middot; Tower Bridge</span>
           <h2 class="h2" data-reveal>She said <em>yes.</em></h2>
           <p data-reveal>A sunny morning, Big Ben, the Thames and then one knee in front of Tower Bridge. The whole proposal, filmed and photographed, from the walk to the ring.</p>
-          <blockquote class="quote" data-reveal>
-            <p>&ldquo;Proposal at my favorite place in the world &ndash; the place I lived in to fulfill my career dream became the place I get to tell our children as our proposal place.&rdquo;</p>
-            <cite>Heena, on her proposal film</cite>
-          </blockquote>
+          <ul class="checks" data-reveal>
+            <li>Filmed and photographed, from the first step to the ring</li>
+            <li>Nobody else has to know until the ring comes out</li>
+            <li>Big Ben, the Thames, Tower Bridge: wherever means the most</li>
+          </ul>
           <div class="actions" data-reveal>
             <a class="btn" href="enquire.html?events=proposal"><span class="btn__label">Plan a proposal</span>{{icon:arrow}}</a>
             <a class="tlink" href="pre-weddings.html#proposal">More from the day</a>
           </div>
-          <p class="note"><b>Their words, not ours:</b> the quote is Heena's own caption on the proposal reel she posted with Varma. We'd ask her before launch, but this is the kind of proof that sells a proposal shoot.</p>
         </div>
         <div class="film__media" data-reveal style="--d:.1s">
           <figure class="cinema">
@@ -106,42 +184,109 @@
       </div>
     </section>
 
-    <section class="sec book" id="date">
-      <div class="wrap book__grid">
-        <div class="book__intro">
-          <span class="eyebrow" data-reveal>Your date &middot; no DM needed</span>
-          <h2 class="h2" data-reveal>Is your date <em>still open?</em></h2>
-          <p data-reveal>Pick your date and see straight away whether it's free. Then tell Varma what you're planning. It takes about a minute.</p>
-          <div class="dc" data-datecheck data-reveal>
-            <div class="dc__row">
-              <label class="dc__field">{{icon:calendar}}<span class="dc__ph" aria-hidden="true">Pick your date</span><input type="date" aria-label="Your date"></label>
-              <a class="btn" href="enquire.html" data-dc-go><span class="btn__label">Hold it</span>{{icon:arrow}}</a>
+    <section class="sec" id="plan">
+      <div class="wrap">
+        <header class="shead">
+          <div>
+            <span class="eyebrow" data-reveal>How booking works</span>
+            <h2 class="h2" data-reveal>From hello to <em>the day itself.</em></h2>
+          </div>
+          <p class="shead__p" data-reveal>Pick your date and see straight away whether it's free. Then tell Varma what you're planning. It takes about a minute.</p>
+        </header>
+        <ol class="stack">
+          <li class="stack__card" style="--i:0">
+            <div class="stack__body">
+              <div class="stack__top"><span class="stack__n">Step 01 / 04</span><span class="pill pill--light">Takes seconds</span></div>
+              <h3 class="h3">Check <em>your date.</em></h3>
+              <p>See in seconds if it's open, any time of day. If it's taken, the open dates nearby show up straight away.</p>
+              <a class="tlink" href="#date">Check now</a>
             </div>
-            <div class="dc__result" hidden aria-live="polite"></div>
+            <div class="media"><x-img name="b-shoes" sizes="(min-width:860px) 52vw, 100vw"></x-img></div>
+          </li>
+          <li class="stack__card" style="--i:1">
+            <div class="stack__body">
+              <div class="stack__top"><span class="stack__n">Step 02 / 04</span><span class="pill pill--light">About a minute</span></div>
+              <h3 class="h3">Send <em>your plans.</em></h3>
+              <p>Your date, what you're booking and how to reach you. Everything you tick in the builder below goes with it.</p>
+            </div>
+            <div class="media"><x-img name="b-polaroid" sizes="(min-width:860px) 52vw, 100vw"></x-img></div>
+          </li>
+          <li class="stack__card" style="--i:2">
+            <div class="stack__body">
+              <div class="stack__top"><span class="stack__n">Step 03 / 04</span><span class="pill pill--light">Personal reply</span></div>
+              <h3 class="h3">Talk it <em>through.</em></h3>
+              <p>Varma replies personally and you plan it together: the rituals, the timings and the places that matter to you.</p>
+            </div>
+            <div class="media"><x-img name="b-smile" sizes="(min-width:860px) 52vw, 100vw"></x-img></div>
+          </li>
+          <li class="stack__card" style="--i:3">
+            <div class="stack__body">
+              <div class="stack__top"><span class="stack__n">Step 04 / 04</span><span class="pill pill--light">Photos &amp; reels</span></div>
+              <h3 class="h3">The day, <em>then forever.</em></h3>
+              <p>Enjoy it. Varma takes care of the frames, and then you have your photos and reels, every one of them.</p>
+            </div>
+            <div class="media"><x-img name="pr-ring" sizes="(min-width:860px) 52vw, 100vw"></x-img></div>
+          </li>
+        </ol>
+        <div class="planwrap">
+          <div class="planwrap__intro">
+            <span class="eyebrow" data-reveal>Booking builder</span>
+            <h3 class="h2" data-reveal>What are you <em>booking?</em></h3>
+            <p data-reveal>Tap everything you're planning. It all goes into your enquiry, so the first reply can already talk about your plans.</p>
+            <p class="book__dm" data-reveal>Prefer Instagram? <a class="link" href="{{site.instagram}}" data-dm target="_blank" rel="noopener">Message {{site.handle}}</a></p>
           </div>
-          <p class="book__dm" data-reveal>Prefer Instagram? <a href="{{site.instagram}}" data-dm target="_blank" rel="noopener">Message {{site.handle}}</a></p>
-          <p class="note"><b>Live date check:</b> reads Varma's booked dates from one settings file. The dates in this preview are examples, e.g. try 22 May 2027.</p>
+          <div class="planner" data-planner data-reveal style="--d:.1s">
+            <div class="planner__head"><span class="eyebrow">Tap to choose</span><span class="planner__hint">Pick as many as you like</span></div>
+            <div class="planner__events">
+              <aside class="planner__summary" aria-live="polite">
+                <div class="planner__tally"><span class="planner__count">02</span><span class="eyebrow">picked</span></div>
+                <p class="planner__days"></p>
+                <ul class="planner__list"></ul>
+                <a class="btn" href="enquire.html" data-plan-go><span class="btn__label">Send to Varma</span>{{icon:arrow}}</a>
+              </aside>
+            </div>
+          </div>
         </div>
-        <div class="planner" data-planner data-reveal style="--d:.1s">
-          <div class="planner__head"><span class="eyebrow">What are you booking?</span><span class="planner__hint">Tap everything you're planning</span></div>
-          <div class="planner__events">
-            <aside class="planner__summary" aria-live="polite">
-              <div class="planner__tally"><span class="planner__count">02</span><span class="eyebrow eyebrow--muted">picked</span></div>
-              <p class="planner__days"></p>
-              <ul class="planner__list"></ul>
-              <a class="btn" href="enquire.html" data-plan-go><span class="btn__label">Send to Varma</span>{{icon:arrow}}</a>
-            </aside>
-          </div>
-          <p class="note"><b>Booking builder:</b> whatever is ticked here is carried into the enquiry form, so the first reply can already talk about their plans.</p>
+        <p class="note"><b>Live tools:</b> the date check reads Varma's booked dates from one settings file (the dates in this preview are examples, e.g. try 22 May 2027). Whatever is ticked in the builder is carried into the enquiry form.</p>
+      </div>
+    </section>
+
+    <div class="marquee marquee--big" aria-hidden="true">
+      <div class="marquee__view">
+        <div class="marquee__track" style="--speed:60s">
+          <div class="marquee__group"><span>Elegance <em>in every frame</em></span><span>The Vision <em>by</em> Varma</span><span>Elegance <em>in every frame</em></span><span>The Vision <em>by</em> Varma</span></div>
+          <div class="marquee__group"><span>Elegance <em>in every frame</em></span><span>The Vision <em>by</em> Varma</span><span>Elegance <em>in every frame</em></span><span>The Vision <em>by</em> Varma</span></div>
         </div>
       </div>
+    </div>
+
+    <section class="sec">
       <div class="wrap">
-        <ol class="steps" data-reveal>
-          <li><span class="steps__n">01</span><b>Check your date</b><p>See in seconds if it's open, any time of day.</p></li>
-          <li><span class="steps__n">02</span><b>Send your plans</b><p>Your date, what you're booking, how to reach you.</p></li>
-          <li><span class="steps__n">03</span><b>Talk it through</b><p>Varma replies personally and you plan it together.</p></li>
-          <li><span class="steps__n">04</span><b>The day itself</b><p>Then your photos and reels, every frame of it.</p></li>
-        </ol>
+        <header class="shead">
+          <div>
+            <span class="eyebrow" data-reveal>Kind words</span>
+            <h2 class="h2" data-reveal>In <em>their</em> words.</h2>
+          </div>
+          <p class="shead__p" data-reveal>Heena wrote this under the proposal reel she shared with Varma.</p>
+        </header>
+        <div class="kind">
+          <figure class="review" data-reveal>
+            <div class="media"><x-img name="pr-kneel" sizes="(min-width:860px) 28vw, 100vw" pos="50% 58%"></x-img></div>
+            <div class="review__body">
+              <blockquote><p>Proposal at my favorite place in the world &ndash; the place I lived in to fulfill my career dream became the place I get to tell our children as our proposal place.</p></blockquote>
+              <figcaption class="review__who"><b>Heena</b><span>Proposal film &middot; Tower Bridge</span></figcaption>
+            </div>
+          </figure>
+          <a class="tile tile--kumkum cta-tile" href="enquire.html" data-reveal style="--d:.1s">
+            <span class="label">Your turn</span>
+            <div class="tile__end">
+              <h3 class="tile__title">Your story, <em>next.</em></h3>
+              <p>Check your date and send your plans in a minute. Varma replies personally.</p>
+            </div>
+            <span class="go">{{icon:arrow-ur}}</span>
+          </a>
+        </div>
+        <p class="note"><b>Their words, not ours:</b> the quote is Heena's own caption on the proposal reel she posted with Varma. We'd ask her before launch, and add Google reviews here as they come in.</p>
       </div>
     </section>
 
@@ -149,25 +294,28 @@
       <div class="wrap">
         <header class="shead">
           <div>
-            <span class="eyebrow" data-reveal>On Instagram</span>
-            <h2 class="h2" data-reveal><a href="{{site.instagram}}" target="_blank" rel="noopener">{{site.handle}}</a></h2>
+            <span class="eyebrow" data-reveal>Follow along</span>
+            <h2 class="h2" data-reveal>Fresh from <em>the feed.</em></h2>
           </div>
-          <a class="tlink" href="{{site.instagram}}" target="_blank" rel="noopener" data-reveal>Follow on Instagram</a>
+          <div class="chips" data-reveal>
+            <a class="chip" href="{{site.instagram}}" target="_blank" rel="noopener">{{icon:instagram}}{{site.handle}}</a>
+            <a class="chip" href="enquire.html" data-dm>Send a DM</a>
+          </div>
         </header>
-        <div class="iggrid" data-reveal>
-          <a href="https://www.instagram.com/reel/Dgk7KptxeED/" target="_blank" rel="noopener" aria-label="Instagram reel: proposal at Tower Bridge"><x-img name="ig-1" sizes="(min-width:900px) 16vw, 33vw"></x-img>{{icon:video}}</a>
-          <a href="https://www.instagram.com/reel/Dgh_FtNI2wG/" target="_blank" rel="noopener" aria-label="Instagram reel: graduation portrait"><x-img name="ig-2" sizes="(min-width:900px) 16vw, 33vw"></x-img>{{icon:video}}</a>
-          <a href="https://www.instagram.com/reel/DgaDYPYIbKE/" target="_blank" rel="noopener" aria-label="Instagram reel: Tamil wedding"><x-img name="ig-3" sizes="(min-width:900px) 16vw, 33vw"></x-img>{{icon:video}}</a>
-          <a href="https://www.instagram.com/reel/DgFkbUBoVqI/" target="_blank" rel="noopener" aria-label="Instagram reel: bride to be"><x-img name="b-veil" sizes="(min-width:900px) 16vw, 33vw"></x-img>{{icon:video}}</a>
-          <a href="https://www.instagram.com/reel/DgFN5nbxGog/" target="_blank" rel="noopener" aria-label="Instagram reel: BPP University graduation"><x-img name="ig-5" sizes="(min-width:900px) 16vw, 33vw"></x-img>{{icon:video}}</a>
-          <a href="https://www.instagram.com/reel/Df3pAPKonJd/" target="_blank" rel="noopener" aria-label="Instagram reel: autumn portraits"><x-img name="ig-6" sizes="(min-width:900px) 16vw, 33vw"></x-img>{{icon:video}}</a>
-          <a href="https://www.instagram.com/reel/DflrQnkIxwX/" target="_blank" rel="noopener" aria-label="Instagram reel: graduation portrait in a saree"><x-img name="ig-7" sizes="(min-width:900px) 16vw, 33vw"></x-img>{{icon:video}}</a>
-          <a href="https://www.instagram.com/reel/Dflq19-o_Kj/" target="_blank" rel="noopener" aria-label="Instagram reel: University of East London graduation"><x-img name="ig-8" sizes="(min-width:900px) 16vw, 33vw"></x-img>{{icon:video}}</a>
-          <a href="https://www.instagram.com/p/DfjrHo8iMyo/" target="_blank" rel="noopener" aria-label="Instagram post: a bride by the window"><x-img name="ig-9" sizes="(min-width:900px) 16vw, 33vw"></x-img></a>
-          <a href="https://www.instagram.com/reel/DfjTTE8oDET/" target="_blank" rel="noopener" aria-label="Instagram reel: pre-wedding shoot"><x-img name="ig-10" sizes="(min-width:900px) 16vw, 33vw"></x-img>{{icon:video}}</a>
-          <a href="https://www.instagram.com/reel/DfcipUyIHo9/" target="_blank" rel="noopener" aria-label="Instagram reel: pre-wedding walk in London"><x-img name="ig-11" sizes="(min-width:900px) 16vw, 33vw"></x-img>{{icon:video}}</a>
-          <a href="https://www.instagram.com/p/DfY6QePiL_i/" target="_blank" rel="noopener" aria-label="Instagram post: couple at night by the Thames"><x-img name="ig-12" sizes="(min-width:900px) 16vw, 33vw"></x-img></a>
-        </div>
-        <p class="note"><b>Real posts:</b> these are the twelve most recent posts, each linking to the original on Instagram, so the site and the profile feed each other.</p>
       </div>
+      <div class="feed" data-reveal>
+        <a href="https://www.instagram.com/reel/Dgk7KptxeED/" target="_blank" rel="noopener" aria-label="Instagram reel: proposal at Tower Bridge"><x-img name="ig-1" sizes="230px"></x-img>{{icon:video}}</a>
+        <a href="https://www.instagram.com/reel/Dgh_FtNI2wG/" target="_blank" rel="noopener" aria-label="Instagram reel: graduation portrait"><x-img name="ig-2" sizes="230px"></x-img>{{icon:video}}</a>
+        <a href="https://www.instagram.com/reel/DgaDYPYIbKE/" target="_blank" rel="noopener" aria-label="Instagram reel: Tamil wedding"><x-img name="ig-3" sizes="230px"></x-img>{{icon:video}}</a>
+        <a href="https://www.instagram.com/reel/DgFkbUBoVqI/" target="_blank" rel="noopener" aria-label="Instagram reel: bride to be"><x-img name="b-veil" sizes="230px"></x-img>{{icon:video}}</a>
+        <a href="https://www.instagram.com/reel/DgFN5nbxGog/" target="_blank" rel="noopener" aria-label="Instagram reel: BPP University graduation"><x-img name="ig-5" sizes="230px"></x-img>{{icon:video}}</a>
+        <a href="https://www.instagram.com/reel/Df3pAPKonJd/" target="_blank" rel="noopener" aria-label="Instagram reel: autumn portraits"><x-img name="ig-6" sizes="230px"></x-img>{{icon:video}}</a>
+        <a href="https://www.instagram.com/reel/DflrQnkIxwX/" target="_blank" rel="noopener" aria-label="Instagram reel: graduation portrait in a saree"><x-img name="ig-7" sizes="230px"></x-img>{{icon:video}}</a>
+        <a href="https://www.instagram.com/reel/Dflq19-o_Kj/" target="_blank" rel="noopener" aria-label="Instagram reel: University of East London graduation"><x-img name="ig-8" sizes="230px"></x-img>{{icon:video}}</a>
+        <a href="https://www.instagram.com/p/DfjrHo8iMyo/" target="_blank" rel="noopener" aria-label="Instagram post: a bride by the window"><x-img name="ig-9" sizes="230px"></x-img></a>
+        <a href="https://www.instagram.com/reel/DfjTTE8oDET/" target="_blank" rel="noopener" aria-label="Instagram reel: pre-wedding shoot"><x-img name="ig-10" sizes="230px"></x-img>{{icon:video}}</a>
+        <a href="https://www.instagram.com/reel/DfcipUyIHo9/" target="_blank" rel="noopener" aria-label="Instagram reel: pre-wedding walk in London"><x-img name="ig-11" sizes="230px"></x-img>{{icon:video}}</a>
+        <a href="https://www.instagram.com/p/DfY6QePiL_i/" target="_blank" rel="noopener" aria-label="Instagram post: couple at night by the Thames"><x-img name="ig-12" sizes="230px"></x-img></a>
+      </div>
+      <div class="wrap"><p class="note"><b>Real posts:</b> these are the twelve most recent posts, each linking to the original on Instagram, so the site and the profile feed each other.</p></div>
     </section>

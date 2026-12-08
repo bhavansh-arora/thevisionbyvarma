@@ -381,18 +381,19 @@
       var box = el.parentElement; if (!box) return;
       var cs = getComputedStyle(box);
       var avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      if (el.classList.contains("footer__word")) avail = el.clientWidth - parseFloat(getComputedStyle(el).paddingLeft) * 2;
       el.style.fontSize = "100px";
-      var w0 = el.style.width; el.style.width = "max-content";
-      var w = el.getBoundingClientRect().width;
-      if (el.classList.contains("footer__word")) w -= parseFloat(getComputedStyle(el).paddingLeft) * 2;
-      el.style.width = w0;
+      /* measure the text itself, not its box */
+      var rg = document.createRange(); rg.selectNodeContents(el);
+      var w = rg.getBoundingClientRect().width;
       if (w > 0 && avail > 0) el.style.fontSize = (100 * avail / w).toFixed(2) + "px";
     });
   }
   window.TVV.fitAll = fitAll;
   var fitT; window.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(fitAll, 120); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitAll(); if (window.TVVMotion) window.TVVMotion.refresh(); });
+  // Italic faces load late (only once an <em> is rendered), so refit when any font finishes.
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { clearTimeout(fitT); fitT = setTimeout(fitAll, 60); });
+  window.addEventListener("load", fitAll);
 
   /* Home hero: the arch starts just under the headline, whatever the screen */
   function fitArch(root) {

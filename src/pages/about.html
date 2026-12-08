@@ -3,33 +3,31 @@
   "description": "Meet Varma, the photographer behind The Vision by Varma: UK based since 2014, with more than 500 weddings captured, plus proposals, pre-weddings, graduations and portraits in London.",
   "nav": "about"
 } -->
-    <section class="hero hero--page hero--three">
-      <div class="wrap hero__top">
-        <div class="hero__intro">
-          <span class="eyebrow" data-reveal>About &middot; UK based since {{site.since}}</span>
-          <h1 class="hero__title" data-reveal>The vision <em>by Varma.</em></h1>
-        </div>
-        <div class="hero__side" data-reveal style="--d:.12s">
-          <p>Elegance in every frame. That line is on the logo, and it's the brief for every wedding, proposal and graduation since {{site.since}}.</p>
-          <div class="actions">
-            <a class="btn" href="enquire.html"><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
-            <a class="tlink" href="{{site.instagram}}" target="_blank" rel="noopener">{{site.handle}}</a>
-          </div>
+    <section class="hcard hcard--page" data-theme="dark" data-slides>
+      <div class="hcard__media">
+        <figure class="slide is-on" data-cap="Tamil wedding &middot; The temple gates"><x-img name="w-temple" sizes="(min-width:1000px) 54vw, 100vw" eager></x-img></figure>
+        <figure class="slide" data-cap="Portrait &middot; Autumn light"><x-img name="a-lean" sizes="(min-width:1000px) 54vw, 100vw"></x-img></figure>
+        <figure class="slide" data-cap="Tamil wedding &middot; A forehead kiss"><x-img name="w-kiss" sizes="(min-width:1000px) 54vw, 100vw"></x-img></figure>
+      </div>
+      <div class="hcard__stories" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+      <p class="hcard__cap" aria-hidden="true"><span><span data-slide-n>01</span> / 03</span><b data-slide-cap>Tamil wedding &middot; The temple gates</b></p>
+      <div class="hcard__inner">
+        <p class="kicker" data-reveal>About &middot; UK based since {{site.since}}</p>
+        <h1 class="display" data-reveal style="--d:.08s">The vision <em>by Varma.</em></h1>
+        <div class="hcard__foot" data-reveal style="--d:.18s">
+          <p class="hcard__lead">Elegance in every frame. That line is on the logo, and it&rsquo;s the brief for every wedding, proposal and graduation since {{site.since}}.</p>
+          <div class="actions"><a class="btn" href="enquire.html"><span class="btn__label">Check your date</span>{{icon:arrow}}</a><a class="btn btn--ghost" href="{{site.instagram}}" target="_blank" rel="noopener"><span class="btn__label">{{site.handle}}</span></a></div>
         </div>
       </div>
-      <div class="wrap hero__row">
-        <figure class="hero__f" data-reveal style="--d:.15s"><div class="media"><x-img name="w-temple" sizes="(min-width:900px) 32vw, 56vw" eager></x-img></div><figcaption>At the temple gates</figcaption></figure>
-        <figure class="hero__f" data-reveal style="--d:.25s"><div class="media"><x-img name="w-church" sizes="(min-width:900px) 32vw, 44vw" eager></x-img></div><figcaption>By the window</figcaption></figure>
-        <figure class="hero__f" data-reveal style="--d:.35s"><div class="media"><x-img name="a-lean" sizes="(min-width:900px) 32vw, 44vw" eager></x-img></div><figcaption>Autumn light</figcaption></figure>
-      </div>
+      <div class="hreview hfact" data-reveal style="--d:.4s"><span class="label">Since {{site.since}}</span><p class="hfact__n">{{site.weddings}}<sup>+</sup></p><p>weddings, plus proposals, pre-weddings, brides-to-be and graduations.</p></div>
     </section>
 
     <section class="sec">
       <div class="wrap lede">
         <figure class="lede__img" data-reveal><div class="media"><x-img name="w-kiss" sizes="(min-width:900px) 30vw, 100vw" link cat="wedding"></x-img></div></figure>
         <div class="lede__body">
-          <span class="eyebrow" data-reveal>Behind the camera</span>
-          <p class="intro__text" data-reveal>Since {{site.since}}, Varma has photographed more than {{site.weddings}} weddings. Then the proposals, the pre-weddings, the brides-to-be and the graduations, all with the same eye.</p>
+          <span class="eyebrow num" data-reveal>Behind the camera</span>
+          <p class="intro__text" data-words>Since {{site.since}}, Varma has photographed more than {{site.weddings}} weddings. Then the proposals, the pre-weddings, the brides-to-be and the graduations, all with the same eye.</p>
           <p class="note"><b>For Varma to fill in:</b> this page only uses what's on the Instagram profile. Your own story (how you started, a photo of you, what you love about the work) goes here, and we'd write it with you.</p>
           <dl class="stats stats--4" data-reveal>
             <div><dt>Weddings captured</dt><dd>{{site.weddings}}+</dd></div>
@@ -44,7 +42,7 @@
     <section class="sec sec--tint">
       <div class="wrap moments">
         <div class="moments__head">
-          <span class="eyebrow" data-reveal>From the profile</span>
+          <span class="eyebrow num rule" data-reveal>From the profile</span>
           <h2 class="h2" data-reveal>The story <em>so far.</em></h2>
         </div>
         <ol class="tl">

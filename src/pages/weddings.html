@@ -3,33 +3,31 @@
   "description": "Tamil wedding photography by Varma Photography UK (The Vision by Varma). More than 500 weddings captured since 2014: garlands, the thaali, the temple and the families. Check your date online.",
   "nav": "weddings"
 } -->
-    <section class="hero hero--page hero--three">
-      <div class="wrap hero__top">
-        <div class="hero__intro">
-          <span class="eyebrow" data-reveal>Weddings &middot; {{site.weddings}}+ since {{site.since}}</span>
-          <h1 class="hero__title" data-reveal>Every ritual, <em>every glance.</em></h1>
-        </div>
-        <div class="hero__side" data-reveal style="--d:.12s">
-          <p>The garlands, the silk, the families and the hundred small moments in between. More than {{site.weddings}} weddings photographed by Varma since {{site.since}}.</p>
-          <div class="actions">
-            <a class="btn" href="enquire.html?events=wedding"><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
-            <a class="tlink" href="#gallery">See the gallery</a>
-          </div>
+    <section class="hcard hcard--page" data-theme="dark" data-slides>
+      <div class="hcard__media">
+        <figure class="slide is-on" data-cap="Tamil wedding &middot; The temple steps"><x-img name="w-couple" sizes="(min-width:1000px) 54vw, 100vw" eager></x-img></figure>
+        <figure class="slide" data-cap="The bride &middot; Silk &amp; jasmine"><x-img name="w-bride" sizes="(min-width:1000px) 54vw, 100vw"></x-img></figure>
+        <figure class="slide" data-cap="The groom &middot; Veshti &amp; garland"><x-img name="w-groom" sizes="(min-width:1000px) 54vw, 100vw"></x-img></figure>
+      </div>
+      <div class="hcard__stories" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+      <p class="hcard__cap" aria-hidden="true"><span><span data-slide-n>01</span> / 03</span><b data-slide-cap>Tamil wedding &middot; The temple steps</b></p>
+      <div class="hcard__inner">
+        <p class="kicker" data-reveal>Weddings &middot; {{site.weddings}}+ since {{site.since}}</p>
+        <h1 class="display" data-reveal style="--d:.08s">Every ritual, <em>every glance.</em></h1>
+        <div class="hcard__foot" data-reveal style="--d:.18s">
+          <p class="hcard__lead">The garlands, the silk, the families and the hundred small moments in between. More than {{site.weddings}} weddings photographed by Varma since {{site.since}}.</p>
+          <div class="actions"><a class="btn" href="enquire.html?events=wedding"><span class="btn__label">Check your date</span>{{icon:arrow}}</a><a class="btn btn--ghost" href="#gallery"><span class="btn__label">See the gallery</span></a></div>
         </div>
       </div>
-      <div class="wrap hero__row">
-        <figure class="hero__f" data-reveal style="--d:.15s"><div class="media"><x-img name="w-couple" sizes="(min-width:900px) 32vw, 56vw" eager></x-img></div><figcaption>On the temple steps</figcaption></figure>
-        <figure class="hero__f" data-reveal style="--d:.25s"><div class="media"><x-img name="w-bride" sizes="(min-width:900px) 32vw, 44vw" eager></x-img></div><figcaption>The bride</figcaption></figure>
-        <figure class="hero__f" data-reveal style="--d:.35s"><div class="media"><x-img name="w-groom" sizes="(min-width:900px) 32vw, 44vw" eager></x-img></div><figcaption>The groom</figcaption></figure>
-      </div>
+      <div class="hreview hfact" data-reveal style="--d:.4s"><span class="label">Behind the lens since {{site.since}}</span><p class="hfact__n">{{site.weddings}}<sup>+</sup></p><p>weddings photographed by Varma, and counting.</p></div>
     </section>
 
     <section class="sec">
       <div class="wrap lede">
         <figure class="lede__img" data-reveal><div class="media"><x-img name="w-bw" sizes="(min-width:900px) 30vw, 100vw" link cat="wedding"></x-img></div></figure>
         <div class="lede__body">
-          <span class="eyebrow" data-reveal>The day</span>
-          <p class="intro__text" data-reveal>A Tamil wedding moves fast. Garlands, silk, a few seconds for the thaali, and then a whole family in tears. Varma has been there for more than {{site.weddings}} of them, and knows where to stand for each one.</p>
+          <span class="eyebrow num" data-reveal>The day</span>
+          <p class="intro__text" data-words>A Tamil wedding moves fast. Garlands, silk, a few seconds for the thaali, and then a whole family in tears. Varma has been there for more than {{site.weddings}} of them, and knows where to stand for each one.</p>
           <dl class="stats" data-reveal>
             <div><dt>Weddings captured</dt><dd>{{site.weddings}}+</dd></div>
             <div><dt>Since</dt><dd>{{site.since}}</dd></div>
@@ -43,7 +41,7 @@
     <section class="sec sec--tint">
       <div class="wrap moments">
         <div class="moments__head">
-          <span class="eyebrow" data-reveal>What Varma watches for</span>
+          <span class="eyebrow num rule" data-reveal>What Varma watches for</span>
           <h2 class="h2" data-reveal>The moments <em>that matter.</em></h2>
           <p data-reveal>Every family does it a little differently. These are the ones nobody wants to miss.</p>
           <p class="note"><b>For Varma to check:</b> these five moments are written from what a Tamil wedding usually includes. Varma can rename them or add the ones that matter most to couples.</p>
@@ -65,7 +63,7 @@
           <div class="media"><x-img name="w-kiss" sizes="(min-width:900px) 24vw, 44vw" link cat="wedding"></x-img></div>
         </div>
         <div class="spread__body">
-          <span class="eyebrow" data-reveal>At the temple</span>
+          <span class="eyebrow num" data-reveal>At the temple</span>
           <h2 class="h2" data-reveal>Under the <em>gopuram.</em></h2>
           <div class="prose" data-reveal>
             <p>The gates, the carved towers, the stone steps: a London temple becomes part of the story. Varma finds the frames between the rituals, when the two of you can breathe.</p>
