@@ -454,10 +454,37 @@
     $$("section, .marquee", root).concat($$(".site-footer")).forEach(function (el) { offIO.observe(el); });
   }
 
+  /* Collections index: a photo follows the pointer over the list (fine pointers only) */
+  function initIndex(root) {
+    $$("[data-idx]", root).forEach(function (list) {
+      if (list.dataset.idxDone || !finePointer || reduced) return;
+      list.dataset.idxDone = "1";
+      var sec = list.closest("section"), fl = sec && $(".idx__float", sec), img = fl && $("img", fl);
+      if (!img) return;
+      var tx = 0, ty = 0, x = 0, y = 0, on = false, raf = 0;
+      function step() {
+        x += (tx - x) * 0.16; y += (ty - y) * 0.16;
+        fl.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + Math.max(-8, Math.min(8, (tx - x) * 0.05)).toFixed(2) + "deg)";
+        if (on || Math.abs(tx - x) > 0.4 || Math.abs(ty - y) > 0.4) raf = requestAnimationFrame(step); else raf = 0;
+      }
+      list.addEventListener("pointermove", function (e) { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(step); });
+      list.addEventListener("pointerover", function (e) {
+        var row = e.target.closest(".idx__row"); if (!row) return;
+        var src = row.getAttribute("data-idx-img");
+        if (src && img.getAttribute("src") !== src) img.setAttribute("src", src);
+        if (!on) { x = tx = e.clientX; y = ty = e.clientY; }
+        on = true; fl.classList.add("is-on");
+        if (!raf) raf = requestAnimationFrame(step);
+      });
+      list.addEventListener("pointerleave", function () { on = false; fl.classList.remove("is-on"); });
+    });
+  }
+
   function initPage(root) {
     wireContact(root);
     fitAll();
     fitArch(root);
+    initIndex(root);
 
     if (finePointer && !reduced) {
       $$("[data-magnetic]", document).forEach(function (el) {

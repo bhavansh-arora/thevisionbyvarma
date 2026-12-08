@@ -45,6 +45,19 @@ Layouts are editorial rather than centred blocks (the "v5" section of `main.css`
   different heights so the columns stagger.
 - the wedding moments (`.moments`) are a numbered index of the day.
 
+The home page is art-directed like a magazine (the "v6" section of `main.css`):
+
+- the cover (`.cover`): "Elegance in every frame" set huge behind the Tamil wedding reel in an
+  arch, with an outline copy of the same words (`.cover__ghost`) on top so the letters continue in
+  gold across the photo. Two taped prints and the seal sit around it; the lines part as you scroll.
+- zari: the temple border of a Kanjivaram silk saree (`--zari`, one small SVG) edges the scrolling
+  ribbon, the date section and the footer.
+- the collections are an index (`.idx`): huge titles with a photo pill, and on a mouse a photo arch
+  follows the pointer (`initIndex` in `site.js`).
+- the proposal film runs full width with its title over it; graduations sit on a giant outlined
+  word; the Instagram handle is the headline. Inner pages carry their own giant outlined word
+  (`.phero__word`). Giant words are sized to the width by `[data-fit]`.
+
 Scrolling is the browser's own: no smooth-scroll library and no pinned sections, so the page never
 lags behind the wheel or finger. Endless decorative animations pause while their section is off
 screen (`.is-off`, set in `site.js`).

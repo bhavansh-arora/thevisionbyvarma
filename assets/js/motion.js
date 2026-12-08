@@ -136,6 +136,27 @@
         if (orn) gsap.to(orn, { rotate: 40, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
       });
 
+      /* Home cover: each title line rises with its gold outline twin, then the lines part as you scroll */
+      $$("[data-cover]", root).forEach(function (cover) {
+        var solid = $$(".cover__title:not(.cover__ghost) .cover__line", cover);
+        var ghost = $$(".cover__ghost .cover__line", cover);
+        var pairs = solid.map(function (l, i) { return [l, ghost[i]].filter(Boolean); });
+        var all = solid.concat(ghost);
+        var orn = cover.querySelector(".cover__orn");
+        if (all.length) gsap.set(all, { yPercent: 38, autoAlpha: 0 });
+        introBits.push(function (tl) {
+          pairs.forEach(function (pr, i) { tl.to(pr, { yPercent: 0, autoAlpha: 1, duration: 1.7, ease: "expo.out" }, 0.12 + i * 0.16); });
+          if (orn) tl.from(orn, { autoAlpha: 0, scale: 0.85, duration: 2.4, ease: "expo.out" }, 0);
+        });
+        mm.add("(min-width: 760px)", function () {
+          var st = { trigger: cover, start: "top top", end: "bottom top", scrub: true };
+          if (pairs[0]) gsap.to(pairs[0], { xPercent: -7, ease: "none", scrollTrigger: st });
+          if (pairs[1]) gsap.to(pairs[1], { xPercent: 9, ease: "none", scrollTrigger: st });
+          $$(".cover__print", cover).forEach(function (pt, i) { gsap.to(pt, { yPercent: i ? -38 : -18, ease: "none", scrollTrigger: st }); });
+        });
+        if (orn) gsap.to(orn, { rotate: 40, ease: "none", scrollTrigger: { trigger: cover, start: "top top", end: "bottom top", scrub: true } });
+      });
+
       /* Inner page arches drift at different speeds */
       $$(".archrow", root).forEach(function (row) {
         $$(".archrow__a", row).forEach(function (el, i) {

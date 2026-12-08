@@ -3,45 +3,39 @@
   "description": "The Vision by Varma: UK based wedding, pre-wedding, proposal and graduation photographer since 2014, with more than 500 weddings captured. Elegance in every frame. Check your date online.",
   "nav": "home"
 } -->
-    <section class="fhero" data-theme="dark" data-fhero>
-      <div class="fhero__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
-
-      <div class="wrap fhero__grid">
-        <div class="fhero__copy">
-          <span class="kicker kicker--left kicker--light" data-hero>Varma Photography · UK based since {{site.since}}</span>
-          <h1 class="fhero__title" data-hero-split>Elegance in <em>every frame.</em></h1>
-          <p class="fhero__lead" data-hero>Tamil weddings, London pre-weddings, proposals on Tower Bridge and graduation days, photographed by Varma. <b>{{site.weddings}}+ weddings captured since {{site.since}}.</b></p>
-          <div class="actions" data-hero>
-            <a class="btn btn--gold btn--lg" href="enquire.html" data-magnetic><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
-            <a class="btn btn--light btn--lg" href="portfolio.html" data-magnetic><span class="btn__label">See the work</span></a>
-          </div>
-          <p class="note"><b>Why this opening:</b> the logo says "Elegance in Every Frame", so the site opens on it, in the logo's black and gold. The frames are Varma's own work playing: a Tamil wedding reel, the Tower Bridge proposal and a graduation reel.</p>
-        </div>
-
-        <div class="fhero__wall">
-          <figure class="frame frame--a" data-hero-frame>
-            <div class="frame__media vf"><x-img name="w-couple" sizes="(min-width:1100px) 17vw, (min-width:760px) 24vw, 40vw"></x-img><video data-loop data-src="assets/video/tamil.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-            <figcaption><span class="label">Tamil wedding</span><span>London</span></figcaption>
+    <section class="cover" data-theme="dark" data-cover>
+      <div class="cover__orn" aria-hidden="true"><div class="spin">{{> ornament}}</div></div>
+      <div class="wrap cover__wrap">
+        <div class="cover__meta" data-hero aria-hidden="true"><span>Varma Photography</span><span>Est. {{site.since}}</span><span>London &middot; UK</span><span>{{site.weddings}}+ weddings</span></div>
+        <div class="cover__stage">
+          <h1 class="cover__title" aria-label="Elegance in every frame."><span class="cover__line cover__l1">Elegance</span><span class="cover__line cover__l2"><em>in every frame.</em></span></h1>
+          <figure class="cover__arch" data-hero-media>
+            <x-img name="w-couple" sizes="(min-width:900px) 30vw, 66vw" eager></x-img>
+            <video data-loop data-src="assets/video/tamil.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           </figure>
-          <figure class="frame frame--b" data-hero-frame>
-            <div class="frame__media vf"><x-img name="pr-kneel" sizes="(min-width:1100px) 22vw, (min-width:760px) 32vw, 56vw" eager></x-img></div>
+          <div class="cover__title cover__ghost" aria-hidden="true"><span class="cover__line cover__l1">Elegance</span><span class="cover__line cover__l2"><em>in every frame.</em></span></div>
+          <figure class="cover__print cover__print--a" data-hero>
+            <div class="cover__pic"><x-img name="pr-kneel" sizes="(min-width:900px) 13vw, 26vw" pos="50% 62%"></x-img></div>
             <figcaption><span class="label">Proposal</span><span>Tower Bridge</span></figcaption>
           </figure>
-          <figure class="frame frame--c" data-hero-frame>
-            <div class="frame__media vf"><x-img name="g-stage" sizes="(min-width:1100px) 17vw, (min-width:760px) 24vw, 40vw"></x-img><video data-loop data-src="assets/video/graduation.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-            <figcaption><span class="label">Graduation</span><span>BPP University</span></figcaption>
+          <figure class="cover__print cover__print--b" data-hero>
+            <div class="cover__pic"><x-img name="g-stage" sizes="(min-width:900px) 11vw, 24vw"></x-img><video data-loop data-src="assets/video/graduation.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+            <figcaption><span class="label">Graduation</span><span>BPP</span></figcaption>
           </figure>
           {{> seal}}
         </div>
-      </div>
-
-      <div class="wrap fhero__foot">
-        <div class="fhero__stats">
-          <div><b>{{site.weddings}}<sup>+</sup></b><span>Weddings captured</span></div>
-          <div><b>{{site.since}}</b><span>Behind the camera since</span></div>
-          <div><b>UK</b><span>Based · DM to book</span></div>
+        <div class="cover__foot">
+          <p class="cover__lead" data-hero>Tamil weddings, London pre-weddings, proposals on Tower Bridge and graduation days, photographed by Varma.</p>
+            <div class="actions cover__actions" data-hero>
+              <a class="btn btn--gold btn--lg" href="enquire.html" data-magnetic><span class="btn__label">Check your date</span>{{icon:arrow}}</a>
+              <a class="btn btn--light btn--lg" href="portfolio.html" data-magnetic><span class="btn__label">See the work</span></a>
+            </div>
+          <div class="cover__stats" data-hero>
+            <div><b>{{site.weddings}}<sup>+</sup></b><span>Weddings captured</span></div>
+            <div><b>{{site.since}}</b><span>Behind the camera since</span></div>
+          </div>
         </div>
-        <span class="fhero__cue" aria-hidden="true"><i></i>Scroll</span>
+        <p class="note"><b>Why this opening:</b> the logo says "Elegance in Every Frame", so the site opens on it like a magazine cover: the words run behind the Tamil wedding reel and continue in gold outline across it. The proposal and a graduation reel sit beside it like loose prints.</p>
       </div>
     </section>
 
@@ -68,71 +62,80 @@
       </div>
     </section>
 
-    <section class="coll" data-theme="cream" data-rail>
-      <div class="wrap coll__head">
-        <span class="kicker kicker--left">The collections</span>
-        <h2 class="d2" data-split>Find your <em>kind of day.</em></h2>
-        <p class="lead" data-reveal>Everything on the Instagram grid and in the highlights, sorted the way people search: by the day they're planning.</p>
-      </div>
-      <div class="coll__viewport">
-        <div class="coll__track">
-          <a class="ccard" href="weddings.html" data-cursor="Open">
-            <div class="ccard__pic"><x-img name="w-standing" sizes="(min-width:900px) 26vw, 72vw"></x-img></div>
-            <div class="ccard__meta"><span class="ccard__n">I.</span><h3 class="ccard__t">Tamil <em>weddings</em></h3><span class="ccard__s">Garlands, silk and the temple steps</span></div>
-          </a>
-          <a class="ccard ccard--oval" href="pre-weddings.html" data-cursor="Open">
-            <div class="ccard__pic"><x-img name="pw-night" sizes="(min-width:900px) 26vw, 72vw"></x-img></div>
-            <div class="ccard__meta"><span class="ccard__n">II.</span><h3 class="ccard__t">Pre-<em>weddings</em></h3><span class="ccard__s">London, just the two of you</span></div>
-          </a>
-          <a class="ccard" href="pre-weddings.html#proposal" data-cursor="Open">
-            <div class="ccard__pic"><x-img name="pr-kneel" sizes="(min-width:900px) 26vw, 72vw" pos="50% 70%"></x-img></div>
-            <div class="ccard__meta"><span class="ccard__n">III.</span><h3 class="ccard__t">Pro<em>posals</em></h3><span class="ccard__s">One knee, one bridge, one yes</span></div>
-          </a>
-          <a class="ccard ccard--soft" href="pre-weddings.html#bride-to-be" data-cursor="Open">
-            <div class="ccard__pic"><x-img name="b-bridge" sizes="(min-width:900px) 26vw, 72vw" pos="42% 50%"></x-img></div>
-            <div class="ccard__meta"><span class="ccard__n">IV.</span><h3 class="ccard__t">Bride <em>to be</em></h3><span class="ccard__s">Her moment before the day</span></div>
-          </a>
-          <a class="ccard" href="graduations.html" data-cursor="Open">
-            <div class="ccard__pic"><x-img name="g-hall" sizes="(min-width:900px) 26vw, 72vw"></x-img></div>
-            <div class="ccard__meta"><span class="ccard__n">V.</span><h3 class="ccard__t">Gradu<em>ations</em></h3><span class="ccard__s">The stage, the gown, the family</span></div>
-          </a>
-          <a class="ccard ccard--oval" href="portfolio.html?cat=portrait" data-cursor="Open">
-            <div class="ccard__pic"><x-img name="a-walk" sizes="(min-width:900px) 26vw, 72vw"></x-img></div>
-            <div class="ccard__meta"><span class="ccard__n">VI.</span><h3 class="ccard__t">Model <em>shoots</em></h3><span class="ccard__s">Portraits in London light</span></div>
-          </a>
+    <section class="sec idx" data-theme="cream">
+      <div class="wrap">
+        <div class="idx__head">
+          <h2 class="idx__label">The collections <span>06</span></h2>
+          <p class="idx__lead" data-reveal>Everything on the Instagram grid and in the highlights, sorted the way people search: by the day they're planning.</p>
         </div>
+        <ol class="idx__list" data-idx>
+          <li><a class="idx__row" href="weddings.html" data-idx-img="assets/img/w-standing-720.webp" data-cursor="Open">
+            <span class="idx__n">01</span>
+            <h3 class="idx__t">Tamil <span class="idx__pic"><x-img name="w-standing" sizes="220px" alt=""></x-img></span> <em>weddings</em></h3>
+            <span class="idx__s">Garlands, silk and the temple steps</span>
+            <span class="idx__go" aria-hidden="true">{{icon:arrow-ur}}</span>
+          </a></li>
+          <li><a class="idx__row" href="pre-weddings.html" data-idx-img="assets/img/pw-night-480.webp" data-cursor="Open">
+            <span class="idx__n">02</span>
+            <h3 class="idx__t">London <span class="idx__pic"><x-img name="pw-night" sizes="220px" alt=""></x-img></span> <em>couples</em></h3>
+            <span class="idx__s">Pre-wedding shoots by the Thames, just the two of you</span>
+            <span class="idx__go" aria-hidden="true">{{icon:arrow-ur}}</span>
+          </a></li>
+          <li><a class="idx__row" href="pre-weddings.html#proposal" data-idx-img="assets/img/pr-kneel-960.webp" data-cursor="Open">
+            <span class="idx__n">03</span>
+            <h3 class="idx__t">The <em>proposal</em> <span class="idx__pic"><x-img name="pr-kneel" sizes="220px" pos="50% 62%" alt=""></x-img></span></h3>
+            <span class="idx__s">One knee, one bridge, one yes</span>
+            <span class="idx__go" aria-hidden="true">{{icon:arrow-ur}}</span>
+          </a></li>
+          <li><a class="idx__row" href="pre-weddings.html#bride-to-be" data-idx-img="assets/img/b-bridge-960.webp" data-cursor="Open">
+            <span class="idx__n">04</span>
+            <h3 class="idx__t">Bride <span class="idx__pic"><x-img name="b-bridge" sizes="220px" pos="42% 50%" alt=""></x-img></span> <em>to be</em></h3>
+            <span class="idx__s">Her moment, her friends, her London</span>
+            <span class="idx__go" aria-hidden="true">{{icon:arrow-ur}}</span>
+          </a></li>
+          <li><a class="idx__row" href="graduations.html" data-idx-img="assets/img/g-hall-720.webp" data-cursor="Open">
+            <span class="idx__n">05</span>
+            <h3 class="idx__t">Graduation <span class="idx__pic"><x-img name="g-hall" sizes="220px" alt=""></x-img></span> <em>day</em></h3>
+            <span class="idx__s">The stage, the gown, the family outside</span>
+            <span class="idx__go" aria-hidden="true">{{icon:arrow-ur}}</span>
+          </a></li>
+          <li><a class="idx__row" href="portfolio.html?cat=portrait" data-idx-img="assets/img/a-walk-720.webp" data-cursor="Open">
+            <span class="idx__n">06</span>
+            <h3 class="idx__t">Model <span class="idx__pic"><x-img name="a-walk" sizes="220px" alt=""></x-img></span> <em>shoots</em></h3>
+            <span class="idx__s">Portraits in autumn London light</span>
+            <span class="idx__go" aria-hidden="true">{{icon:arrow-ur}}</span>
+          </a></li>
+        </ol>
+        <p class="note"><b>Galleries instead of highlights:</b> on Instagram the best work hides in highlights and reels that Google can't see. Here each kind of shoot gets a page that can rank, e.g. "Tamil wedding photographer UK" or "graduation photographer London".</p>
       </div>
-      <div class="wrap coll__foot">
-        <div class="coll__progress" aria-hidden="true"><i></i></div>
-        <div class="coll__btns">
-          <button class="coll__btn" type="button" data-rail-prev aria-label="Previous collections">{{icon:chev-left}}</button>
-          <button class="coll__btn" type="button" data-rail-next aria-label="More collections">{{icon:chev-right}}</button>
-        </div>
-      </div>
-      <div class="wrap"><p class="note"><b>Galleries instead of highlights:</b> on Instagram the best work hides in highlights and reels that Google can't see. Here each kind of shoot gets a page that can rank, e.g. "Tamil wedding photographer UK" or "graduation photographer London".</p></div>
+      <div class="idx__float" aria-hidden="true"><div class="idx__float-in"><img alt="" src="assets/img/w-standing-720.webp" loading="lazy" decoding="async"></div></div>
     </section>
 
-    <section class="sec film" data-theme="dark" id="proposal">
-      <div class="wrap">
-        <div class="film__head">
-          <span class="kicker kicker--left kicker--light">Proposal · Tower Bridge, London</span>
-          <h2 class="d1" data-split>She said <em>yes.</em></h2>
-          <p class="lead" data-reveal>A sunny morning, Big Ben, the Thames and then one knee in front of Tower Bridge. The whole proposal, filmed and photographed, from the walk to the ring.</p>
-        </div>
-        <figure class="cinema" data-reveal>
-          <div class="cinema__screen vf">
-            <x-img name="pr-ask" sizes="(min-width:1440px) 1312px, 92vw"></x-img>
-            <video data-loop data-src="assets/video/proposal.mp4" muted loop playsinline preload="none" aria-label="Proposal film at Tower Bridge, silent loop"></video>
-            <button class="cinema__toggle" type="button" data-cinema-toggle aria-pressed="false">{{icon:play}}<span>Pause film</span></button>
+    <section class="film film--bleed" data-theme="dark" id="proposal">
+      <figure class="cinema cinema--bleed">
+        <div class="cinema__screen vf">
+          <x-img name="pr-ask" sizes="100vw"></x-img>
+          <video data-loop data-src="assets/video/proposal.mp4" muted loop playsinline preload="none" aria-label="Proposal film at Tower Bridge, silent loop"></video>
+          <div class="cinema__over">
+            <div class="wrap">
+              <span class="kicker kicker--left kicker--light">Proposal &middot; Tower Bridge, London</span>
+              <h2 class="cinema__title" data-split>She said <em>yes.</em></h2>
+            </div>
           </div>
-          <figcaption class="cinema__cap"><span>From the proposal reel on Instagram</span><a href="https://www.instagram.com/reel/Dgk7KptxeED/" target="_blank" rel="noopener">Watch with sound {{icon:arrow-ur}}</a></figcaption>
-        </figure>
+          <button class="cinema__toggle" type="button" data-cinema-toggle aria-pressed="false">{{icon:play}}<span>Pause film</span></button>
+        </div>
+        <figcaption class="wrap cinema__cap"><span>From the proposal reel on Instagram</span><a href="https://www.instagram.com/reel/Dgk7KptxeED/" target="_blank" rel="noopener">Watch with sound {{icon:arrow-ur}}</a></figcaption>
+      </figure>
+      <div class="wrap film__wrap">
         <div class="film__body">
-          <figure class="quote" data-reveal>
+          <div class="film__text">
+            <p class="lead" data-reveal>A sunny morning, Big Ben, the Thames and then one knee in front of Tower Bridge. The whole proposal, filmed and photographed, from the walk to the ring.</p>
+            <figure class="quote" data-reveal>
             <span class="quote__mark" aria-hidden="true">&ldquo;</span>
             <blockquote>Proposal at my favorite place in the world - the place I lived in to fulfill my career dream became the place I get to tell our children as our proposal place.</blockquote>
             <figcaption>Heena, on her proposal film</figcaption>
           </figure>
+          </div>
           <div class="strip" data-reveal aria-label="Stills from the proposal">
             <div class="strip__f" data-n="01"><x-img name="pr-bigben" sizes="300px" link cat="proposal"></x-img></div>
             <div class="strip__f" data-n="02"><x-img name="pr-bridge" sizes="300px" link cat="proposal"></x-img></div>
@@ -186,11 +189,13 @@
       </div>
     </section>
 
-    <section class="sec">
+    <section class="sec grad">
+      <div class="bigword" aria-hidden="true"><div class="bigword__w" data-fit>Graduate</div></div>
       <div class="wrap split">
-        <div class="split__media">
+        <div class="split__media split__media--trio">
           <div data-wipe><x-img name="g-stage" sizes="(min-width:900px) 26vw, 52vw" link cat="graduation"></x-img></div>
           <div data-wipe="right"><x-img name="g-sign" sizes="(min-width:900px) 20vw, 40vw" link cat="graduation"></x-img></div>
+          <div class="split__tag" data-reveal><x-img name="g-toss" sizes="(min-width:900px) 12vw, 26vw" link cat="graduation"></x-img></div>
         </div>
         <div class="split__body">
           <span class="kicker kicker--left">Graduations · London</span>
@@ -226,11 +231,10 @@
 
     <section class="sec">
       <div class="wrap">
-        <div class="sh sh--c">
-          <span class="kicker">On Instagram</span>
-          <h2 class="d2" data-split>Fresh from <em>the feed.</em></h2>
-          <a class="link" href="{{site.instagram}}" target="_blank" rel="noopener" data-reveal>{{site.handle}} {{icon:arrow-ur}}</a>
-        </div>
+        <a class="handle" href="{{site.instagram}}" target="_blank" rel="noopener" data-cursor="Follow">
+          <span class="kicker kicker--left">On Instagram &middot; the twelve latest posts</span>
+          <span class="handle__w" data-fit>@thevisionby_varma</span>
+        </a>
         <div class="iggrid">
           <a href="https://www.instagram.com/reel/Dgk7KptxeED/" target="_blank" rel="noopener" data-cursor="Watch" aria-label="Instagram reel: proposal at Tower Bridge"><x-img name="ig-1" sizes="(min-width:900px) 16vw, 33vw"></x-img>{{icon:video}}</a>
           <a href="https://www.instagram.com/reel/Dgh_FtNI2wG/" target="_blank" rel="noopener" data-cursor="Watch" aria-label="Instagram reel: graduation portrait"><x-img name="ig-2" sizes="(min-width:900px) 16vw, 33vw"></x-img>{{icon:video}}</a>
